@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>念逍遥 · 帮战排表</title>
+<style>:root{color-scheme:light;--ink:#152c2e;--deep:#102526;--teal:#145951;--soft:#e8efeb;--gold:#deba78;--paper:#f6f7f2;--card:#fff;--line:#dce5dd;--muted:#506861;--rust:#9a482d;--shadow:0 12px 35px #152c2e0e;font:16px/1.45 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper)}[hidden]{display:none!important}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button:focus-visible,summary:focus-visible,canvas:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2a9d8d;outline-offset:2px}
+h1,h2,h3,p{margin:0} h1{font-size:clamp(27px,4vw,39px);letter-spacing:.03em;line-height:1.2} h2{font-size:20px} h3{font-size:16px}
+.top{background:var(--deep);color:white}.top-inner{max-width:1370px;margin:auto;display:flex;align-items:center;gap:24px;padding:13px 28px}.brand{display:flex;align-items:center;gap:10px;color:#f6e6c2;font-size:21px;font-weight:700;text-align:left;letter-spacing:.10em;background:none;border:none;padding:0;white-space:nowrap}.brand small{font-size:11px;display:block;color:#c8d6ce;letter-spacing:.15em}.seal{font-family:"STKaiti","KaiTi",serif;font-size:27px;background:#793a2b;border:1px solid #c98a62;color:#ffe2b0;border-radius:6px;padding:2px 7px}
+nav{display:flex;gap:4px;flex:1}nav button,.file-menu summary{font-size:15px;color:#d9e7df;background:transparent;border:0;border-radius:7px;padding:10px 14px;white-space:nowrap}.file-menu summary{cursor:pointer}.file-menu{position:relative}.menu-body{position:absolute;right:0;top:100%;background:white;box-shadow:var(--shadow);z-index:5;border:1px solid var(--line);border-radius:8px;padding:6px;min-width:156px}.menu-body button{display:block;width:100%;background:white;color:var(--ink);padding:8px;border:0;text-align:left}.menu-body button:hover{background:var(--soft)}nav button:hover,.file-menu summary:hover,nav [aria-current="page"]{color:#fff;background:#284544}nav [aria-current="page"]{box-shadow:inset 0 -2px var(--gold)}
+main,footer{max-width:1370px;margin:auto;padding:30px 28px}footer{display:flex;justify-content:space-between;gap:12px;padding-top:10px;color:var(--muted);font-size:13px}.page-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}.page-head p{margin-top:7px;color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;background:#fff;border:1px solid #bbcfc4;border-radius:8px;color:var(--ink);font-size:15px;font-weight:650;white-space:nowrap}.button:hover{background:#eef5f0}.button.primary{background:var(--teal);border-color:var(--teal);color:white}.button.primary:hover{background:#0d4841}.button.danger{color:#8d3826;border-color:#e3bbb0}.link{color:#12594e;background:none;border:0;padding:2px 0;text-align:left;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.setup,.filters{display:flex;flex-wrap:wrap;align-items:end;gap:12px 22px;padding:13px 18px;margin-bottom:17px}.setup label,.filters label,.setup small,.modal-form label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:14px}.setup small{margin-bottom:7px}.setup>div{min-height:60px}.filters label:first-child{flex:1 1 220px}.filters label:not(:first-child){flex:1 1 105px}.setup input,.setup select,.filters input,.filters select,.modal-form input,.modal-form select,.picker-tools input,.picker-tools select,.template-seat input{min-height:38px;padding:7px 9px;border:1px solid #bdcfc6;border-radius:7px;background:#fff;color:var(--ink);max-width:100%;min-width:0}
+.hero{position:relative;border-radius:18px;isolation:isolate;overflow:hidden;background:#102d32;color:#f7efdb;height:clamp(430px,45vw,610px);box-shadow:0 18px 48px #10252625}.hero canvas,.hero-shade{position:absolute;inset:0;width:100%;height:100%}.hero canvas{touch-action:pan-y;cursor:grab}.hero canvas:active{cursor:grabbing}.hero-shade{background:linear-gradient(90deg,#102526e6 0%,#102526ad 23%,#1025260d 58%,transparent 100%);pointer-events:none}.hero-copy{position:absolute;left:6%;top:50%;transform:translateY(-50%);pointer-events:none}.hero-copy button{pointer-events:auto}.eyebrow{font-size:14px;letter-spacing:.24em;color:#e4c48e;margin-bottom:15px}.hero h1{font-family:"STSong","SimSun",serif;font-size:clamp(42px,6.5vw,88px);letter-spacing:.08em}.hero-sub{font-size:17px;margin:14px 0 25px;color:#f0e7d2}.hero .hero-cta{background:#e4be7d;color:#253229;border-color:#e4be7d}.hero .hero-cta:hover{background:#ffe0a3}.scene-actions{position:absolute;bottom:15px;right:18px;display:flex;gap:10px;align-items:center;color:#e5eee4;font-size:13px;background:#102526d9;border-radius:20px;padding:5px 6px 5px 13px}.scene-actions button{border:1px solid #58706a;color:inherit;background:#1b3c3a;border-radius:20px;padding:4px 9px}
+.home-links{margin-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.home-link{padding:19px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink)}.home-link:hover{border-color:#619d8c}.home-link strong{font-size:18px;display:block;margin-bottom:7px}.home-link span{color:var(--muted);font-size:14px}
+.notices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.notices:empty{display:none}.notice{font-size:14px;background:#fff4de;border:1px solid #ead3a1;border-radius:7px;padding:6px 10px;color:#694716}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.group{overflow:hidden;--accent:#35736a;--group:#e1efe9}.group.attack{--accent:#a05b3e;--group:#f5e6dc}.group-head{padding:12px 16px;background:var(--group);border-top:3px solid var(--accent);display:flex;align-items:center;justify-content:space-between;gap:8px}.group-head span{color:#38514a;font-size:14px}.team{padding:9px 11px 7px}.team+.team{border-top:1px solid var(--line)}.team-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;color:#2b5148}.team-head small{color:var(--muted);font-size:13px}.seat{display:grid;align-items:center;grid-template-columns:27px minmax(110px,1fr) 60px minmax(70px,.95fr);gap:7px;min-height:34px;border-radius:5px;padding:1px 5px}.seat:nth-child(odd){background:#f6f8f5}.seat.template-seat{grid-template-columns:27px minmax(80px,1fr) minmax(100px,1.4fr);padding:3px 5px}.seat-num{color:#5a6e66;text-align:center;font-variant-numeric:tabular-nums;font-size:13px}.seat-name{min-height:31px;text-align:left;font-weight:700;color:var(--ink);background:var(--career-fill,transparent);border:1px solid transparent;border-radius:5px;padding:2px 6px;overflow-wrap:anywhere}.seat-name:hover{border-color:#66a398}.seat-name.empty{font-weight:500;color:#4c6b60;border:1px dashed #bbd0c4}.seat-role,.seat-note{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.seat-note.warn{color:#8a4a1e;font-weight:600}.tag{display:inline-block;padding:1px 7px;border-radius:4px;color:var(--ink);font-weight:600;font-size:13px;background:var(--career-fill,#e7efea);white-space:nowrap}.footnote{margin-top:15px;color:var(--muted);font-size:14px}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px;text-align:left}th,td{padding:9px 13px;border-bottom:1px solid #e9efe8;font-size:14px}tr:last-child td{border-bottom:none}th{background:#edf3ee;color:#3c5a50}td .member-link{background:none;border:none;padding:0;color:var(--ink);font-size:15px;font-weight:700;text-align:left}td .member-link:hover{text-decoration:underline}td small{display:block;color:#805321;font-size:12px}td .link{font-size:14px}.table-empty{text-align:center;padding:28px;color:var(--muted)}
+dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2b5;border-radius:15px;padding:0;color:var(--ink);box-shadow:0 25px 80px #091e2580}dialog::backdrop{background:#0b2428a0}.modal-head{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:16px 19px;background:#edf4ef;border-bottom:1px solid var(--line)}.modal-head p{font-size:14px;color:var(--muted);margin-top:3px}.modal-head .close{background:none;border:1px solid #bdd1c6;border-radius:6px;font-size:18px;line-height:1;padding:4px 8px}.modal-body{padding:16px 19px}.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.modal-form{display:grid;gap:12px}.picker-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.picker-tools input{flex:1 1 150px}.picker-tools select{max-width:45%}.picker-count{margin-bottom:5px;color:var(--muted);font-size:14px}.candidate-list{list-style:none;padding:0;margin:0;max-height:48vh;overflow:auto}.candidate{width:100%;padding:9px 8px;display:flex;gap:7px;align-items:center;text-align:left;background:white;border:0;border-bottom:1px solid #e5ede5;color:var(--ink)}.candidate:hover{background:#edf5ef}.candidate small{color:#4f665c;font-size:12px;margin-left:auto;text-align:right}.toast{position:fixed;right:20px;bottom:20px;z-index:8;max-width:min(92vw,500px);padding:12px 16px;background:#153c35;color:white;border-radius:8px;box-shadow:var(--shadow)}.review-label{color:#855525;font-size:13px}.member-facts{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}.member-facts dt{color:var(--muted)}.member-facts dd{margin:0}.modal-copy{width:100%;height:42vh;resize:vertical;padding:9px;font:inherit}
+@media(max-width:720px){.top-inner{padding:10px 13px;gap:8px;flex-wrap:wrap}.brand{margin-right:auto}.top-inner nav{order:3;flex:0 0 100%;justify-content:space-between}.top-inner nav button{flex:1;padding:8px 4px}.file-menu{margin-left:auto}main,footer{padding:17px 12px}.groups{grid-template-columns:1fr}.page-head{align-items:start;flex-wrap:wrap;margin-bottom:12px}.setup,.filters{padding:10px;gap:8px}.hero{height:440px}.hero-copy{top:11%;transform:none}.hero-shade{background:linear-gradient(180deg,#102526de,transparent 69%)}.hero-sub{margin-bottom:14px}.home-links{grid-template-columns:1fr;gap:8px}.home-link{padding:12px}.seat{grid-template-columns:23px minmax(100px,1fr) 52px minmax(65px,.9fr)}.scene-actions{right:8px;bottom:8px}}
+@media print{.top,footer,.setup,.toolbar,.footnote,.notices{display:none!important}body,main{background:white;margin:0;padding:0}.groups{grid-template-columns:1fr 1fr}.group{break-inside:avoid;box-shadow:none}.seat{min-height:22px}}
+
+.sharing-lineup .top-inner nav,.sharing-lineup .file-menu,.sharing-lineup #storage-status{display:none}.sharing-lineup .seat{grid-template-columns:27px minmax(95px,1fr) 58px minmax(58px,.9fr)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <button class="brand" data-page="home" aria-label="念逍遥领地"><span class="seal">念</span><span>念逍遥<small>帮战排表</small></span></button>
+    <nav aria-label="页面">
+      <button data-page="lineup">出战名单</button>
+      <button data-page="roster">人员大名单</button>
+      <button data-page="templates">团配模板</button>
+    </nav>
+    <details class="file-menu">
+      <summary>备份</summary>
+      <div class="menu-body">
+        <button type="button" id="save-backup">导出排表备份</button>
+        <button type="button" id="load-backup">导入排表备份</button>
+      </div>
+    </details>
+    <input type="file" id="backup-file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<main>
+  <section class="page home" id="home">
+    <div class="hero">
+      <canvas id="territory-canvas" tabindex="0" aria-label="帮会领地概念模型，拖动或按方向键旋转"></canvas>
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">念逍遥帮会</p>
+        <h1>帮会领地</h1>
+        <p class="hero-sub">排阵、点将、成团。</p>
+        <button class="button primary hero-cta" data-page="lineup">进入出战名单</button>
+      </div>
+      <div class="scene-actions"><span>拖动旋转 · 领地概念模型</span><button type="button" data-territory-reset>复位</button></div>
+    </div>
+    <div class="home-links" id="home-links"></div>
+  </section>
+  <section class="page" id="lineup" hidden>
+    <div class="page-head">
+      <div><h1>出战名单</h1><p id="lineup-summary"></p></div>
+      <div class="toolbar"><button id="import-lineup" class="button">导入旧排位</button><button id="copy-lineup" class="button">复制名单</button><button id="share-lineup" class="button">生成分享链接</button><button id="export-lineup" class="button primary">导出排表图片</button></div>
+    </div>
+    <div class="setup panel">
+      <label>场次 <input id="match-title" maxlength="55" placeholder="例：周六联赛"></label>
+      <label>日期 <input type="date" id="match-date"></label>
+      <div><small>当前团配</small><button id="active-template" class="link" data-page="templates"></button></div>
+    </div>
+    <div id="lineup-alerts" class="notices" aria-live="polite"></div>
+    <div class="groups" id="groups"></div>
+    <p class="footnote">点空位选人，点已排姓名查看或调位。排表图片适合直接发群。</p>
+  </section>
+  <section class="page" id="roster" hidden>
+    <div class="page-head">
+      <div><h1>人员大名单</h1><p id="roster-summary"></p></div>
+      <button class="button primary" id="add-member">添加成员</button>
+    </div>
+    <div class="panel filters">
+      <label>搜索 <input type="search" id="roster-search" placeholder="姓名、职位或职业"></label>
+      <label>职业 <select id="roster-career"></select></label>
+      <label>身份 <select id="roster-type"><option value="">全部</option><option>帮众</option><option>学徒</option></select></label>
+      <label>排位 <select id="roster-assigned"><option value="">全部</option><option value="yes">已排</option><option value="no">未排</option><option value="review">姓名待核</option></select></label>
+    </div>
+    <div class="panel table-wrap"><table><thead><tr><th scope="col">成员</th><th scope="col">职业</th><th scope="col">职位</th><th scope="col">身份</th><th scope="col">当前排位</th><th scope="col">操作</th></tr></thead><tbody id="roster-rows"></tbody></table></div>
+  </section>
+  <section class="page" id="templates" hidden>
+    <div class="page-head">
+      <div><h1>团配模板</h1><p>设置建议职业和任务。选人时可按建议职业筛选。</p></div>
+      <div class="toolbar"><button class="button" id="copy-template">另存模板</button><button class="button primary" id="apply-template">应用到出战名单</button></div>
+    </div>
+    <div class="panel setup">
+      <label>正在查看 <select id="template-select"></select></label>
+      <label>模板名称 <input id="template-name" maxlength="48"></label>
+      <span id="template-state"></span>
+    </div>
+    <div class="groups" id="template-groups"></div>
+  </section>
+<section id="share-view" class="page" hidden></section>
+</main>
+<footer><span>念逍遥 · 帮战排表</span><span id="storage-status" role="status"></span></footer>
+<dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script id="seed" type="application/json">{"members":[],"slots":{},"templates":[{"id":"guild-base","name":"空白四团团配","seats":{}}],"lineupNote":"首次使用时，点右上角「备份」，导入管理员的名单和团配备份。"}</script>
+<script>"use strict";
+const seed = JSON.parse(document.querySelector("#seed").textContent);
+const careers = ["铁衣", "血河", "碎梦", "素问", "神相", "九灵", "龙吟", "玄机", "鸿音", "潮光", "沧澜", "妙音", "惊鸿", "荒羽"];
+const colors = ["#e9e3d4","#f2ddde","#dcebf1","#f4e0e9","#dbebf7","#e8e0f3","#dcece3","#f5eacb","#f1e8d3","#def1ef","#dee7f8","#ebdff1","#f5dfca","#e8e8d8"];
+const groups = [
+  {id:"A", name:"攻一团", teams:["进攻一队","进攻二队","保镖队"]},
+  {id:"B", name:"攻二团", teams:["进攻一队","进攻二队","保镖队"]},
+  {id:"C", name:"防一团", teams:["防守一队","防守二队"]},
+  {id:"D", name:"防二团", teams:["防守一队","防守二队"]},
+];
+const allSeats = groups.flatMap(group => group.teams.flatMap((team, index) =>
+  Array.from({length:6}, (_, i) => ({
+    id: group.id + (index + 1) + "-" + (i + 1), group, team, teamIndex:index, number:i + 1,
+    label: group.name + " · " + team + " · " + (i + 1) + "位"
+  }))));
+const seatLookup = new Map(allSeats.map(seat => [seat.id, seat]));
+const STORAGE = "nianxiaoyao-lineup-20261123-v1";
+const $ = selector => document.querySelector(selector);
+const modal = $("#modal");
+const fileMenu = $(".file-menu");
+const templateSelector = $("#template-select");
+const initial = {
+  version:1, members:seed.members, slots:seed.slots, templates:seed.templates,
+  activeTemplate:seed.templates[0].id, title:seed.title || "", date:seed.date || "",
+  seatNotes:seed.seatNotes || {},
+  pendingSlots:Object.fromEntries((seed.unmatched || []).map(row => [row.seat,row.name]))
+};
+let state = structuredClone(initial);
+let storageAvailable = true;
+let damagedDraft = false;
+let selectedTemplate;
+let activePage;
+let toastTimer;
+const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+}[ch]));
+const safeText = (value, max) => {
+  if (typeof value !== "string" || value.length > max || /[\u0000-\u001f]/.test(value)) throw new Error("文本格式无效");
+  return value;
+};
+const safeId = value => {
+  if (typeof value !== "string" || !/^[A-Za-z0-9_-]{1,64}$/.test(value)) throw new Error("标识无效");
+  return value;
+};
+const isRecord = x => !!x && typeof x === "object" && !Array.isArray(x);
+
+function validate(data) {
+  if (!data || data.version !== 1 || !Array.isArray(data.members) || data.members.length > 500 ||
+      !Array.isArray(data.templates) || !data.templates.length || data.templates.length > 30 || !isRecord(data.slots)) {
+    throw new Error("请选择本排表导出的备份文件");
+  }
+  const ids = new Set(), names = new Set(), templateIds = new Set(), occupied = new Set();
+  const members = data.members.map(m => {
+    const id = safeId(m.id), name = safeText(m.name,60).trim();
+    if (!name || ids.has(id) || names.has(name) || !["帮众","学徒"].includes(m.type) ||
+        (m.career && !careers.includes(m.career))) throw new Error("成员有重名或字段无效");
+    ids.add(id); names.add(name);
+    return {id, name, career:safeText(m.career,12), position:safeText(m.position,96),
+      type:m.type, review:safeText(m.review ?? "",170)};
+  });
+  const slots = {};
+  for (const [seat, member] of Object.entries(data.slots)) {
+    if (!seatLookup.has(seat) || !ids.has(member) || occupied.has(member)) throw new Error("排位有重复或成员不存在");
+    slots[seat] = member;
+    occupied.add(member);
+  }
+  const templates = data.templates.map(t => {
+    const id = safeId(t.id), name = safeText(t.name,48).trim();
+    if (!name || templateIds.has(id) || !isRecord(t.seats)) throw new Error("团配模板无效");
+    templateIds.add(id);
+    const seats = {};
+    for (const [key, rule] of Object.entries(t.seats)) {
+      if (!seatLookup.has(key) || !isRecord(rule)) throw new Error("模板排位无效");
+      seats[key] = {career:safeText(rule.career ?? "",24), note:safeText(rule.note ?? "",120)};
+    }
+    return {id,name,seats};
+  });
+  const date = safeText(data.date,10);
+  if ((date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) || !templateIds.has(data.activeTemplate)) throw new Error("日期或当前模板无效");
+  const seatNotes = {};
+  if (data.seatNotes != null && !isRecord(data.seatNotes)) throw new Error("任务备注格式无效");
+  for (const [key,value] of Object.entries(data.seatNotes || {})) {
+    if (!seatLookup.has(key)) throw new Error("任务备注的排位无效");
+    seatNotes[key] = safeText(value,120);
+  }
+  const pendingSlots = {};
+  if (data.pendingSlots != null && !isRecord(data.pendingSlots)) throw new Error("待核排位格式无效");
+  for (const [key,value] of Object.entries(data.pendingSlots || {})) {
+    if (!seatLookup.has(key) || Object.hasOwn(slots,key)) throw new Error("待核排位无效");
+    pendingSlots[key] = safeText(value,85);
+  }
+  return {version:1,members,slots,templates,seatNotes,pendingSlots,activeTemplate:data.activeTemplate,title:safeText(data.title,55),date};
+}
+
+function parseStored() {
+  let message = "";
+  try {
+    const saved = localStorage.getItem(STORAGE);
+    if (saved) {
+      try { state = validate(JSON.parse(saved)); }
+      catch { damagedDraft = true; message = "本机旧草稿无法读取，请导入备份"; }
+    }
+  } catch { storageAvailable = false; }
+  $("#storage-status").textContent = message || (storageAvailable ? "更改自动保存到此浏览器" : "浏览器无法保存，请及时导出备份");
+}
+function save() {
+  if (damagedDraft) {
+    $("#storage-status").textContent = "旧草稿无法读取。可导出本次备份，再导入以恢复自动保存";
+    return;
+  }
+  if (storageAvailable) {
+    try {
+      localStorage.setItem(STORAGE, JSON.stringify(state));
+      $("#storage-status").textContent = "已保存到此浏览器";
+      return;
+    } catch { storageAvailable = false; }
+  }
+  $("#storage-status").textContent = "浏览器无法保存，请及时导出备份";
+}
+function toast(message) {
+  const node = $("#toast");
+  node.textContent = message;
+  node.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { node.hidden = true; }, 3300);
+}
+const memberById = id => state.members.find(m => m.id === id);
+const assignedSeat = id => allSeats.find(seat => state.slots[seat.id] === id);
+const activeTemplate = () => state.templates.find(t => t.id === state.activeTemplate);
+const ruleFor = (template, seat) => template.seats[seat.id] || {};
+const taskFor = (template,seat) => state.seatNotes[seat.id] ?? ruleFor(template,seat).note ?? "";
+const fill = career => colors[careers.indexOf(career)] || "#e7efea";
+const badge = career => career ? '<span class="tag" style="--career-fill:' + fill(career) + '">' + esc(career) + '</span>' : "待补";
+const allowed = (rule, m) => !rule.career || rule.career.split(/[、/／|，]/).map(x => x.trim()).includes(m.career);
+function option(value, label, selected) {
+  return '<option value="' + esc(value) + '"' + (selected ? " selected" : "") + ">" + esc(label) + "</option>";
+}
+function careerOptions(current, empty) {
+  return option("",empty,current === "") + careers.map(c => option(c,c,c === current)).join("");
+}
+function groupCards(template, edit) {
+  return groups.map(group => {
+    const attack = group.teams.length === 3, squad = allSeats.filter(seat => seat.group === group);
+    const filled = squad.filter(seat => state.slots[seat.id]).length;
+    return '<article class="panel group ' + (attack ? "attack" : "defense") + '"><div class="group-head"><h2>' + group.name +
+      '</h2><span>' + (edit ? squad.length + " 位" : filled + " / " + squad.length + " 位") + '</span></div>' +
+      group.teams.map((team,i) => {
+        const seats = squad.filter(s => s.teamIndex === i);
+        return '<section class="team"><header class="team-head"><h3>' + team + '</h3><small>' +
+          (edit ? "建议职业 / 任务" : seats.filter(s => state.slots[s.id]).length + "/6") + '</small></header>' +
+          seats.map(s => edit ? templateSeat(template,s) : lineupSeat(template,s)).join("") + '</section>';
+      }).join("") + '</article>';
+  }).join("");
+}
+function lineupSeat(template, seat) {
+  const member = memberById(state.slots[seat.id]), rule = ruleFor(template,seat);
+  const mismatch = member && !allowed(rule,member);
+  const hasMatchTask = Object.hasOwn(state.seatNotes,seat.id);
+  const task = taskFor(template,seat);
+  const detail = [hasMatchTask ? ("本场：" + (task || "无")) : task,
+    mismatch ? "建议 " + rule.career : "", member?.review ? "姓名待核" : "",
+    state.pendingSlots[seat.id] ? "旧排位待核：" + state.pendingSlots[seat.id] : ""].filter(Boolean).join(" · ");
+  return '<div class="seat"><span class="seat-num">' + seat.number + '</span><button class="seat-name ' +
+    (member ? "" : "empty") + '" style="--career-fill:' + (member ? fill(member.career) : "transparent") +
+    '" data-seat="' + seat.id + '" aria-label="' + esc(seat.label + " " + (member ? member.name : "选人")) + '">' +
+    esc(member ? member.name : "选人") + '</button><span class="seat-role">' +
+    (member ? badge(member.career) : esc(rule.career || "—")) +
+    '</span><span class="seat-note ' + (mismatch || state.pendingSlots[seat.id] ? "warn" : "") + '">' + esc(detail) + '</span></div>';
+}
+function templateSeat(template, seat) {
+  const rule = ruleFor(template,seat);
+  return '<div class="seat template-seat"><span class="seat-num">' + seat.number + '</span>' +
+    '<input data-rule="career" data-key="' + seat.id + '" maxlength="24" aria-label="' +
+    esc(seat.label + " 建议职业") + '" placeholder="不限" value="' + esc(rule.career) + '">' +
+    '<input data-rule="note" data-key="' + seat.id + '" maxlength="120" aria-label="' +
+    esc(seat.label + " 任务") + '" placeholder="任务备注" value="' + esc(rule.note) + '"></div>';
+}
+function renderLineup() {
+  const total = Object.keys(state.slots).length, template = activeTemplate();
+  $("#lineup-summary").textContent = "已排 " + total + " / 60 人 · 空位 " + (60 - total) + " · 未排 " + (state.members.length - total) + " 人";
+  $("#match-title").value = state.title;
+  $("#match-date").value = state.date;
+  $("#active-template").textContent = template.name;
+  $("#groups").innerHTML = groupCards(template,false);
+  const mismatch = allSeats.filter(s => {
+    const m = memberById(state.slots[s.id]);
+    return m && !allowed(ruleFor(template,s),m);
+  }).length;
+  const review = Object.values(state.slots).filter(id => memberById(id)?.review).length;
+  const notices = [];
+  if (seed.lineupNote && (seed.lineupMissing || !total)) notices.push(seed.lineupNote);
+  if (mismatch) notices.push(mismatch + " 个排位与建议职业不同");
+  if (review) notices.push(review + " 位已排成员姓名待核");
+  const pending = Object.keys(state.pendingSlots).length;
+  if (pending) notices.push(pending + " 个旧排位待核，可点空位补排");
+  $("#lineup-alerts").innerHTML = notices.map(n => '<span class="notice">' + esc(n) + "</span>").join("");
+}
+function renderRoster() {
+  const all = state.members, query = $("#roster-search").value.trim().toLowerCase();
+  const career = $("#roster-career").value, type = $("#roster-type").value, assigned = $("#roster-assigned").value;
+  const visible = all.filter(m => {
+    const seat = assignedSeat(m.id);
+    return (!career || m.career === career) && (!type || m.type === type) &&
+      (!query || [m.name,m.position,m.career].some(x => x.toLowerCase().includes(query))) &&
+      (!assigned || (assigned === "review" ? m.review : assigned === "yes" ? seat : !seat));
+  });
+  const apprentices = all.filter(m => m.type === "学徒").length;
+  const review = all.filter(m => m.review).length;
+  $("#roster-summary").textContent = all.length + " 人 · 帮众 " + (all.length - apprentices) + " · 学徒 " + apprentices +
+    (review ? " · 待核 " + review : "") + " · 当前显示 " + visible.length;
+  $("#roster-rows").innerHTML = visible.map(m => {
+    const seat = assignedSeat(m.id);
+    return '<tr><td><button class="member-link" data-member="' + m.id + '">' + esc(m.name) +
+      '</button>' + (m.review ? '<small title="' + esc(m.review) + '">姓名待核</small>' : "") +
+      '</td><td>' + badge(m.career) + '</td><td>' + esc(m.position) + '</td><td>' + m.type +
+      '</td><td>' + esc(seat?.label || "未排") + '</td><td><button class="link" aria-label="编辑 ' +
+      esc(m.name) + '" data-edit="' + m.id + '">编辑</button></td></tr>';
+  }).join("") || '<tr><td colspan="6" class="table-empty">没有符合筛选条件的成员</td></tr>';
+}
+function renderTemplates() {
+  const template = state.templates.find(t => t.id === selectedTemplate) || activeTemplate();
+  selectedTemplate = template.id;
+  templateSelector.innerHTML = state.templates.map(t => option(t.id,t.name,t.id === selectedTemplate)).join("");
+  $("#template-name").value = template.name;
+  $("#template-state").textContent = template.id === state.activeTemplate ? "已应用" : "待应用";
+  $("#apply-template").disabled = template.id === state.activeTemplate;
+  $("#template-groups").innerHTML = groupCards(template,true);
+}
+function renderHome() {
+  $("#home-links").innerHTML = [
+    ["lineup","出战名单","四团 · 已排 " + Object.keys(state.slots).length + " / 60"],
+    ["roster","人员大名单",state.members.length + " 名成员"],
+    ["templates","团配模板",activeTemplate().name],
+  ].map(([page,title,body]) => '<button class="home-link" data-page="' + page +
+    '"><strong>' + title + '</strong><span>' + esc(body) + '</span></button>').join("");
+}
+const views = {home:renderHome,lineup:renderLineup,roster:renderRoster,templates:renderTemplates};
+function showPage(page) {
+  if (!Object.hasOwn(views,page)) page = "home";
+  activePage = page;
+  for (const section of document.querySelectorAll(".page")) section.hidden = section.id !== page;
+  for (const link of document.querySelectorAll("nav [data-page]")) {
+    if (link.dataset.page === page) link.setAttribute("aria-current","page");
+    else link.removeAttribute("aria-current");
+  }
+  views[page]();
+  window.scrollTo(0,0);
+}
+function changePage(page) {
+  if (location.hash === "#" + page) showPage(page);
+  else location.hash = page;
+}
+function commit(message) {
+  save();
+  views[activePage]();
+  toast(message);
+}
+
+function showDialog(title, subtitle, html) {
+  $("#modal-content").innerHTML = '<header class="modal-head"><div><h2 id="modal-title">' + esc(title) +
+    "</h2>" + (subtitle ? "<p>" + esc(subtitle) + "</p>" : "") +
+    '</div><button class="close" type="button" aria-label="关闭">×</button></header><div class="modal-body">' + html + "</div>";
+  $(".close").onclick = () => modal.close();
+  if (!modal.open) modal.showModal();
+}
+function confirmAction(title, message, callback) {
+  showDialog(title, "", "<p>" + esc(message) + '</p><div class="modal-actions"><button type="button" class="button" id="cancel-action">取消</button><button class="button primary" type="button" id="confirm-action">确认</button></div>');
+  $("#cancel-action").onclick = () => modal.close();
+  $("#confirm-action").onclick = () => { modal.close(); callback(); };
+}
+function assign(seat, member) {
+  const other = assignedSeat(member.id), current = memberById(state.slots[seat.id]);
+  if (other?.id === seat.id) { modal.close(); return; }
+  if (other) {
+    if (current) state.slots[other.id] = current.id;
+    else delete state.slots[other.id];
+  }
+  state.slots[seat.id] = member.id;
+  delete state.pendingSlots[seat.id];
+  modal.close();
+  commit(other && current ? "已交换 " + member.name + " 与 " + current.name : "已安排 " + member.name);
+}
+function openPicker(seat) {
+  const rule = ruleFor(activeTemplate(), seat);
+  const subtitle = [seat.label, rule.career ? "建议 " + rule.career : "", taskFor(activeTemplate(),seat)].filter(Boolean).join(" · ");
+  showDialog("选择出战成员", subtitle,
+    '<div class="picker-tools"><input id="candidate-search" type="search" aria-label="搜索候选成员" placeholder="输入姓名或堂口">' +
+    '<select id="candidate-career" aria-label="候选职业">' + careerOptions("","全部职业") +
+    (rule.career ? option("recommended","按模板筛选",false) : "") + '</select>' +
+    '<select id="candidate-scope" aria-label="候选范围"><option value="all">全部成员</option><option value="free">仅未排</option></select></div>' +
+    '<p class="picker-count" id="picker-count"></p><ul class="candidate-list" id="candidates"></ul>');
+  const renderCandidates = () => {
+    const q = $("#candidate-search").value.trim().toLowerCase(), career = $("#candidate-career").value;
+    const onlyFree = $("#candidate-scope").value === "free";
+    const hall = {A:"攻一",B:"攻二",C:"防一",D:"防二"}[seat.group.id];
+    const listed = state.members.map(m => ({m,from:assignedSeat(m.id),matches:allowed(rule,m),hall:m.position.includes(hall)}))
+      .filter(({m,from,matches}) => from?.id !== seat.id && (!onlyFree || !from) &&
+        (!career || (career === "recommended" ? matches : career === m.career)) &&
+        (!q || (m.name + " " + m.position).toLowerCase().includes(q)))
+      .sort((a,b) => Number(Boolean(a.from)) - Number(Boolean(b.from)) || Number(b.matches) - Number(a.matches) || Number(b.hall) - Number(a.hall));
+    $("#picker-count").textContent = listed.length + " 位候选";
+    $("#candidates").innerHTML = listed.map(({m,from}) => '<li><button class="candidate" data-pick="' + m.id +
+      '"><strong>' + esc(m.name) + '</strong>' + badge(m.career) +
+      '<small>' + esc([m.type,from?.label || m.position,m.review ? "姓名待核" : ""].filter(Boolean).join(" · ")) +
+      '</small></button></li>').join("") || '<li class="table-empty">没有符合条件的成员</li>';
+  };
+  $("#candidate-search").oninput = renderCandidates;
+  $("#candidate-career").onchange = $("#candidate-scope").onchange = renderCandidates;
+  $("#candidates").onclick = e => {
+    const id = e.target.closest("[data-pick]")?.dataset.pick;
+    if (!id) return;
+    const m = memberById(id), from = assignedSeat(id), targetMember = memberById(state.slots[seat.id]);
+    if (from || targetMember || m.review) {
+      const result = from && targetMember ? "将与 " + targetMember.name + " 交换排位" :
+        from ? "将从 " + from.label + " 调到 " + seat.label : targetMember ? "将替换 " + targetMember.name : "将加入出战名单";
+      confirmAction("确认排位", m.name + result + (m.review ? "。该姓名待核。" : "。"), () => assign(seat,m));
+    } else assign(seat,m);
+  };
+  renderCandidates();
+  $("#candidate-search").focus();
+}
+function openMember(member, fromLineup) {
+  const seat = assignedSeat(member.id);
+  showDialog(member.name, member.review || "", '<dl class="member-facts"><dt>职业</dt><dd>' +
+    badge(member.career) + '</dd><dt>职位</dt><dd>' + esc(member.position || "—") +
+    '</dd><dt>身份</dt><dd>' + member.type + '</dd><dt>排位</dt><dd>' + esc(seat?.label || "未排") +
+    '</dd></dl><div class="modal-actions"><button class="button" id="edit-selected">编辑成员</button>' +
+    (fromLineup && seat ? '<button class="button primary" id="replace-member">换人 / 交换</button>' +
+    '<button class="button" id="edit-seat-note">编辑本场任务</button>' +
+    '<button class="button danger" id="clear-seat">移出该排位</button>' :
+    '<button class="button primary" id="assign-member">' + (seat ? "调整排位" : "安排出战") + '</button>') + '</div>');
+  $("#edit-selected").onclick = () => openEditor(member);
+  if (fromLineup && seat) {
+    $("#replace-member").onclick = () => openPicker(seat);
+    $("#edit-seat-note").onclick = () => {
+      showDialog("编辑本场任务",seat.label,'<form class="modal-form" id="note-form"><label>任务备注 <input name="task" maxlength="120" value="' +
+        esc(taskFor(activeTemplate(),seat)) + '"></label><div class="modal-actions"><button class="button primary" type="submit">保存任务</button>' +
+        '<button class="button" type="button" id="restore-note">恢复模板任务</button></div></form>');
+      const form = $("#note-form");
+      form.onsubmit = e => {
+        e.preventDefault();
+        state.seatNotes[seat.id] = form.elements.task.value.trim();
+        modal.close(); commit("本场任务已保存");
+      };
+      $("#restore-note").onclick = () => {
+        delete state.seatNotes[seat.id]; modal.close(); commit("已恢复模板任务");
+      };
+    };
+    $("#clear-seat").onclick = () => {
+      delete state.slots[seat.id];
+      modal.close();
+      commit("已腾出 " + seat.label);
+    };
+  } else $("#assign-member").onclick = () => openSeatPicker(member);
+}
+function openSeatPicker(member) {
+  const current = assignedSeat(member.id);
+  const options = allSeats.filter(s => s.id !== current?.id).map(seat => {
+    const target = memberById(state.slots[seat.id]);
+    return option(seat.id,seat.label + (target ? " · " + target.name : " · 空位"),false);
+  }).join("");
+  showDialog("安排 " + member.name,current?.label || "当前未排",
+    '<form class="modal-form" id="seat-form"><label>选择排位 <select name="target" required>' +
+    option("","请选择",true) + options + '</select></label><div><button class="button primary" type="submit">安排</button></div></form>');
+  const form = $("#seat-form");
+  form.onsubmit = e => {
+    e.preventDefault();
+    const seat = seatLookup.get(form.elements.target.value), target = memberById(state.slots[seat.id]);
+    const effect = target ? (current ? "并与 " + target.name + " 交换位置" : "并替换 " + target.name) : "";
+    if (current || target || member.review) {
+      confirmAction("确认排位","将 " + member.name + " 排到 " + seat.label + effect +
+        (member.review ? "。该姓名待核。" : "。"), () => assign(seat,member));
+    } else assign(seat,member);
+  };
+}
+function openEditor(original) {
+  const m = original || {name:"",career:"",position:"",type:"帮众",review:""};
+  showDialog(original ? "编辑成员" : "添加成员", "",
+    '<form class="modal-form" id="member-form"><label>姓名 <input name="name" required maxlength="60" value="' + esc(m.name) +
+    '"></label><label>职业 <select name="career">' + careerOptions(m.career,"待补") + '</select></label>' +
+    '<label>职位 <input name="position" maxlength="96" value="' + esc(m.position) + '"></label><label>身份 <select name="type">' +
+    ["帮众","学徒"].map(type => option(type,type,m.type === type)).join("") + '</select></label>' +
+    (m.review ? '<label>姓名核对说明（核准后可清空） <input name="review" maxlength="170" value="' + esc(m.review) + '"></label>' : "") +
+    '<div class="modal-actions"><button class="button primary" type="submit">保存成员</button>' +
+    (original ? '<button class="button danger" id="remove-member" type="button">移除成员</button>' : "") + '</div></form>');
+  const form = $("#member-form");
+  form.onsubmit = e => {
+    e.preventDefault();
+    const fields = Object.fromEntries(new FormData(form));
+    for (const key of Object.keys(fields)) fields[key] = fields[key].trim();
+    if (!fields.name || state.members.some(person => person.name === fields.name && person.id !== m.id)) {
+      form.elements.name.setCustomValidity("请填写姓名，且不能与现有成员重名");
+      form.elements.name.reportValidity();
+      return;
+    }
+    if (original) Object.assign(original,fields);
+    else state.members.push({...fields, id:newId("m"),review:""});
+    modal.close();
+    commit("已保存 " + fields.name);
+  };
+  form.elements.name.oninput = () => form.elements.name.setCustomValidity("");
+  if (original) $("#remove-member").onclick = () => {
+    const seat = assignedSeat(m.id);
+    confirmAction("移除成员", "从大名单移除 " + m.name + (seat ? "，并腾出 " + seat.label : "") + "？", () => {
+      if (seat) delete state.slots[seat.id];
+      state.members = state.members.filter(person => person.id !== m.id);
+      commit("已移除 " + m.name);
+    });
+  };
+}
+function newId(prefix) {
+  return prefix + "-" + [...crypto.getRandomValues(new Uint8Array(10))].map(n => n.toString(16).padStart(2,"0")).join("");
+}
+
+function saveBlob(blob,name) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url; link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function lineupText() {
+  const title = "念逍遥 · 出战名单" + (state.title ? " · " + state.title : "") + (state.date ? " · " + state.date : "");
+  const blocks = groups.map(g => g.name + "\n" + g.teams.map((team,i) =>
+    team + "：" + allSeats.filter(s => s.group === g && s.teamIndex === i).map(s => {
+      const m = memberById(state.slots[s.id]);
+      return s.number + "." + (m ? m.name + (m.review ? "〔待核〕" : "") + (m.career ? "（" + m.career + "）" : "") : "空位");
+    }).join("　")).join("\n"));
+  return [title,...blocks].join("\n\n");
+}
+async function copyLineup() {
+  const text = lineupText();
+  try { await navigator.clipboard.writeText(text); toast("出战名单已复制"); }
+  catch {
+    showDialog("复制出战名单","已选中文本，可手动复制。",'<textarea class="modal-copy" aria-label="出战名单文本" readonly></textarea>');
+    $(".modal-copy").value = text;
+    $(".modal-copy").select();
+  }
+}
+function exportLineup() {
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  const W = 1800, H = 1780, colW = 835, rowH = 39;
+  canvas.width = W; canvas.height = H;
+  const family = '"Microsoft YaHei","PingFang SC",sans-serif';
+  const draw = (string,x,y,size,color,bold,maxWidth) => {
+    const text = String(string ?? "");
+    ctx.fillStyle = color;
+    ctx.font = (bold ? "700 " : "") + size + "px " + family;
+    ctx.fillText(text,x,y,maxWidth);
+  };
+  const rect = (x,y,w,h,color) => {ctx.fillStyle = color; ctx.fillRect(x,y,w,h);};
+  rect(0,0,W,H,"#f3f5ef");
+  rect(0,0,W,13,"#1b594f");
+  draw("念逍遥 · 出战名单",48,78,49,"#153b35",true,1250);
+  draw([state.title,state.date,"已排 " + Object.keys(state.slots).length + " / 60"].filter(Boolean).join("  ·  "),50,119,26,"#405a50",false,1650);
+  groups.forEach((group,index) => {
+    const x = 48 + (index % 2) * 869, y = index < 2 ? 151 : 1090;
+    const tone = index < 2 ? "#f0e2d5" : "#dfebe3";
+    const rows = allSeats.filter(s => s.group === group);
+    rect(x,y,colW,52,tone);
+    draw(group.name + "  " + rows.filter(s => state.slots[s.id]).length + "/" + rows.length,
+      x + 17,y + 35,28,"#183e34",true,650);
+    let top = y + 52;
+    group.teams.forEach((team,i) => {
+      rect(x,top,colW,32,"#edf2eb");
+      draw(team,x + 17,top + 24,19,"#345248",true,300);
+      top += 32;
+      rows.filter(s => s.teamIndex === i).forEach(s => {
+        const m = memberById(state.slots[s.id]), rule = ruleFor(activeTemplate(),s);
+        rect(x,top,colW,rowH,s.number % 2 ? "#fff" : "#f7f9f5");
+        if (m) rect(x + 42,top + 3,370,rowH - 6,fill(m.career));
+        draw(s.number,x + 17,top + 27,19,"#476057",false,24);
+        draw(m ? m.name + (m.review ? "〔待核〕" : "") : "空位",x + 52,top + 27,24,"#172f2d",true,346);
+        draw(m ? (m.career || "待补") : (rule.career || "—"),x + 428,top + 27,21,"#375b50",true,118);
+        draw(taskFor(activeTemplate(),s),x + 552,top + 26,19,"#3e554e",false,265);
+        top += rowH;
+      });
+    });
+  });
+  draw("念逍遥帮会",50,H - 24,19,"#536e62",false,500);
+  canvas.toBlob(blob => {
+    if (blob) { saveBlob(blob,"念逍遥-出战名单" + (state.date ? "-" + state.date : "") + ".png"); toast("排表图片已生成"); }
+    else toast("图片生成失败，可使用复制名单");
+  },"image/png");
+}
+
+document.addEventListener("click",e => {
+  const button = e.target.closest("button");
+  if (!button) {
+    if (fileMenu.open && !e.target.closest(".file-menu")) fileMenu.open = false;
+    return;
+  }
+  const { page,seat,member,edit } = button.dataset;
+  if (page) changePage(page);
+  if (seat) {
+    const slot = seatLookup.get(seat), player = memberById(state.slots[seat]);
+    if (player) openMember(player,true);
+    else openPicker(slot);
+  }
+  if (member) openMember(memberById(member),false);
+  if (edit) openEditor(memberById(edit));
+});
+function parseSheetPaste(text) {
+  // Clipboard TSV may quote cells that contain newlines, tabs or quotes.
+  const rows = [];
+  let row = [], field = "", quoted = false;
+  const normalized = text.replace(/\r\n?/g,"\n");
+  for (let i = 0; i < normalized.length; i++) {
+    const c = normalized[i];
+    if (c === '"' && (quoted || !field)) {
+      if (quoted && normalized[i+1] === '"') {field += '"'; i++; continue;}
+      quoted = !quoted;
+    } else if (!quoted && (c === "\t" || c === "\n")) {
+      row.push(field);
+      field = "";
+      if (c === "\n") {rows.push(row); row = [];}
+    } else field += c;
+  }
+  if (quoted) throw new Error("粘贴的单元格引号不完整，请重新复制");
+  if (row.length || field) rows.push([...row,field]);
+  return rows;
+}
+function planSheetImport(text) {
+  const rows = parseSheetPaste(text);
+  if (rows.length !== 37 || rows.some(row => row.length !== 11) ||
+      rows[0][0].trim() !== "姓名" || rows[0][7].trim() !== "姓名" ||
+      rows[24][0].trim() !== "姓名" || rows[24][7].trim() !== "姓名") {
+    throw new Error("请从旧表「出战排表·新版」完整复制 D6:N42，首行和第 25 行应有两处「姓名」表头");
+  }
+  const seen = new Set(), duplicates = new Set();
+  const records = allSeats.map(seat => {
+    const left = seat.group.id === "A" || seat.group.id === "C", offset = left ? 0 : 7;
+    const gridRow = (seat.group.teams.length === 3 ? 1 : 25) + seat.teamIndex * 6 + seat.number - 1;
+    const name = rows[gridRow][offset].trim();
+    if (name && seen.has(name)) duplicates.add(name);
+    seen.add(name);
+    return {seat,name:safeText(name,60),note:safeText(rows[gridRow][offset+3].replace(/\s+/g," ").trim(),120)};
+  });
+  const byName = new Map(state.members.map(m => [m.name,m]));
+  const slots = {}, seatNotes = {}, pendingSlots = {};
+  for (const {seat,name,note} of records) {
+    const member = byName.get(name);
+    if (note) seatNotes[seat.id] = note;
+    if (!name) continue;
+    if (!member || duplicates.has(name)) pendingSlots[seat.id] = name + (duplicates.has(name) ? "（重复）" : "（名册无完全同名）");
+    else slots[seat.id] = member.id;
+  }
+  return {slots,seatNotes,pendingSlots};
+}
+$("#import-lineup").onclick = () => {
+  showDialog("导入旧排位","从原金山「出战排表·新版」复制 D6:N42，粘贴到下方。",'<form id="sheet-import"><textarea class="modal-copy" name="table" aria-label="旧排位内容" required></textarea><div class="modal-actions"><button type="submit" class="button primary">核对排位</button></div><p id="import-error" class="review-label" role="alert"></p></form>');
+  const form = $("#sheet-import");
+  form.onsubmit = e => {
+    e.preventDefault();
+    try {
+      if (form.elements.table.value.length > 100000) throw new Error("粘贴范围太大");
+      const {slots,seatNotes,pendingSlots} = planSheetImport(form.elements.table.value);
+      const pending = Object.entries(pendingSlots).map(([key, name]) => seatLookup.get(key).label + "：" + name);
+      if (!Object.keys(slots).length) throw new Error("没有找到与当前名册完全同名、且无重复的出战成员");
+      const title = "旧排位核对结果";
+      const info = "可导入 " + Object.keys(slots).length + " 人，" + pending.length + " 个排位待核。";
+      showDialog(title,info,"<p>确认后替换当前出战排位及本场任务。待核位置会留空，可在排表中手动补排。</p>" +
+        (pending.length ? '<ul class="candidate-list">' + pending.map(item => "<li>" + esc(item) + "</li>").join("") + "</ul>" : "") +
+        '<div class="modal-actions"><button class="button" id="cancel-import">取消</button><button class="button primary" id="confirm-import">导入已匹配排位</button></div>');
+      $("#cancel-import").onclick = () => modal.close();
+      $("#confirm-import").onclick = () => {
+        state.slots = slots;
+        state.seatNotes = seatNotes;
+        state.pendingSlots = pendingSlots;
+        modal.close();
+        commit(info);
+      };
+    } catch(error) {$("#import-error").textContent = error.message;}
+  };
+};
+$("#add-member").onclick = () => openEditor();
+$("#copy-lineup").onclick = copyLineup;
+$("#export-lineup").onclick = exportLineup;
+$("#roster-search").oninput = renderRoster;
+for (const field of ["career","type","assigned"]) $("#roster-" + field).onchange = renderRoster;
+$("#match-title").oninput = e => {state.title = e.target.value; save();};
+$("#match-date").onchange = e => {state.date = e.target.value; save();};
+templateSelector.onchange = e => {selectedTemplate = e.target.value; renderTemplates();};
+$("#template-name").onchange = e => {
+  const template = state.templates.find(t => t.id === selectedTemplate);
+  if (e.target.value.trim()) {template.name = e.target.value.trim(); save();}
+  renderTemplates();
+};
+$("#template-groups").addEventListener("input",e => {
+  const {rule,key} = e.target.dataset;
+  if (!rule) return;
+  const template = state.templates.find(t => t.id === selectedTemplate);
+  const seat = template.seats[key] ||= {career:"",note:""};
+  seat[rule] = e.target.value.trim();
+  save();
+});
+$("#apply-template").onclick = () => {
+  state.activeTemplate = selectedTemplate;
+  commit("已应用 " + activeTemplate().name + "，排位成员保留");
+};
+$("#copy-template").onclick = () => {
+  if (state.templates.length >= 30) {toast("已达到 30 份模板上限"); return;}
+  const original = state.templates.find(t => t.id === selectedTemplate);
+  const copy = {...structuredClone(original),id:newId("t"),name:original.name.slice(0,44) + " 副本"};
+  state.templates.push(copy);
+  selectedTemplate = copy.id;
+  commit("已另存模板");
+};
+$("#save-backup").onclick = () => {
+  fileMenu.open = false;
+  saveBlob(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),"念逍遥-排表备份.json");
+  toast("当前名单、模板和排位已导出");
+};
+$("#load-backup").onclick = () => {fileMenu.open = false; $("#backup-file").click();};
+$("#backup-file").onchange = async e => {
+  const file = e.target.files[0]; e.target.value = "";
+  if (!file) return;
+  try {
+    if (file.size > 1_000_000) throw new Error("备份文件太大");
+    const imported = validate(JSON.parse(await file.text()));
+    const message = "备份包含 " + imported.members.length + " 名成员、" + imported.templates.length +
+      " 份模板和 " + Object.keys(imported.slots).length + " 个已排位置。确认后替换当前排表草稿。";
+    confirmAction("导入排表备份",message,() => {
+      state = imported;
+      damagedDraft = false;
+      selectedTemplate = state.activeTemplate;
+      commit("已恢复排表备份");
+    });
+  } catch(error) {toast("无法导入：" + error.message);}
+};
+$("#roster-career").innerHTML = careerOptions("","全部职业");
+state = validate(state);
+parseStored();
+selectedTemplate = state.activeTemplate;
+window.addEventListener("hashchange", () => showPage(location.hash.slice(1)));
+showPage(location.hash.slice(1));
+</script>
+<script>;(function initTerritory() {
+  "use strict";
+  const canvas = document.getElementById("territory-canvas");
+  const context = canvas?.getContext("2d");
+  if (!context) return;
+
+  const faces = [];
+  const strokes = [];
+  const lights = [];
+  let seed = 3571;
+  const random = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const palette = {
+    granite: "#36595b", slate: "#284348", grout: "#6e8b83",
+    roof: "#326870", edge: "#7da99c", beam: "#6f423e", column: "#9c5e46",
+    darkWood: "#2d3a3c", wall: "#947e58", gold: "#d8a869", flame: "#ffd998",
+  };
+
+  function shade(hex, factor) {
+    const rgb = parseInt(hex.slice(1), 16);
+    const channel = (shift) => Math.min(255, Math.round(((rgb >> shift) & 255) * factor));
+    return `rgb(${channel(16)},${channel(8)},${channel(0)})`;
+  }
+
+  function polygon(points, color, factor = 1, seam = false, normal = null) {
+    faces.push({ points, color: shade(color, factor), seam, normal });
+  }
+
+  function line(points, color, weight, depthOffset = .012) {
+    strokes.push({ points, color, weight, depthOffset });
+  }
+
+  function box(x, y, z, width, height, depth, color) {
+    const a = x - width / 2, b = x + width / 2;
+    const p = z - depth / 2, q = z + depth / 2, t = y + height;
+    polygon([[a,t,p],[a,t,q],[b,t,q],[b,t,p]], color, 1.16, false, [0,1,0]);
+    polygon([[a,y,q],[b,y,q],[b,t,q],[a,t,q]], color, .95, false, [0,0,1]);
+    polygon([[b,y,q],[b,y,p],[b,t,p],[b,t,q]], color, .77, false, [1,0,0]);
+    polygon([[b,y,p],[a,y,p],[a,t,p],[b,t,p]], color, .74, false, [0,0,-1]);
+    polygon([[a,y,p],[a,y,q],[a,t,q],[a,t,p]], color, .87, false, [-1,0,0]);
+  }
+
+  function stonewalk(x, y, z, w, d, divide = 8) {
+    box(x, y - .26, z, w, .26, d, palette.granite);
+    const across = Math.max(2, Math.round(divide * d / w));
+    for (let i = 1; i < divide; i++) {
+      const lx = x - w / 2 + i * w / divide;
+      line([[lx,y+.012,z-d/2],[lx,y+.012,z+d/2]], "#203d42", .45);
+    }
+    for (let i = 1; i < across; i++) {
+      const lz = z - d / 2 + i * d / across;
+      line([[x-w/2,y+.012,lz],[x+w/2,y+.012,lz]], "#203d42", .45);
+    }
+  }
+
+  function rock(x, y, z, width, height, depth, tone, sides = 8, shapedTop = true) {
+    const ground = [], rim = [], top = [], offset = random() * Math.PI;
+    for (let k = 0; k < sides; k++) {
+      const theta = k * 2 * Math.PI / sides + offset;
+      const dx = Math.cos(theta) * width / 2, dz = Math.sin(theta) * depth / 2;
+      const radius = .85 + random() * .2;
+      const topRadius = shapedTop ? .13 + random() * .32 : .96;
+      ground.push([x + dx * radius, y, z + dz * radius]);
+      rim.push([x + dx * (.86 + random() * .19), y + height * (.40 + random() * .14), z + dz * radius]);
+      top.push([x + dx * topRadius, y + height * (shapedTop ? .78 + random() * .22 : 1), z + dz * topRadius]);
+    }
+    for (let k = 0; k < sides; k++) {
+      const n = (k + 1) % sides;
+      const faceLight = .75 + .27 * Math.sin(k * 2 * Math.PI / sides + offset + .46);
+      polygon([ground[k], ground[n], rim[n], rim[k]], tone, faceLight * .8, true);
+      polygon([rim[k], rim[n], top[n]], tone, faceLight * 1.03, true);
+      polygon([rim[k], top[n], top[k]], tone, faceLight * 1.16, true);
+    }
+    polygon(top, tone, 1.24);
+  }
+
+  function pine(x, y, z, height) {
+    box(x, y, z, .083 * height, height * .83, .083 * height, "#675f49");
+    const sides = 7;
+    for (let level = 0; level < 4; level++) {
+      const h = height * (.32 + level * .17);
+      const width = height * (.44 - level * .079);
+      const branch = x + level * height * .055;
+      const lean = (level - 2) * .045 * height;
+      const crown = [branch + .11 * height, y + h + .30 * height, z + lean];
+      const points = Array.from({ length: sides }, (_, i) => {
+        const angle = Math.PI * 2 * i / sides + level;
+        return [branch + Math.cos(angle) * width * (.64 + random() * .34),
+          y + h + (random() - .48) * height * .13,
+          z + lean + Math.sin(angle) * width];
+      });
+      polygon(points, "#20464a", .68);
+      for (let i = 0; i < sides; i++) {
+        polygon([points[i], points[(i + 1) % sides], crown], "#447669", .72 + random() * .43, true);
+      }
+    }
+  }
+
+  function roof(x, y, z, width, depth, rise) {
+    const ridge = width * .28, halfW = width / 2, halfD = depth / 2;
+    const contour = [
+      { x0: -halfW, x1: halfW, z0: halfD, z1: halfD, r0: -ridge, r1: ridge, light: 1 },
+      { x0: halfW, x1: halfW, z0: halfD, z1: -halfD, r0: ridge, r1: ridge, light: .79 },
+      { x0: halfW, x1: -halfW, z0: -halfD, z1: -halfD, r0: ridge, r1: -ridge, light: .73 },
+      { x0: -halfW, x1: -halfW, z0: -halfD, z1: halfD, r0: -ridge, r1: -ridge, light: .89 },
+    ];
+    for (const s of contour) {
+      function point(u,t) {
+        const edgeX = s.x0 + u * (s.x1 - s.x0);
+        const edgeZ = s.z0 + u * (s.z1 - s.z0);
+        const ridgeX = s.r0 + u * (s.r1 - s.r0);
+        const corner = Math.pow(Math.abs(2 * u - 1), 5) * rise * .31;
+        return [x + ridgeX * (1 - t) + edgeX * t,
+          y + rise * (1 - Math.pow(t, .70)) + corner * t * t * t,
+          z + edgeZ * t];
+      }
+      const tileCount = s.z0 === s.z1 ? 14 : 9;
+      const bandCount = 6;
+      for (let i = 0; i < tileCount; i++) {
+        const from = i / tileCount, to = (i + 1) / tileCount;
+        for (let b = 0; b < bandCount; b++) {
+          const low = b / bandCount, upper = (b + 1) / bandCount;
+          polygon([point(from,low),point(to,low),point(to,upper),point(from,upper)],
+            palette.roof, s.light * (.82 + random() * .23 + b * .028), true);
+        }
+      }
+      line(Array.from({length: tileCount + 1}, (_, i) => point(i/tileCount,1)), palette.edge, 1.45);
+      line(Array.from({length: 7}, (_, i) => point(0,i/6)), palette.edge, 1.15);
+      const tip = point(0,1);
+      const next = point(0,.86);
+      line([next, tip, [tip[0] + Math.sign(tip[0] - x) * .24, tip[1] + .20, tip[2] + Math.sign(tip[2] - z) * .21]], "#b4a278", 1.6);
+    }
+    const ridgeHeight = y + rise;
+    line([[x-ridge-.22,ridgeHeight+.25,z],[x-ridge,ridgeHeight,z],[x+ridge,ridgeHeight,z],[x+ridge+.22,ridgeHeight+.25,z]], "#b7a279", 2);
+  }
+
+  function lantern(x, y, z, size) {
+    box(x, y, z, size, size * 1.12, size, palette.gold);
+    box(x, y + size * .14, z, size * .86, size * .84, size * 1.045, palette.flame);
+    line([[x,y,z],[x,y-size*.42,z]], "#ab6249", 1.1, .04);
+    lights.push({ point: [x,y + size * .51,z], radius: size * 2.8 });
+  }
+
+  function hall(x, y, z, width, depth, wallHeight, bays = 5) {
+    const face = z + depth / 2;
+    stonewalk(x, y + .11, z, width + .7, depth + 1, bays + 2);
+    const separation = width/bays;
+    // Draw narrow sections so that sloped roofs do not sort behind the far half of a beam.
+    for (let i = 0; i < bays; i++) {
+      const section = x - width / 2 + (i + .5) * separation;
+      box(section, y + .10, z, separation, wallHeight, depth * .78, palette.wall);
+      box(section, y + .21, face - .28, separation, wallHeight * .85, .10, palette.darkWood);
+      box(section, y + wallHeight*.86, z, separation + (bays === 1 ? .28 : 0), .19, depth*.89, palette.beam);
+    }
+    for (let i = 0; i <= bays; i++) {
+      const colX = x - width/2 + separation*i;
+      for (const side of [-1, 1]) {
+        box(colX, y+.14, z + side * depth*.49, .15, wallHeight*.91, .15, palette.column);
+        box(colX, y+.15, z + side * depth*.49, .27, .12, .27, palette.grout);
+      }
+      if (i === bays) continue;
+      const mid = colX + separation / 2;
+      const opening = separation * .60;
+      const base = y + wallHeight * .21, panelHeight = wallHeight * .59;
+      box(mid, base, face-.155, opening, panelHeight, .055, "#d4a36a");
+      for (let n = -2; n <= 2; n++) {
+        box(mid + n * opening / 5.1, base, face-.119, .025, panelHeight, .023, "#5e4941");
+      }
+      for (const fraction of [.21,.43,.71,.87]) {
+        box(mid, base + panelHeight*fraction, face-.118, opening, .027, .025, "#724c3f");
+      }
+      if (i === 0 || i === bays - 1) lantern(mid, y + wallHeight*.62, face + .13, .20);
+    }
+    for (const side of [-1,1]) {
+      for (const t of [-.28,.28]) {
+        box(x + side * width*.5, y+.15, z + depth*t, .15, wallHeight*.89, .15, palette.column);
+      }
+      for (const t of [-.12,.12]) {
+        box(x + side * width*.487, y + wallHeight*.36, z + depth*t, .09, wallHeight*.39, depth*.14, "#b88a56");
+      }
+    }
+    roof(x, y + wallHeight + .07, z, width + 1.22, depth + 1.02, wallHeight * .61);
+  }
+
+  function fence(x1, z1, x2, z2, y, count) {
+    for (let i = 0; i <= count; i++) {
+      const t = i / count, x = x1 + (x2-x1) * t, z = z1 + (z2-z1) * t;
+      box(x,y,z,.095,.44,.095,palette.grout);
+      box(x,y+.43,z,.13,.072,.13,palette.granite);
+    }
+    for (const altitude of [.16,.34]) {
+      line([[x1,y+altitude,z1],[x2,y+altitude,z2]], "#8da29a", 1.35);
+    }
+  }
+
+  function builtScene() {
+    // A lake crosses the front. Buildings have individual tiled roofs and separate gallery supports.
+    rock(0,-1.40,-.65,17.0,1.58,10.5,"#36574e",14,false);
+    rock(1.6,-.89,-3.9,13.1,1.4,7.9,"#3d5b54",12,false);
+    rock(7.7,-1.01,5.2,5.6,1.18,4.4,"#375753",9,false);
+    rock(-8.0,-.97,4.4,4.2,1.06,3.7,"#365954",8,false);
+    for (let i = 0; i < 12; i++) {
+      const x = -12.3 + i * 2.03;
+      rock(x,-.35,-6.5-random()*2.6,2+random()*2.8,1.5+random()*4.9,1.8+random()*1.7,
+        i % 2 ? "#34565b" : "#294a53", 6 + i % 3);
+    }
+    rock(-9.2,-.28,-3.3,3.2,2.89,3.4,"#42675f",7);
+    rock(8.7,-.42,-1.1,3.4,3.72,3.6,"#365f5a",8);
+    stonewalk(.35,.48,.68,9.95,5.45,12);
+    stonewalk(.15,.95,-.63,8.1,4.4,9);
+    stonewalk(.02,1.29,-1.15,7.2,3.94,10);
+    hall(.07,1.29,-1.03,6.65,3.15,1.45,5);
+    hall(.07,3.32,-1.20,4.76,2.34,1.0,4);
+    for (let i=0;i<7;i++) {
+      box(.08,.13+i*.115,3.96-i*.276,2.34,.115,.56,palette.granite);
+    }
+    fence(-4.47,3.27,-1.23,3.27,.48,6);
+    fence(1.27,3.27,5.30,3.27,.48,7);
+    fence(5.30,3.25,5.30,-1.72,.48,7);
+    fence(-4.47,3.25,-4.47,-1.72,.48,7);
+    for (const x of [-3.65,-1.42,1.46,4.40]) {
+      box(x,.48,2.91,.14,.70,.14,palette.granite);
+      lantern(x,1.14,2.91,.19);
+    }
+    stonewalk(-5.75,.47,-3.19,3.8,3.0,6);
+    hall(-5.75,.47,-3.37,2.72,1.98,1.22,3);
+    stonewalk(5.72,.72,-3.88,3.24,3.0,5);
+    hall(5.72,.72,-3.88,2.34,2.02,1.26,3);
+    hall(5.72,2.55,-3.88,1.90,1.62,1.08,2);
+    hall(5.72,4.07,-3.88,1.38,1.26,.87,2);
+    line([[5.72,5.41,-3.88],[5.72,6.20,-3.88]], "#d2ad75", 1.6);
+    stonewalk(-7.45,.12,4.35,2.57,2.08,5);
+    hall(-7.45,.12,4.26,1.85,1.45,.91,2);
+    stonewalk(7.94,.22,5.0,2.7,2.44,5);
+    hall(7.94,.22,4.73,2.05,1.65,1.04,3);
+
+    // Arched wooden bridge on stone piers. Deck boards, side rails, and hangers share the 3D curve.
+    const curve = (t) => [-4.18 - 3.0*t, .26 + .63*Math.sin(Math.PI*t), 3.65 + .45*t];
+    for (let i=0;i<17;i++) {
+      const t = i / 16, [x,y,z] = curve(t);
+      box(x,y,z,.199,.085,1.09,i%2 ? "#9a7456" : "#a9865f");
+      if (i % 2 === 0) {
+        for (const side of [-1,1]) box(x,y,z + .57*side,.075,.39,.075,palette.column);
+      }
+      if (i === 3 || i === 13) box(x,-.20,z,.34,y+.2,.95,palette.slate);
+    }
+    for (const side of [-1,1]) {
+      line(Array.from({length:17},(_,i) => {const [x,y,z] = curve(i/16);return [x,y+.39,z+.57*side];}), "#b98a66",2.0);
+      line(Array.from({length:17},(_,i) => {const [x,y,z] = curve(i/16);return [x,y+.17,z+.57*side];}), "#8e644f",1.45);
+    }
+    stonewalk(4.78,.25,3.95,5.08,1.33,11);
+    for (const x of [2.35,4.94,7.33]) {
+      fence(x,4.58,x+.45,4.58,.25,2);
+    }
+    for (const [x,y,z,h] of [[-8,.26,-1.9,2.6],[-6.92,.58,-4.6,2.1],[-8.65,.20,4.45,1.8],
+      [-2.85,.73,-4.56,2.4],[2.03,.72,-5,2.3],[7.85,.60,-3.75,2.9],[8.56,.57,-1.25,1.84],
+      [9.07,.20,4.65,1.8],[7.91,.20,6.38,1.25],[5.53,.24,-.1,1.49],[-4.88,.30,1.5,1.28],
+      [-8.5,.21,-3.6,1.6],[1.3,.53,-3.62,1.53],[-5.15,.59,-5.18,1.59]]) {
+      pine(x,y,z,h);
+    }
+    for (const [x,z] of [[-10,2],[-9,5.5],[8,6.83],[9.5,5.8],[9.3,1.5],[6.67,5.8],[-3,4.97]]) {
+      rock(x,-.36,z,.8+random()*1.1,.52+random()*.53,.7+random()*.7,"#41625b",6);
+    }
+  }
+  builtScene();
+
+  const waves = Array.from({length: 150}, () => ({
+    x: (random() - .5) * 38, z: (random() - .47) * 23,
+    width: .13 + random() * .98, glow: random() * .28 + .05,
+  }));
+  const stars = Array.from({length: 86}, () => ({
+    x: random(), y: random() * .69, a: .10 + random() * .49, size: random()*1.12+.3,
+  }));
+  const resting = { azimuth: -.23, altitude: .49 };
+  let azimuth = resting.azimuth, altitude = resting.altitude;
+  let currentFrame = 0, visible = true, dragging = null;
+  canvas.tabIndex = 0;
+  canvas.setAttribute("aria-label", "念逍遥帮会领地概念模型，拖动或用方向键旋转，按 Home 复位");
+
+  function invalidate() {
+    if (!visible || document.hidden || currentFrame) return;
+    currentFrame = requestAnimationFrame(render);
+  }
+
+  function backdrop(w,h) {
+    const sky = context.createLinearGradient(0,0,0,h);
+    sky.addColorStop(0,"#0a1924");
+    sky.addColorStop(.56,"#213d45");
+    sky.addColorStop(1,"#152f39");
+    context.fillStyle = sky;
+    context.fillRect(0,0,w,h);
+    for (const s of stars) {
+      context.fillStyle = `rgba(215,218,180,${s.a})`;
+      context.fillRect(s.x*w,s.y*h,s.size,s.size);
+    }
+    const moonX = w * .84, moonY = h * .157, radius = Math.max(12, Math.min(27,h*.052));
+    const moon = context.createRadialGradient(moonX,moonY,radius*.2,moonX,moonY,radius*4.5);
+    moon.addColorStop(0,"rgba(251,213,151,.51)");
+    moon.addColorStop(.25,"rgba(237,199,141,.15)");
+    moon.addColorStop(1,"rgba(237,199,141,0)");
+    context.fillStyle = moon;
+    context.fillRect(moonX-radius*4.5, moonY-radius*4.5,radius*9,radius*9);
+    context.beginPath();
+    context.arc(moonX,moonY,radius,0,Math.PI*2);
+    context.fillStyle = "#ead5a7";
+    context.fill();
+    for (let band = 0; band < 4; band++) {
+      context.beginPath();
+      const baseline = h * (.42 + band * .069);
+      context.moveTo(0, baseline);
+      for (let x = 0; x <= w + 12; x += 12) {
+        const t = x / w;
+        const peak = Math.abs(Math.sin(t*8+band*.9) * Math.sin(t*19+.8*band));
+        const jagged = Math.sin(t*53+band) * Math.sin(t*31-1);
+        context.lineTo(x, baseline - peak*h*(.14+.012*band) + jagged*.012*h);
+      }
+      context.lineTo(w,h);
+      context.lineTo(0,h);
+      context.closePath();
+      context.fillStyle = ["#274253","#294953","#25464f","#1e3d48"][band];
+      context.fill();
+    }
+    const mist = context.createLinearGradient(0,h*.38,0,h*.72);
+    mist.addColorStop(0,"rgba(183,212,191,0)");
+    mist.addColorStop(.44,"rgba(183,212,191,.13)");
+    mist.addColorStop(1,"rgba(183,212,191,0)");
+    context.fillStyle = mist;
+    context.fillRect(0,h*.38,w,h*.34);
+  }
+
+  function render() {
+    currentFrame = 0;
+    const {width:w,height:h} = canvas.getBoundingClientRect();
+    if (!w || !h || document.hidden || !visible) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const pw = Math.round(w * ratio), ph = Math.round(h * ratio);
+    if (canvas.width !== pw || canvas.height !== ph) {
+      canvas.width=pw;
+      canvas.height=ph;
+    }
+    context.setTransform(ratio,0,0,ratio,0,0);
+    backdrop(w,h);
+    const compact = w < 700;
+    const scale = Math.min(w * (compact ? .94 : .61) / 24, h / (compact ? 18 : 15.6));
+    const centerX = w * (compact ? .52 : .705);
+    const centerY = h * (compact ? .64 : .61);
+    const cosA = Math.cos(azimuth), sinA = Math.sin(azimuth);
+    const cosH = Math.cos(altitude), sinH = Math.sin(altitude);
+    const camera = [sinA*cosH,sinH,cosA*cosH];
+    const projected = new Map();
+    function project(point) {
+      if (projected.has(point)) return projected.get(point);
+      const [x,y,z] = point;
+      const dx = x*cosA-z*sinA, dz = x*sinA+z*cosA;
+      const depth = dz*cosH+y*sinH;
+      const perspective = 1 + depth * .0105;
+      const result = [centerX+dx*scale*perspective, centerY+(dz*sinH-y*cosH)*scale*perspective,depth];
+      projected.set(point,result);
+      return result;
+    }
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    for (const wave of waves) {
+      const p = project([wave.x,-.17,wave.z]);
+      const q = project([wave.x + wave.width,-.17,wave.z]);
+      context.beginPath();
+      context.moveTo(p[0],p[1]);
+      context.lineTo(q[0],q[1]);
+      context.strokeStyle = `rgba(113,175,166,${wave.glow})`;
+      context.lineWidth = .7;
+      context.stroke();
+    }
+    const drawables = [];
+    function add(items, type) {
+      for (const item of items) {
+        if (item.normal && item.normal.reduce((dot, component, i) => dot + component*camera[i],0) <= 0) continue;
+        const points = (item.points || [item.point]).map(project);
+        const depth = points.reduce((sum, point) => sum + point[2], 0) / points.length;
+        drawables.push({item,points,depth:depth+(item.depthOffset || 0),type});
+      }
+    }
+    add(faces,"face");
+    add(strokes,"line");
+    add(lights,"light");
+    drawables.sort((a,b) => a.depth - b.depth);
+    for (const {item,points,type} of drawables) {
+      if (type === "light") {
+        const [x,y] = points[0];
+        const r = scale * item.radius;
+        const haze = context.createRadialGradient(x,y,0,x,y,r);
+        haze.addColorStop(0,"rgba(255,199,115,.30)");
+        haze.addColorStop(1,"rgba(255,199,115,0)");
+        context.fillStyle = haze;
+        context.fillRect(x-r,y-r,r*2,r*2);
+        continue;
+      }
+      context.beginPath();
+      context.moveTo(points[0][0],points[0][1]);
+      for (let i=1;i<points.length;i++) context.lineTo(points[i][0],points[i][1]);
+      if (type === "face") {
+        context.closePath();
+        context.fillStyle = item.color;
+        context.fill();
+        if (item.seam) {
+          context.strokeStyle = item.color;
+          context.lineWidth = .58;
+          context.stroke();
+        }
+      } else {
+        context.strokeStyle = item.color;
+        context.lineWidth = Math.max(.55,item.weight * Math.min(1.25,scale/20));
+        context.stroke();
+      }
+    }
+    // Keep text and buttons legible on the left while retaining depth on the right.
+    const vignette = context.createLinearGradient(0,0,compact ? 0 : w,compact ? h : 0);
+    vignette.addColorStop(0,compact ? "rgba(7,21,31,.46)" : "rgba(7,21,31,.90)");
+    vignette.addColorStop(.25,compact ? "rgba(7,21,31,.26)" : "rgba(7,21,31,.74)");
+    vignette.addColorStop(compact ? .61 : .65,"rgba(7,21,31,0)");
+    context.fillStyle = vignette;
+    context.fillRect(0,0,w,h);
+  }
+
+  function rotate(deltaA, deltaH) {
+    azimuth += deltaA;
+    altitude = Math.max(.22,Math.min(.96,altitude + deltaH));
+    invalidate();
+  }
+  function reset() {
+    azimuth = resting.azimuth;
+    altitude = resting.altitude;
+    invalidate();
+  }
+  canvas.addEventListener("pointerdown", e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    dragging = { id:e.pointerId, x:e.clientX, y:e.clientY };
+    canvas.setPointerCapture(e.pointerId);
+    canvas.classList.add("territory-dragging");
+  });
+  canvas.addEventListener("pointermove", e => {
+    if (!dragging || dragging.id !== e.pointerId) return;
+    rotate((e.clientX - dragging.x)*.009,(e.clientY - dragging.y)*.004);
+    dragging.x=e.clientX;
+    dragging.y=e.clientY;
+  });
+  for (const eventName of ["pointerup","pointercancel","lostpointercapture"]) {
+    canvas.addEventListener(eventName,e => {
+      if (dragging?.id !== e.pointerId) return;
+      dragging = null;
+      canvas.classList.remove("territory-dragging");
+    });
+  }
+  canvas.addEventListener("keydown", e => {
+    const direction = {
+      ArrowLeft: [-.12,0], ArrowRight: [.12,0], ArrowUp: [0,-.06], ArrowDown: [0,.06],
+    }[e.key];
+    if (direction) {
+      e.preventDefault();
+      rotate(...direction);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      reset();
+    }
+  });
+  document.querySelectorAll("[data-territory-reset]").forEach(button => button.addEventListener("click", reset));
+  new ResizeObserver(invalidate).observe(canvas);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(entries => {
+      visible = entries.some(entry => entry.isIntersecting);
+      invalidate();
+    }).observe(canvas);
+  }
+  document.addEventListener("visibilitychange", invalidate);
+  invalidate();
+})();
+</script>
+<script>
+"use strict";
+
+(() => {
+  const view = document.querySelector("#share-view");
+  const shareButton = document.querySelector("#share-lineup");
+  if (!view) return;
+
+  const prefix = "#share=";
+  const maxBytes = 48_000;
+  const maxLinkBody = 64_100;
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder("utf-8", {fatal:true});
+  let routeRun = 0;
+
+  function node(tag, className, value) {
+    const result = document.createElement(tag);
+    if (className) result.className = className;
+    if (value != null) result.textContent = value;
+    return result;
+  }
+
+  function encodeBytes(bytes) {
+    let binary = "";
+    for (const byte of bytes) binary += String.fromCharCode(byte);
+    return btoa(binary).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+
+  function decodeBytes(text) {
+    if (!text || text.length > maxLinkBody || !/^[A-Za-z0-9_-]+$/.test(text)) throw new Error("链接内容不完整");
+    const binary = atob(text.replace(/-/g,"+").replace(/_/g,"/"));
+    return Uint8Array.from(binary, char => char.charCodeAt(0));
+  }
+
+  async function unpackGzip(bytes) {
+    if (!("DecompressionStream" in window)) throw new Error("浏览器版本过旧，请复制链接到 Edge 或 Chrome 打开");
+    const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")).getReader();
+    const chunks = [];
+    let size = 0;
+    try {
+      for (;;) {
+        const {value,done} = await reader.read();
+        if (done) break;
+        size += value.length;
+        if (size > maxBytes) throw new Error("排表内容超出长度限制");
+        chunks.push(value);
+      }
+    } catch (error) {
+      await reader.cancel().catch(() => {});
+      throw error;
+    } finally {
+      reader.releaseLock();
+    }
+    const joined = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) {
+      joined.set(chunk,offset);
+      offset += chunk.length;
+    }
+    return joined;
+  }
+
+  function validateSnapshot(snapshot) {
+    if (!Array.isArray(snapshot) || snapshot.length !== 4 || snapshot[0] !== 1 ||
+        !Array.isArray(snapshot[3]) || !snapshot[3].length || snapshot[3].length > allSeats.length) {
+      throw new Error("排表格式无效");
+    }
+    const title = safeText(snapshot[1],55), date = safeText(snapshot[2],10);
+    if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("日期格式无效");
+    const slots = new Map(), names = new Set();
+    for (const row of snapshot[3]) {
+      if (!Array.isArray(row) || row.length !== 4) throw new Error("排位格式无效");
+      const [index,name,career,task] = row;
+      if (!Number.isInteger(index) || !allSeats[index] || slots.has(index) ||
+          !safeText(name,60).trim() || names.has(name.trim()) ||
+          !Number.isInteger(career) || career < -1 || career >= careers.length) {
+        throw new Error("排位含无效或重复成员");
+      }
+      slots.set(index,{name,career:careers[career] || "",task:safeText(task,120)});
+      names.add(name.trim());
+    }
+    return {title,date,slots};
+  }
+
+  function readCurrentSnapshot() {
+    const template = activeTemplate();
+    const rows = [];
+    allSeats.forEach((seat,index) => {
+      const member = memberById(state.slots[seat.id]);
+      if (member) rows.push([index,member.name,careers.indexOf(member.career),taskFor(template,seat)]);
+    });
+    return [1,state.title,state.date,rows];
+  }
+
+  function getShareBase() {
+    const url = new URL(shareButton.dataset.shareUrl || location.href);
+    const local = ["localhost","127.0.0.1","[::1]"].includes(url.hostname);
+    if (url.protocol !== "https:" && !(url.protocol === "http:" && local)) return null;
+    if (url.username || url.password) return null;
+    url.hash = "";
+    url.search = "";
+    return url;
+  }
+
+  async function showShareLink() {
+    if (!Object.keys(state.slots).length) {
+      toast("请先安排至少一名出战成员");
+      return;
+    }
+    let url;
+    try { url = getShareBase(); } catch {}
+    if (!url) {
+      toast("请在已发布的网页中生成链接，或导出排表图片");
+      return;
+    }
+    const snapshot = readCurrentSnapshot();
+    let bytes;
+    try {
+      validateSnapshot(snapshot);
+      bytes = encoder.encode(JSON.stringify(snapshot));
+    } catch {
+      toast("排表含有无效的姓名或备注，请核对后再分享");
+      return;
+    }
+    if (bytes.length > maxBytes) {
+      toast("排表内容过长，请导出图片");
+      return;
+    }
+    let mode = "u.";
+    if ("CompressionStream" in window) {
+      try {
+        const compressed = new Uint8Array(await new Response(
+          new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"))
+        ).arrayBuffer());
+        if (compressed.length < bytes.length) {
+          bytes = compressed;
+          mode = "z.";
+        }
+      } catch {}
+    }
+    url.hash = prefix + mode + encodeBytes(bytes);
+    const link = url.href;
+    showDialog("分享当前出战名单","收到链接的人可以打开这份只读排位。排表有变化时，重新生成链接。",
+      '<p>链接包含当前已排成员的姓名、职业、任务及场次日期。</p>' +
+      '<textarea id="lineup-share-link" class="modal-copy" style="height:6em" readonly aria-label="出战名单分享链接"></textarea>' +
+      '<div class="modal-actions"><button class="button primary" id="copy-lineup-link">复制链接</button>' +
+      '<a class="button" id="preview-lineup-link" target="_blank" rel="noopener noreferrer">预览只读排表</a></div>');
+    const field = document.querySelector("#lineup-share-link");
+    field.value = link;
+    document.querySelector("#preview-lineup-link").href = link;
+    document.querySelector("#copy-lineup-link").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(link);
+        toast("分享链接已复制");
+      } catch {
+        field.focus();
+        field.select();
+        toast("链接已选中，可手动复制");
+      }
+    };
+    field.focus();
+    field.select();
+  }
+
+  function renderHeader(title, summary) {
+    const titleBlock = node("div");
+    titleBlock.append(node("h1","",title),node("p","",summary));
+    const back = node("a","button","返回排表");
+    back.href = "#lineup";
+    const head = node("div","page-head");
+    head.append(titleBlock,back);
+    return head;
+  }
+
+  function renderReadOnly(snapshot) {
+    const {title,date,slots} = snapshot;
+    const summary = [title,date,"已排 " + slots.size + " / " + allSeats.length + " 人","只读排表"].filter(Boolean).join(" · ");
+    const content = node("div","groups");
+    for (const group of groups) {
+      const groupSeats = allSeats.map((seat,index) => ({seat,index})).filter(item => item.seat.group === group);
+      const groupCount = groupSeats.filter(item => slots.has(item.index)).length;
+      const card = node("article","panel group " + (group.teams.length === 3 ? "attack" : "defense"));
+      const head = node("div","group-head");
+      head.append(node("h2","",group.name),node("span","",groupCount + " / " + groupSeats.length + " 位"));
+      card.append(head);
+      for (const [teamIndex,team] of group.teams.entries()) {
+        const teamSeats = groupSeats.filter(item => item.seat.teamIndex === teamIndex);
+        const teamCount = teamSeats.filter(item => slots.has(item.index)).length;
+        const section = node("section","team");
+        const teamHead = node("header","team-head");
+        teamHead.append(node("h3","",team),node("small","",teamCount + "/6"));
+        section.append(teamHead);
+        for (const {seat,index} of teamSeats) {
+          const occupant = slots.get(index);
+          const row = node("div","seat");
+          const name = node("strong","seat-name",occupant ? occupant.name : "空位");
+          name.style.setProperty("--career-fill",occupant ? fill(occupant.career) : "transparent");
+          const career = node("span","seat-role",occupant ? occupant.career || "待补" : "");
+          row.append(node("span","seat-num",seat.number),name,career,node("span","seat-note",occupant?.task));
+          section.append(row);
+        }
+        card.append(section);
+      }
+      content.append(card);
+    }
+    view.replaceChildren(renderHeader("念逍遥 · 出战名单",summary),content);
+  }
+
+  async function renderShareRoute() {
+    const current = ++routeRun;
+    const hash = location.hash;
+    const sharing = hash.startsWith(prefix) || hash === "#share";
+    document.body.classList.toggle("sharing-lineup",sharing);
+    view.hidden = !sharing;
+    if (!sharing) return;
+    for (const page of document.querySelectorAll(".page")) {
+      if (page !== view) page.hidden = true;
+    }
+    view.replaceChildren(renderHeader("念逍遥 · 出战名单","正在读取分享链接"));
+    try {
+      const body = hash.slice(prefix.length), mode = body.slice(0,2);
+      if (mode !== "u." && mode !== "z.") throw new Error("链接缺少排位内容，请找发送者重新复制完整链接");
+      let bytes = decodeBytes(body.slice(2));
+      if (mode === "z.") bytes = await unpackGzip(bytes);
+      if (bytes.length > maxBytes) throw new Error("链接内容过长");
+      const snapshot = validateSnapshot(JSON.parse(decoder.decode(bytes)));
+      if (current === routeRun) renderReadOnly(snapshot);
+    } catch {
+      if (current === routeRun) view.replaceChildren(renderHeader("分享链接无法读取","请复制完整链接到新版 Edge 或 Chrome，或联系发送人重新分享。"));
+    }
+  }
+
+  if (shareButton) shareButton.addEventListener("click",showShareLink);
+  window.addEventListener("hashchange",renderShareRoute);
+  renderShareRoute();
+})();
+
+</script>
+</body>
+</html>
