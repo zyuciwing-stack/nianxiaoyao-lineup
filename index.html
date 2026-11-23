@@ -23,7 +23,7 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
 
 .sharing-lineup .top-inner nav,.sharing-lineup .file-menu,.sharing-lineup #storage-status{display:none}.sharing-lineup .seat{grid-template-columns:27px minmax(95px,1fr) 58px minmax(58px,.9fr)}
 </style>
-<link rel="stylesheet" href="./career-preview.css">
+<link rel="stylesheet" href="./territory/view.css">
 </head>
 <body>
 <header class="top">
@@ -46,16 +46,22 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
 </header>
 <main>
   <section class="page home" id="home">
-    <div class="hero">
-      <canvas id="territory-canvas" tabindex="0" aria-label="帮会领地概念模型，拖动或按方向键旋转"></canvas>
-      <div class="hero-shade"></div>
-      <div class="hero-copy">
-        <p class="eyebrow">念逍遥帮会</p>
-        <h1>帮会领地</h1>
-        <p class="hero-sub">排阵、点将、成团。</p>
-        <button class="button primary hero-cta" data-page="lineup">进入出战名单</button>
+    <div class="hero estate" data-ready="poster">
+      <div class="estate-window">
+        <img class="estate-poster" src="./territory/overview.webp" alt="念逍遥领地，石阶通向山上主殿，银龙盘踞于浮阁与金树之间">
+        <canvas id="territory-canvas" tabindex="0" aria-label="三维帮会领地。方向键旋转，加减键缩放，Home 键回到全景"></canvas>
       </div>
-      <div class="scene-actions"><span>拖动旋转 · 领地概念模型</span><button type="button" data-territory-reset>复位</button></div>
+      <div class="estate-bar">
+        <h1>帮会领地</h1>
+        <div class="estate-views" role="group" aria-label="领地视角">
+          <button type="button" data-view="overview" aria-pressed="true">全景</button>
+          <button type="button" data-view="palace" aria-pressed="false">主殿</button>
+          <button type="button" data-view="island" aria-pressed="false">浮阁</button>
+          <button type="button" data-view="dragon" aria-pressed="false">盘龙</button>
+        </div>
+        <span class="estate-hint">拖动旋转 · 点选视角</span>
+        <button class="button estate-go" data-page="lineup">进入出战名单 →</button>
+      </div>
     </div>
     <div class="home-links" id="home-links"></div>
   </section>
@@ -249,18 +255,6 @@ function option(value, label, selected) {
 function careerOptions(current, empty) {
   return option("",empty,current === "") + careers.map(c => option(c,c,c === current)).join("");
 }
-function careerPreviewButton(member) {
-  return '<button type="button" class="seat-preview-button" aria-label="' +
-    esc("预览 " + member.name + " 的职业模型") + '">预览</button>';
-}
-function isZhangHe(member) {
-  return !!member && (member.id ? member.id === "m-20" : ["張郃", "张郃"].includes(member.name));
-}
-function previewAttributes(member) {
-  if (!member?.career && !isZhangHe(member)) return "";
-  return ' data-career-preview="' + esc(member.career || "职业待补") + '"' +
-    (isZhangHe(member) ? ' data-member-preview="zhang-he"' : "");
-}
 function groupCards(template, edit) {
   return groups.map(group => {
     const attack = group.teams.length === 3, squad = allSeats.filter(seat => seat.group === group);
@@ -285,9 +279,9 @@ function lineupSeat(template, seat) {
     state.pendingSlots[seat.id] ? "旧排位待核：" + state.pendingSlots[seat.id] : ""].filter(Boolean).join(" · ");
   return '<div class="seat"><span class="seat-num">' + seat.number + '</span><div class="seat-name-wrap"><button class="seat-name ' +
     (member ? "" : "empty") + '" style="--career-fill:' + (member ? fill(member.career) : "transparent") +
-    '" data-seat="' + seat.id + '"' + previewAttributes(member) +
+    '" data-seat="' + seat.id + '"' +
     ' aria-label="' + esc(seat.label + " " + (member ? member.name : "选人")) + '">' +
-    esc(member ? member.name : "选人") + '</button>' + (member?.career ? careerPreviewButton(member) : "") +
+    esc(member ? member.name : "选人") + '</button>' +
     '</div><span class="seat-role">' +
     (member ? badge(member.career) : esc(rule.career || "—")) +
     '</span><span class="seat-note ' + (mismatch || state.pendingSlots[seat.id] ? "warn" : "") + '">' + esc(detail) + '</span></div>';
@@ -335,8 +329,8 @@ function renderRoster() {
     (review ? " · 待核 " + review : "") + " · 当前显示 " + visible.length;
   $("#roster-rows").innerHTML = visible.map(m => {
     const seat = assignedSeat(m.id);
-    return '<tr><td><button class="member-link" data-member="' + m.id + '"' + (isZhangHe(m) ? previewAttributes(m) : "") + '>' + esc(m.name) +
-      '</button>' + (isZhangHe(m) ? careerPreviewButton(m) : "") + (m.review ? '<small title="' + esc(m.review) + '">姓名待核</small>' : "") +
+    return '<tr><td><button class="member-link" data-member="' + m.id + '"' + '>' + esc(m.name) +
+      '</button>' + (m.review ? '<small title="' + esc(m.review) + '">姓名待核</small>' : "") +
       '</td><td>' + badge(m.career) + '</td><td>' + esc(m.position) + '</td><td>' + m.type +
       '</td><td>' + esc(seat?.label || "未排") + '</td><td><button class="link" aria-label="编辑 ' +
       esc(m.name) + '" data-edit="' + m.id + '">编辑</button></td></tr>';
@@ -761,482 +755,17 @@ selectedTemplate = state.activeTemplate;
 window.addEventListener("hashchange", () => showPage(location.hash.slice(1)));
 showPage(location.hash.slice(1));
 </script>
-<script>;(function initTerritory() {
-  "use strict";
-  const canvas = document.getElementById("territory-canvas");
-  const context = canvas?.getContext("2d");
-  if (!context) return;
-
-  const faces = [];
-  const strokes = [];
-  const lights = [];
-  let seed = 3571;
-  const random = () => {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 4294967296;
-  };
-  const palette = {
-    granite: "#36595b", slate: "#284348", grout: "#6e8b83",
-    roof: "#326870", edge: "#7da99c", beam: "#6f423e", column: "#9c5e46",
-    darkWood: "#2d3a3c", wall: "#947e58", gold: "#d8a869", flame: "#ffd998",
-  };
-
-  function shade(hex, factor) {
-    const rgb = parseInt(hex.slice(1), 16);
-    const channel = (shift) => Math.min(255, Math.round(((rgb >> shift) & 255) * factor));
-    return `rgb(${channel(16)},${channel(8)},${channel(0)})`;
-  }
-
-  function polygon(points, color, factor = 1, seam = false, normal = null) {
-    faces.push({ points, color: shade(color, factor), seam, normal });
-  }
-
-  function line(points, color, weight, depthOffset = .012) {
-    strokes.push({ points, color, weight, depthOffset });
-  }
-
-  function box(x, y, z, width, height, depth, color) {
-    const a = x - width / 2, b = x + width / 2;
-    const p = z - depth / 2, q = z + depth / 2, t = y + height;
-    polygon([[a,t,p],[a,t,q],[b,t,q],[b,t,p]], color, 1.16, false, [0,1,0]);
-    polygon([[a,y,q],[b,y,q],[b,t,q],[a,t,q]], color, .95, false, [0,0,1]);
-    polygon([[b,y,q],[b,y,p],[b,t,p],[b,t,q]], color, .77, false, [1,0,0]);
-    polygon([[b,y,p],[a,y,p],[a,t,p],[b,t,p]], color, .74, false, [0,0,-1]);
-    polygon([[a,y,p],[a,y,q],[a,t,q],[a,t,p]], color, .87, false, [-1,0,0]);
-  }
-
-  function stonewalk(x, y, z, w, d, divide = 8) {
-    box(x, y - .26, z, w, .26, d, palette.granite);
-    const across = Math.max(2, Math.round(divide * d / w));
-    for (let i = 1; i < divide; i++) {
-      const lx = x - w / 2 + i * w / divide;
-      line([[lx,y+.012,z-d/2],[lx,y+.012,z+d/2]], "#203d42", .45);
-    }
-    for (let i = 1; i < across; i++) {
-      const lz = z - d / 2 + i * d / across;
-      line([[x-w/2,y+.012,lz],[x+w/2,y+.012,lz]], "#203d42", .45);
-    }
-  }
-
-  function rock(x, y, z, width, height, depth, tone, sides = 8, shapedTop = true) {
-    const ground = [], rim = [], top = [], offset = random() * Math.PI;
-    for (let k = 0; k < sides; k++) {
-      const theta = k * 2 * Math.PI / sides + offset;
-      const dx = Math.cos(theta) * width / 2, dz = Math.sin(theta) * depth / 2;
-      const radius = .85 + random() * .2;
-      const topRadius = shapedTop ? .13 + random() * .32 : .96;
-      ground.push([x + dx * radius, y, z + dz * radius]);
-      rim.push([x + dx * (.86 + random() * .19), y + height * (.40 + random() * .14), z + dz * radius]);
-      top.push([x + dx * topRadius, y + height * (shapedTop ? .78 + random() * .22 : 1), z + dz * topRadius]);
-    }
-    for (let k = 0; k < sides; k++) {
-      const n = (k + 1) % sides;
-      const faceLight = .75 + .27 * Math.sin(k * 2 * Math.PI / sides + offset + .46);
-      polygon([ground[k], ground[n], rim[n], rim[k]], tone, faceLight * .8, true);
-      polygon([rim[k], rim[n], top[n]], tone, faceLight * 1.03, true);
-      polygon([rim[k], top[n], top[k]], tone, faceLight * 1.16, true);
-    }
-    polygon(top, tone, 1.24);
-  }
-
-  function pine(x, y, z, height) {
-    box(x, y, z, .083 * height, height * .83, .083 * height, "#675f49");
-    const sides = 7;
-    for (let level = 0; level < 4; level++) {
-      const h = height * (.32 + level * .17);
-      const width = height * (.44 - level * .079);
-      const branch = x + level * height * .055;
-      const lean = (level - 2) * .045 * height;
-      const crown = [branch + .11 * height, y + h + .30 * height, z + lean];
-      const points = Array.from({ length: sides }, (_, i) => {
-        const angle = Math.PI * 2 * i / sides + level;
-        return [branch + Math.cos(angle) * width * (.64 + random() * .34),
-          y + h + (random() - .48) * height * .13,
-          z + lean + Math.sin(angle) * width];
-      });
-      polygon(points, "#20464a", .68);
-      for (let i = 0; i < sides; i++) {
-        polygon([points[i], points[(i + 1) % sides], crown], "#447669", .72 + random() * .43, true);
-      }
-    }
-  }
-
-  function roof(x, y, z, width, depth, rise) {
-    const ridge = width * .28, halfW = width / 2, halfD = depth / 2;
-    const contour = [
-      { x0: -halfW, x1: halfW, z0: halfD, z1: halfD, r0: -ridge, r1: ridge, light: 1 },
-      { x0: halfW, x1: halfW, z0: halfD, z1: -halfD, r0: ridge, r1: ridge, light: .79 },
-      { x0: halfW, x1: -halfW, z0: -halfD, z1: -halfD, r0: ridge, r1: -ridge, light: .73 },
-      { x0: -halfW, x1: -halfW, z0: -halfD, z1: halfD, r0: -ridge, r1: -ridge, light: .89 },
-    ];
-    for (const s of contour) {
-      function point(u,t) {
-        const edgeX = s.x0 + u * (s.x1 - s.x0);
-        const edgeZ = s.z0 + u * (s.z1 - s.z0);
-        const ridgeX = s.r0 + u * (s.r1 - s.r0);
-        const corner = Math.pow(Math.abs(2 * u - 1), 5) * rise * .31;
-        return [x + ridgeX * (1 - t) + edgeX * t,
-          y + rise * (1 - Math.pow(t, .70)) + corner * t * t * t,
-          z + edgeZ * t];
-      }
-      const tileCount = s.z0 === s.z1 ? 14 : 9;
-      const bandCount = 6;
-      for (let i = 0; i < tileCount; i++) {
-        const from = i / tileCount, to = (i + 1) / tileCount;
-        for (let b = 0; b < bandCount; b++) {
-          const low = b / bandCount, upper = (b + 1) / bandCount;
-          polygon([point(from,low),point(to,low),point(to,upper),point(from,upper)],
-            palette.roof, s.light * (.82 + random() * .23 + b * .028), true);
-        }
-      }
-      line(Array.from({length: tileCount + 1}, (_, i) => point(i/tileCount,1)), palette.edge, 1.45);
-      line(Array.from({length: 7}, (_, i) => point(0,i/6)), palette.edge, 1.15);
-      const tip = point(0,1);
-      const next = point(0,.86);
-      line([next, tip, [tip[0] + Math.sign(tip[0] - x) * .24, tip[1] + .20, tip[2] + Math.sign(tip[2] - z) * .21]], "#b4a278", 1.6);
-    }
-    const ridgeHeight = y + rise;
-    line([[x-ridge-.22,ridgeHeight+.25,z],[x-ridge,ridgeHeight,z],[x+ridge,ridgeHeight,z],[x+ridge+.22,ridgeHeight+.25,z]], "#b7a279", 2);
-  }
-
-  function lantern(x, y, z, size) {
-    box(x, y, z, size, size * 1.12, size, palette.gold);
-    box(x, y + size * .14, z, size * .86, size * .84, size * 1.045, palette.flame);
-    line([[x,y,z],[x,y-size*.42,z]], "#ab6249", 1.1, .04);
-    lights.push({ point: [x,y + size * .51,z], radius: size * 2.8 });
-  }
-
-  function hall(x, y, z, width, depth, wallHeight, bays = 5) {
-    const face = z + depth / 2;
-    stonewalk(x, y + .11, z, width + .7, depth + 1, bays + 2);
-    const separation = width/bays;
-    // Draw narrow sections so that sloped roofs do not sort behind the far half of a beam.
-    for (let i = 0; i < bays; i++) {
-      const section = x - width / 2 + (i + .5) * separation;
-      box(section, y + .10, z, separation, wallHeight, depth * .78, palette.wall);
-      box(section, y + .21, face - .28, separation, wallHeight * .85, .10, palette.darkWood);
-      box(section, y + wallHeight*.86, z, separation + (bays === 1 ? .28 : 0), .19, depth*.89, palette.beam);
-    }
-    for (let i = 0; i <= bays; i++) {
-      const colX = x - width/2 + separation*i;
-      for (const side of [-1, 1]) {
-        box(colX, y+.14, z + side * depth*.49, .15, wallHeight*.91, .15, palette.column);
-        box(colX, y+.15, z + side * depth*.49, .27, .12, .27, palette.grout);
-      }
-      if (i === bays) continue;
-      const mid = colX + separation / 2;
-      const opening = separation * .60;
-      const base = y + wallHeight * .21, panelHeight = wallHeight * .59;
-      box(mid, base, face-.155, opening, panelHeight, .055, "#d4a36a");
-      for (let n = -2; n <= 2; n++) {
-        box(mid + n * opening / 5.1, base, face-.119, .025, panelHeight, .023, "#5e4941");
-      }
-      for (const fraction of [.21,.43,.71,.87]) {
-        box(mid, base + panelHeight*fraction, face-.118, opening, .027, .025, "#724c3f");
-      }
-      if (i === 0 || i === bays - 1) lantern(mid, y + wallHeight*.62, face + .13, .20);
-    }
-    for (const side of [-1,1]) {
-      for (const t of [-.28,.28]) {
-        box(x + side * width*.5, y+.15, z + depth*t, .15, wallHeight*.89, .15, palette.column);
-      }
-      for (const t of [-.12,.12]) {
-        box(x + side * width*.487, y + wallHeight*.36, z + depth*t, .09, wallHeight*.39, depth*.14, "#b88a56");
-      }
-    }
-    roof(x, y + wallHeight + .07, z, width + 1.22, depth + 1.02, wallHeight * .61);
-  }
-
-  function fence(x1, z1, x2, z2, y, count) {
-    for (let i = 0; i <= count; i++) {
-      const t = i / count, x = x1 + (x2-x1) * t, z = z1 + (z2-z1) * t;
-      box(x,y,z,.095,.44,.095,palette.grout);
-      box(x,y+.43,z,.13,.072,.13,palette.granite);
-    }
-    for (const altitude of [.16,.34]) {
-      line([[x1,y+altitude,z1],[x2,y+altitude,z2]], "#8da29a", 1.35);
-    }
-  }
-
-  function builtScene() {
-    // A lake crosses the front. Buildings have individual tiled roofs and separate gallery supports.
-    rock(0,-1.40,-.65,17.0,1.58,10.5,"#36574e",14,false);
-    rock(1.6,-.89,-3.9,13.1,1.4,7.9,"#3d5b54",12,false);
-    rock(7.7,-1.01,5.2,5.6,1.18,4.4,"#375753",9,false);
-    rock(-8.0,-.97,4.4,4.2,1.06,3.7,"#365954",8,false);
-    for (let i = 0; i < 12; i++) {
-      const x = -12.3 + i * 2.03;
-      rock(x,-.35,-6.5-random()*2.6,2+random()*2.8,1.5+random()*4.9,1.8+random()*1.7,
-        i % 2 ? "#34565b" : "#294a53", 6 + i % 3);
-    }
-    rock(-9.2,-.28,-3.3,3.2,2.89,3.4,"#42675f",7);
-    rock(8.7,-.42,-1.1,3.4,3.72,3.6,"#365f5a",8);
-    stonewalk(.35,.48,.68,9.95,5.45,12);
-    stonewalk(.15,.95,-.63,8.1,4.4,9);
-    stonewalk(.02,1.29,-1.15,7.2,3.94,10);
-    hall(.07,1.29,-1.03,6.65,3.15,1.45,5);
-    hall(.07,3.32,-1.20,4.76,2.34,1.0,4);
-    for (let i=0;i<7;i++) {
-      box(.08,.13+i*.115,3.96-i*.276,2.34,.115,.56,palette.granite);
-    }
-    fence(-4.47,3.27,-1.23,3.27,.48,6);
-    fence(1.27,3.27,5.30,3.27,.48,7);
-    fence(5.30,3.25,5.30,-1.72,.48,7);
-    fence(-4.47,3.25,-4.47,-1.72,.48,7);
-    for (const x of [-3.65,-1.42,1.46,4.40]) {
-      box(x,.48,2.91,.14,.70,.14,palette.granite);
-      lantern(x,1.14,2.91,.19);
-    }
-    stonewalk(-5.75,.47,-3.19,3.8,3.0,6);
-    hall(-5.75,.47,-3.37,2.72,1.98,1.22,3);
-    stonewalk(5.72,.72,-3.88,3.24,3.0,5);
-    hall(5.72,.72,-3.88,2.34,2.02,1.26,3);
-    hall(5.72,2.55,-3.88,1.90,1.62,1.08,2);
-    hall(5.72,4.07,-3.88,1.38,1.26,.87,2);
-    line([[5.72,5.41,-3.88],[5.72,6.20,-3.88]], "#d2ad75", 1.6);
-    stonewalk(-7.45,.12,4.35,2.57,2.08,5);
-    hall(-7.45,.12,4.26,1.85,1.45,.91,2);
-    stonewalk(7.94,.22,5.0,2.7,2.44,5);
-    hall(7.94,.22,4.73,2.05,1.65,1.04,3);
-
-    // Arched wooden bridge on stone piers. Deck boards, side rails, and hangers share the 3D curve.
-    const curve = (t) => [-4.18 - 3.0*t, .26 + .63*Math.sin(Math.PI*t), 3.65 + .45*t];
-    for (let i=0;i<17;i++) {
-      const t = i / 16, [x,y,z] = curve(t);
-      box(x,y,z,.199,.085,1.09,i%2 ? "#9a7456" : "#a9865f");
-      if (i % 2 === 0) {
-        for (const side of [-1,1]) box(x,y,z + .57*side,.075,.39,.075,palette.column);
-      }
-      if (i === 3 || i === 13) box(x,-.20,z,.34,y+.2,.95,palette.slate);
-    }
-    for (const side of [-1,1]) {
-      line(Array.from({length:17},(_,i) => {const [x,y,z] = curve(i/16);return [x,y+.39,z+.57*side];}), "#b98a66",2.0);
-      line(Array.from({length:17},(_,i) => {const [x,y,z] = curve(i/16);return [x,y+.17,z+.57*side];}), "#8e644f",1.45);
-    }
-    stonewalk(4.78,.25,3.95,5.08,1.33,11);
-    for (const x of [2.35,4.94,7.33]) {
-      fence(x,4.58,x+.45,4.58,.25,2);
-    }
-    for (const [x,y,z,h] of [[-8,.26,-1.9,2.6],[-6.92,.58,-4.6,2.1],[-8.65,.20,4.45,1.8],
-      [-2.85,.73,-4.56,2.4],[2.03,.72,-5,2.3],[7.85,.60,-3.75,2.9],[8.56,.57,-1.25,1.84],
-      [9.07,.20,4.65,1.8],[7.91,.20,6.38,1.25],[5.53,.24,-.1,1.49],[-4.88,.30,1.5,1.28],
-      [-8.5,.21,-3.6,1.6],[1.3,.53,-3.62,1.53],[-5.15,.59,-5.18,1.59]]) {
-      pine(x,y,z,h);
-    }
-    for (const [x,z] of [[-10,2],[-9,5.5],[8,6.83],[9.5,5.8],[9.3,1.5],[6.67,5.8],[-3,4.97]]) {
-      rock(x,-.36,z,.8+random()*1.1,.52+random()*.53,.7+random()*.7,"#41625b",6);
-    }
-  }
-  builtScene();
-
-  const waves = Array.from({length: 150}, () => ({
-    x: (random() - .5) * 38, z: (random() - .47) * 23,
-    width: .13 + random() * .98, glow: random() * .28 + .05,
-  }));
-  const stars = Array.from({length: 86}, () => ({
-    x: random(), y: random() * .69, a: .10 + random() * .49, size: random()*1.12+.3,
-  }));
-  const resting = { azimuth: -.23, altitude: .49 };
-  let azimuth = resting.azimuth, altitude = resting.altitude;
-  let currentFrame = 0, visible = true, dragging = null;
-  canvas.tabIndex = 0;
-  canvas.setAttribute("aria-label", "念逍遥帮会领地概念模型，拖动或用方向键旋转，按 Home 复位");
-
-  function invalidate() {
-    if (!visible || document.hidden || currentFrame) return;
-    currentFrame = requestAnimationFrame(render);
-  }
-
-  function backdrop(w,h) {
-    const sky = context.createLinearGradient(0,0,0,h);
-    sky.addColorStop(0,"#0a1924");
-    sky.addColorStop(.56,"#213d45");
-    sky.addColorStop(1,"#152f39");
-    context.fillStyle = sky;
-    context.fillRect(0,0,w,h);
-    for (const s of stars) {
-      context.fillStyle = `rgba(215,218,180,${s.a})`;
-      context.fillRect(s.x*w,s.y*h,s.size,s.size);
-    }
-    const moonX = w * .84, moonY = h * .157, radius = Math.max(12, Math.min(27,h*.052));
-    const moon = context.createRadialGradient(moonX,moonY,radius*.2,moonX,moonY,radius*4.5);
-    moon.addColorStop(0,"rgba(251,213,151,.51)");
-    moon.addColorStop(.25,"rgba(237,199,141,.15)");
-    moon.addColorStop(1,"rgba(237,199,141,0)");
-    context.fillStyle = moon;
-    context.fillRect(moonX-radius*4.5, moonY-radius*4.5,radius*9,radius*9);
-    context.beginPath();
-    context.arc(moonX,moonY,radius,0,Math.PI*2);
-    context.fillStyle = "#ead5a7";
-    context.fill();
-    for (let band = 0; band < 4; band++) {
-      context.beginPath();
-      const baseline = h * (.42 + band * .069);
-      context.moveTo(0, baseline);
-      for (let x = 0; x <= w + 12; x += 12) {
-        const t = x / w;
-        const peak = Math.abs(Math.sin(t*8+band*.9) * Math.sin(t*19+.8*band));
-        const jagged = Math.sin(t*53+band) * Math.sin(t*31-1);
-        context.lineTo(x, baseline - peak*h*(.14+.012*band) + jagged*.012*h);
-      }
-      context.lineTo(w,h);
-      context.lineTo(0,h);
-      context.closePath();
-      context.fillStyle = ["#274253","#294953","#25464f","#1e3d48"][band];
-      context.fill();
-    }
-    const mist = context.createLinearGradient(0,h*.38,0,h*.72);
-    mist.addColorStop(0,"rgba(183,212,191,0)");
-    mist.addColorStop(.44,"rgba(183,212,191,.13)");
-    mist.addColorStop(1,"rgba(183,212,191,0)");
-    context.fillStyle = mist;
-    context.fillRect(0,h*.38,w,h*.34);
-  }
-
-  function render() {
-    currentFrame = 0;
-    const {width:w,height:h} = canvas.getBoundingClientRect();
-    if (!w || !h || document.hidden || !visible) return;
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    const pw = Math.round(w * ratio), ph = Math.round(h * ratio);
-    if (canvas.width !== pw || canvas.height !== ph) {
-      canvas.width=pw;
-      canvas.height=ph;
-    }
-    context.setTransform(ratio,0,0,ratio,0,0);
-    backdrop(w,h);
-    const compact = w < 700;
-    const scale = Math.min(w * (compact ? .94 : .61) / 24, h / (compact ? 18 : 15.6));
-    const centerX = w * (compact ? .52 : .705);
-    const centerY = h * (compact ? .64 : .61);
-    const cosA = Math.cos(azimuth), sinA = Math.sin(azimuth);
-    const cosH = Math.cos(altitude), sinH = Math.sin(altitude);
-    const camera = [sinA*cosH,sinH,cosA*cosH];
-    const projected = new Map();
-    function project(point) {
-      if (projected.has(point)) return projected.get(point);
-      const [x,y,z] = point;
-      const dx = x*cosA-z*sinA, dz = x*sinA+z*cosA;
-      const depth = dz*cosH+y*sinH;
-      const perspective = 1 + depth * .0105;
-      const result = [centerX+dx*scale*perspective, centerY+(dz*sinH-y*cosH)*scale*perspective,depth];
-      projected.set(point,result);
-      return result;
-    }
-    context.lineCap = "round";
-    context.lineJoin = "round";
-    for (const wave of waves) {
-      const p = project([wave.x,-.17,wave.z]);
-      const q = project([wave.x + wave.width,-.17,wave.z]);
-      context.beginPath();
-      context.moveTo(p[0],p[1]);
-      context.lineTo(q[0],q[1]);
-      context.strokeStyle = `rgba(113,175,166,${wave.glow})`;
-      context.lineWidth = .7;
-      context.stroke();
-    }
-    const drawables = [];
-    function add(items, type) {
-      for (const item of items) {
-        if (item.normal && item.normal.reduce((dot, component, i) => dot + component*camera[i],0) <= 0) continue;
-        const points = (item.points || [item.point]).map(project);
-        const depth = points.reduce((sum, point) => sum + point[2], 0) / points.length;
-        drawables.push({item,points,depth:depth+(item.depthOffset || 0),type});
-      }
-    }
-    add(faces,"face");
-    add(strokes,"line");
-    add(lights,"light");
-    drawables.sort((a,b) => a.depth - b.depth);
-    for (const {item,points,type} of drawables) {
-      if (type === "light") {
-        const [x,y] = points[0];
-        const r = scale * item.radius;
-        const haze = context.createRadialGradient(x,y,0,x,y,r);
-        haze.addColorStop(0,"rgba(255,199,115,.30)");
-        haze.addColorStop(1,"rgba(255,199,115,0)");
-        context.fillStyle = haze;
-        context.fillRect(x-r,y-r,r*2,r*2);
-        continue;
-      }
-      context.beginPath();
-      context.moveTo(points[0][0],points[0][1]);
-      for (let i=1;i<points.length;i++) context.lineTo(points[i][0],points[i][1]);
-      if (type === "face") {
-        context.closePath();
-        context.fillStyle = item.color;
-        context.fill();
-        if (item.seam) {
-          context.strokeStyle = item.color;
-          context.lineWidth = .58;
-          context.stroke();
-        }
-      } else {
-        context.strokeStyle = item.color;
-        context.lineWidth = Math.max(.55,item.weight * Math.min(1.25,scale/20));
-        context.stroke();
-      }
-    }
-    // Keep text and buttons legible on the left while retaining depth on the right.
-    const vignette = context.createLinearGradient(0,0,compact ? 0 : w,compact ? h : 0);
-    vignette.addColorStop(0,compact ? "rgba(7,21,31,.46)" : "rgba(7,21,31,.90)");
-    vignette.addColorStop(.25,compact ? "rgba(7,21,31,.26)" : "rgba(7,21,31,.74)");
-    vignette.addColorStop(compact ? .61 : .65,"rgba(7,21,31,0)");
-    context.fillStyle = vignette;
-    context.fillRect(0,0,w,h);
-  }
-
-  function rotate(deltaA, deltaH) {
-    azimuth += deltaA;
-    altitude = Math.max(.22,Math.min(.96,altitude + deltaH));
-    invalidate();
-  }
-  function reset() {
-    azimuth = resting.azimuth;
-    altitude = resting.altitude;
-    invalidate();
-  }
-  canvas.addEventListener("pointerdown", e => {
-    if (!e.isPrimary || e.button !== 0) return;
-    dragging = { id:e.pointerId, x:e.clientX, y:e.clientY };
-    canvas.setPointerCapture(e.pointerId);
-    canvas.classList.add("territory-dragging");
+<script>
+(() => {
+  const hero = document.querySelector(".estate");
+  if (location.protocol === "file:") { hero.dataset.ready = "fallback"; return; }
+  const observe = new IntersectionObserver(async entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observe.disconnect();
+    try { (await import("./territory/viewer.mjs")).mount(hero); }
+    catch (error) { hero.dataset.ready = "fallback"; console.error(error); }
   });
-  canvas.addEventListener("pointermove", e => {
-    if (!dragging || dragging.id !== e.pointerId) return;
-    rotate((e.clientX - dragging.x)*.009,(e.clientY - dragging.y)*.004);
-    dragging.x=e.clientX;
-    dragging.y=e.clientY;
-  });
-  for (const eventName of ["pointerup","pointercancel","lostpointercapture"]) {
-    canvas.addEventListener(eventName,e => {
-      if (dragging?.id !== e.pointerId) return;
-      dragging = null;
-      canvas.classList.remove("territory-dragging");
-    });
-  }
-  canvas.addEventListener("keydown", e => {
-    const direction = {
-      ArrowLeft: [-.12,0], ArrowRight: [.12,0], ArrowUp: [0,-.06], ArrowDown: [0,.06],
-    }[e.key];
-    if (direction) {
-      e.preventDefault();
-      rotate(...direction);
-    } else if (e.key === "Home") {
-      e.preventDefault();
-      reset();
-    }
-  });
-  document.querySelectorAll("[data-territory-reset]").forEach(button => button.addEventListener("click", reset));
-  new ResizeObserver(invalidate).observe(canvas);
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(entries => {
-      visible = entries.some(entry => entry.isIntersecting);
-      invalidate();
-    }).observe(canvas);
-  }
-  document.addEventListener("visibilitychange", invalidate);
-  invalidate();
+  observe.observe(hero);
 })();
 </script>
 <script>
@@ -1436,15 +965,9 @@ showPage(location.hash.slice(1));
           const row = node("div","seat");
           const name = node("strong","seat-name",occupant ? occupant.name : "空位");
           name.style.setProperty("--career-fill",occupant ? fill(occupant.career) : "transparent");
-          if (occupant?.career) {
-            name.dataset.careerPreview = occupant.career;
-            if (isZhangHe(occupant)) name.dataset.memberPreview = "zhang-he";
-            name.tabIndex = 0;
-          }
           const career = node("span","seat-role",occupant ? occupant.career || "待补" : "");
           const nameCell = node("div","seat-name-wrap");
           nameCell.append(name);
-          if (occupant?.career) nameCell.insertAdjacentHTML("beforeend",careerPreviewButton(occupant));
           row.append(node("span","seat-num",seat.number),nameCell,career,node("span","seat-note",occupant?.task));
           section.append(row);
         }
@@ -1485,6 +1008,6 @@ showPage(location.hash.slice(1));
 })();
 
 </script>
-<script src="./career-preview.js" defer></script>
+
 </body>
 </html>
