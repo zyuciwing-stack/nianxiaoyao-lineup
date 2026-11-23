@@ -132,6 +132,41 @@
 
 .career-preview.is-touch .career-preview-close { display: block; }
 
+.career-preview [hidden] { display: none !important; }
+.career-preview.is-personal {
+  width: min(368px, calc(100vw - 24px));
+  pointer-events: auto;
+  background: #14282d;
+  border-color: #789798;
+}
+.is-personal .career-preview-stage {
+  height: min(43vh, 385px);
+  max-height: none;
+  background: radial-gradient(ellipse at 50% 92%, #adc1bd 0%, #6d898c 21%, #425d68 43%, #233b49 75%, #182c38);
+}
+.is-personal .career-preview-stage::before {
+  inset: auto auto 3.4% 24%;
+  width: 52%;
+  height: 5%;
+  border: 0;
+  background: radial-gradient(ellipse, #26383d8c, transparent 69%);
+}
+.is-personal .career-preview-close { display: block; }
+.portrait-still { position: absolute; height: 89%; max-width: 90%; object-fit: contain; bottom: 4.5%; }
+.portrait-canvas { touch-action: none; cursor: grab; }
+.portrait-canvas:active { cursor: grabbing; }
+.portrait-canvas:focus-visible { outline: 2px solid #ffe4b5; outline-offset: -4px; }
+.is-personal .career-preview-caption { padding: 12px 16px; gap: 7px 12px; }
+.is-personal .career-preview-name { font-size: 21px; }
+.is-personal .career-preview-motif { color: #c6d7db; }
+.portrait-actions { display: flex; gap: 8px; grid-column: 1 / -1; }
+.portrait-actions button {
+  background: #253d42; color: #f3ead7; border: 1px solid #78908b;
+  border-radius: 6px; padding: 5px 12px; font-size: 13px;
+}
+.portrait-actions button:hover { background: #39555b; }
+.career-previews-enabled td .seat-preview-button { display: inline-block; margin-inline-start: 8px; }
+
 @media print {
   .seat-preview-button, .career-preview { display: none !important; }
 }

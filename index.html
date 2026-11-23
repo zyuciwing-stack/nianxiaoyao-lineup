@@ -253,6 +253,14 @@ function careerPreviewButton(member) {
   return '<button type="button" class="seat-preview-button" aria-label="' +
     esc("预览 " + member.name + " 的职业模型") + '">预览</button>';
 }
+function isZhangHe(member) {
+  return !!member && (member.id ? member.id === "m-20" : ["張郃", "张郃"].includes(member.name));
+}
+function previewAttributes(member) {
+  if (!member?.career && !isZhangHe(member)) return "";
+  return ' data-career-preview="' + esc(member.career || "职业待补") + '"' +
+    (isZhangHe(member) ? ' data-member-preview="zhang-he"' : "");
+}
 function groupCards(template, edit) {
   return groups.map(group => {
     const attack = group.teams.length === 3, squad = allSeats.filter(seat => seat.group === group);
@@ -277,7 +285,7 @@ function lineupSeat(template, seat) {
     state.pendingSlots[seat.id] ? "旧排位待核：" + state.pendingSlots[seat.id] : ""].filter(Boolean).join(" · ");
   return '<div class="seat"><span class="seat-num">' + seat.number + '</span><div class="seat-name-wrap"><button class="seat-name ' +
     (member ? "" : "empty") + '" style="--career-fill:' + (member ? fill(member.career) : "transparent") +
-    '" data-seat="' + seat.id + '"' + (member?.career ? ' data-career-preview="' + esc(member.career) + '"' : "") +
+    '" data-seat="' + seat.id + '"' + previewAttributes(member) +
     ' aria-label="' + esc(seat.label + " " + (member ? member.name : "选人")) + '">' +
     esc(member ? member.name : "选人") + '</button>' + (member?.career ? careerPreviewButton(member) : "") +
     '</div><span class="seat-role">' +
@@ -327,8 +335,8 @@ function renderRoster() {
     (review ? " · 待核 " + review : "") + " · 当前显示 " + visible.length;
   $("#roster-rows").innerHTML = visible.map(m => {
     const seat = assignedSeat(m.id);
-    return '<tr><td><button class="member-link" data-member="' + m.id + '">' + esc(m.name) +
-      '</button>' + (m.review ? '<small title="' + esc(m.review) + '">姓名待核</small>' : "") +
+    return '<tr><td><button class="member-link" data-member="' + m.id + '"' + (isZhangHe(m) ? previewAttributes(m) : "") + '>' + esc(m.name) +
+      '</button>' + (isZhangHe(m) ? careerPreviewButton(m) : "") + (m.review ? '<small title="' + esc(m.review) + '">姓名待核</small>' : "") +
       '</td><td>' + badge(m.career) + '</td><td>' + esc(m.position) + '</td><td>' + m.type +
       '</td><td>' + esc(seat?.label || "未排") + '</td><td><button class="link" aria-label="编辑 ' +
       esc(m.name) + '" data-edit="' + m.id + '">编辑</button></td></tr>';
@@ -1430,6 +1438,7 @@ showPage(location.hash.slice(1));
           name.style.setProperty("--career-fill",occupant ? fill(occupant.career) : "transparent");
           if (occupant?.career) {
             name.dataset.careerPreview = occupant.career;
+            if (isZhangHe(occupant)) name.dataset.memberPreview = "zhang-he";
             name.tabIndex = 0;
           }
           const career = node("span","seat-role",occupant ? occupant.career || "待补" : "");
