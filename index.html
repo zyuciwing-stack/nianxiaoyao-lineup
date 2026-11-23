@@ -23,6 +23,7 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
 
 .sharing-lineup .top-inner nav,.sharing-lineup .file-menu,.sharing-lineup #storage-status{display:none}.sharing-lineup .seat{grid-template-columns:27px minmax(95px,1fr) 58px minmax(58px,.9fr)}
 </style>
+<link rel="stylesheet" href="./career-preview.css">
 </head>
 <body>
 <header class="top">
@@ -243,6 +244,10 @@ function option(value, label, selected) {
 function careerOptions(current, empty) {
   return option("",empty,current === "") + careers.map(c => option(c,c,c === current)).join("");
 }
+function careerPreviewButton(member) {
+  return '<button type="button" class="seat-preview-button" aria-label="' +
+    esc("预览 " + member.name + " 的职业模型") + '">预览</button>';
+}
 function groupCards(template, edit) {
   return groups.map(group => {
     const attack = group.teams.length === 3, squad = allSeats.filter(seat => seat.group === group);
@@ -265,10 +270,12 @@ function lineupSeat(template, seat) {
   const detail = [hasMatchTask ? ("本场：" + (task || "无")) : task,
     mismatch ? "建议 " + rule.career : "", member?.review ? "姓名待核" : "",
     state.pendingSlots[seat.id] ? "旧排位待核：" + state.pendingSlots[seat.id] : ""].filter(Boolean).join(" · ");
-  return '<div class="seat"><span class="seat-num">' + seat.number + '</span><button class="seat-name ' +
+  return '<div class="seat"><span class="seat-num">' + seat.number + '</span><div class="seat-name-wrap"><button class="seat-name ' +
     (member ? "" : "empty") + '" style="--career-fill:' + (member ? fill(member.career) : "transparent") +
-    '" data-seat="' + seat.id + '" aria-label="' + esc(seat.label + " " + (member ? member.name : "选人")) + '">' +
-    esc(member ? member.name : "选人") + '</button><span class="seat-role">' +
+    '" data-seat="' + seat.id + '"' + (member?.career ? ' data-career-preview="' + esc(member.career) + '"' : "") +
+    ' aria-label="' + esc(seat.label + " " + (member ? member.name : "选人")) + '">' +
+    esc(member ? member.name : "选人") + '</button>' + (member?.career ? careerPreviewButton(member) : "") +
+    '</div><span class="seat-role">' +
     (member ? badge(member.career) : esc(rule.career || "—")) +
     '</span><span class="seat-note ' + (mismatch || state.pendingSlots[seat.id] ? "warn" : "") + '">' + esc(detail) + '</span></div>';
 }
@@ -1416,8 +1423,15 @@ showPage(location.hash.slice(1));
           const row = node("div","seat");
           const name = node("strong","seat-name",occupant ? occupant.name : "空位");
           name.style.setProperty("--career-fill",occupant ? fill(occupant.career) : "transparent");
+          if (occupant?.career) {
+            name.dataset.careerPreview = occupant.career;
+            name.tabIndex = 0;
+          }
           const career = node("span","seat-role",occupant ? occupant.career || "待补" : "");
-          row.append(node("span","seat-num",seat.number),name,career,node("span","seat-note",occupant?.task));
+          const nameCell = node("div","seat-name-wrap");
+          nameCell.append(name);
+          if (occupant?.career) nameCell.insertAdjacentHTML("beforeend",careerPreviewButton(occupant));
+          row.append(node("span","seat-num",seat.number),nameCell,career,node("span","seat-note",occupant?.task));
           section.append(row);
         }
         card.append(section);
@@ -1457,5 +1471,6 @@ showPage(location.hash.slice(1));
 })();
 
 </script>
+<script src="./career-preview.js" defer></script>
 </body>
 </html>
