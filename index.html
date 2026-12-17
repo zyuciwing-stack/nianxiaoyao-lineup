@@ -20,6 +20,11 @@ main,footer{max-width:1370px;margin:auto;padding:30px 28px}footer{display:flex;j
 dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2b5;border-radius:15px;padding:0;color:var(--ink);box-shadow:0 25px 80px #091e2580}dialog::backdrop{background:#0b2428a0}.modal-head{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:16px 19px;background:#edf4ef;border-bottom:1px solid var(--line)}.modal-head p{font-size:14px;color:var(--muted);margin-top:3px}.modal-head .close{background:none;border:1px solid #bdd1c6;border-radius:6px;font-size:18px;line-height:1;padding:4px 8px}.modal-body{padding:16px 19px}.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.modal-form{display:grid;gap:12px}.picker-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.picker-tools input{flex:1 1 150px}.picker-tools select{max-width:45%}.picker-count{margin-bottom:5px;color:var(--muted);font-size:14px}.candidate-list{list-style:none;padding:0;margin:0;max-height:48vh;overflow:auto}.candidate{width:100%;padding:9px 8px;display:flex;gap:7px;align-items:center;text-align:left;background:white;border:0;border-bottom:1px solid #e5ede5;color:var(--ink)}.candidate:hover{background:#edf5ef}.candidate small{color:#4f665c;font-size:12px;margin-left:auto;text-align:right}.toast{position:fixed;right:20px;bottom:20px;z-index:8;max-width:min(92vw,500px);padding:12px 16px;background:#153c35;color:white;border-radius:8px;box-shadow:var(--shadow)}.review-label{color:#855525;font-size:13px}.member-facts{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}.member-facts dt{color:var(--muted)}.member-facts dd{margin:0}.modal-copy{width:100%;height:42vh;resize:vertical;padding:9px;font:inherit}
 @media(max-width:720px){.top-inner{padding:10px 13px;gap:8px;flex-wrap:wrap}.brand{margin-right:auto}.top-inner nav{order:3;flex:0 0 100%;justify-content:space-between}.top-inner nav button{flex:1;padding:8px 4px}.file-menu{margin-left:auto}main,footer{padding:17px 12px}.groups{grid-template-columns:1fr}.page-head{align-items:start;flex-wrap:wrap;margin-bottom:12px}.setup,.filters{padding:10px;gap:8px}.hero{height:440px}.hero-copy{top:11%;transform:none}.hero-shade{background:linear-gradient(180deg,#102526de,transparent 69%)}.hero-sub{margin-bottom:14px}.home-links{grid-template-columns:1fr;gap:8px}.home-link{padding:12px}.seat{grid-template-columns:23px minmax(100px,1fr) 52px minmax(65px,.9fr)}.scene-actions{right:8px;bottom:8px}}
 @media print{.top,footer,.setup,.toolbar,.footnote,.notices{display:none!important}body,main{background:white;margin:0;padding:0}.groups{grid-template-columns:1fr 1fr}.group{break-inside:avoid;box-shadow:none}.seat{min-height:22px}}
+.seat-entry{display:flex;flex:1;min-width:0;align-items:stretch;gap:4px}
+.seat-entry input{flex:1;width:0;min-width:0;min-height:31px;padding:2px 4px;border:1px solid #bdcfc6;border-radius:5px;background:#fff;color:var(--ink);font-size:16px}
+.seat-entry button{min-height:31px;padding:2px 5px;border:1px solid #bbd0c4;border-radius:5px;background:#eef5f0;color:var(--ink);font-size:13px;white-space:nowrap}
+.seat-entry button:hover{background:#dcece3}
+@media print{.seat-entry{visibility:hidden}}
 
 .sharing-lineup .top-inner nav,.sharing-lineup .file-menu,.sharing-lineup #storage-status{display:none}.sharing-lineup .seat{grid-template-columns:27px minmax(95px,1fr) 58px minmax(58px,.9fr)}
 </style>
@@ -67,7 +72,7 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
   </section>
   <section class="page" id="lineup" hidden>
     <div class="page-head">
-      <div><h1>出战名单</h1><p id="lineup-summary"></p></div>
+      <div><h1>出战名单</h1><p id="lineup-summary"></p><p>在空位输入名字后按回车或「确定」。</p></div>
       <div class="toolbar"><button id="import-lineup" class="button">导入旧排位</button><button id="copy-lineup" class="button">复制名单</button><button id="share-lineup" class="button">生成分享链接</button><button id="export-lineup" class="button primary">导出排表图片</button></div>
     </div>
     <div class="setup panel">
@@ -77,7 +82,7 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
     </div>
     <div id="lineup-alerts" class="notices" aria-live="polite"></div>
     <div class="groups" id="groups"></div>
-    <p class="footnote">点空位选人，点已排姓名查看或调位。排表图片适合直接发群。</p>
+    <p class="footnote">点已排姓名可查看或调整排位。</p>
   </section>
   <section class="page" id="roster" hidden>
     <div class="page-head">
@@ -126,6 +131,13 @@ const allSeats = groups.flatMap(group => group.teams.flatMap((team, index) =>
     label: group.name + " · " + team + " · " + (i + 1) + "位"
   }))));
 const seatLookup = new Map(allSeats.map(seat => [seat.id, seat]));
+const previousNames = new Map([
+  ["寒粟","寒槊"],
+  ["蘼茶","蘼荼"],
+  ["无情道延毕","一劍斩风霜"],
+  ["高漸離","高渐离"]
+]);
+const correctedName = name => previousNames.get(name) ?? name;
 const STORAGE = "nianxiaoyao-lineup-20261123-v1";
 const $ = selector => document.querySelector(selector);
 const modal = $("#modal");
@@ -155,9 +167,10 @@ const safeId = value => {
   return value;
 };
 const isRecord = x => !!x && typeof x === "object" && !Array.isArray(x);
+const memberLimit = 500;
 
 function validate(data) {
-  if (!data || data.version !== 1 || !Array.isArray(data.members) || data.members.length > 500 ||
+  if (!data || data.version !== 1 || !Array.isArray(data.members) || data.members.length > memberLimit ||
       !Array.isArray(data.templates) || !data.templates.length || data.templates.length > 30 || !isRecord(data.slots)) {
     throw new Error("请选择本排表导出的备份文件");
   }
@@ -167,8 +180,11 @@ function validate(data) {
     if (!name || ids.has(id) || names.has(name) || !["帮众","学徒"].includes(m.type) ||
         (m.career && !careers.includes(m.career))) throw new Error("成员有重名或字段无效");
     ids.add(id); names.add(name);
-    return {id, name, career:safeText(m.career,12), position:safeText(m.position,96),
+    const member = {id, name, career:safeText(m.career,12), position:safeText(m.position,96),
       type:m.type, review:safeText(m.review ?? "",170)};
+    // Older drafts recorded manually added members using generated IDs.
+    if (m.manual === true || /^m-[0-9a-f]{20}$/u.test(id)) member.manual = true;
+    return member;
   });
   const slots = {};
   for (const [seat, member] of Object.entries(data.slots)) {
@@ -209,13 +225,18 @@ function refreshRoster(draft) {
   if (draft.rosterRevision >= seed.rosterRevision) return draft;
   const members = structuredClone(seed.members);
   const byName = new Map(members.map(member => [member.name,member]));
+  const memberIds = new Set(members.map(member => member.id));
   const namesById = new Map(draft.members.map(member => [member.id,member.name]));
-  const previousNames = new Map([
-    ["寒粟","寒槊"],
-    ["蘼茶","蘼荼"],
-    ["无情道延毕","一劍斩风霜"]
-  ]);
-  const correctedName = name => previousNames.get(name) ?? name;
+  for (const member of draft.members) {
+    const name = correctedName(member.name);
+    if (!member.manual || byName.has(name)) continue;
+    const id = memberIds.has(member.id) ? newId("m") : member.id;
+    const localMember = {...member,id,name};
+    members.push(localMember);
+    byName.set(name,localMember);
+    memberIds.add(id);
+  }
+  if (members.length > memberLimit) throw new Error("合并后的名册超过 " + memberLimit + " 人");
   const slots = {};
   const occupied = new Set();
   const assignments = Object.entries(draft.slots).map(([seat,id]) => [seat,namesById.get(id)]);
@@ -308,12 +329,16 @@ function lineupSeat(template, seat) {
   const detail = [hasMatchTask ? ("本场：" + (task || "无")) : task,
     mismatch ? "建议 " + rule.career : "", member?.review ? "姓名待核" : "",
     state.pendingSlots[seat.id] ? "旧排位待核：" + state.pendingSlots[seat.id] : ""].filter(Boolean).join(" · ");
-  return '<div class="seat"><span class="seat-num">' + seat.number + '</span><div class="seat-name-wrap"><button class="seat-name ' +
-    (member ? "" : "empty") + '" style="--career-fill:' + (member ? fill(member.career) : "transparent") +
-    '" data-seat="' + seat.id + '"' +
-    ' aria-label="' + esc(seat.label + " " + (member ? member.name : "选人")) + '">' +
-    esc(member ? member.name : "选人") + '</button>' +
-    '</div><span class="seat-role">' +
+  const seatControl = member ?
+    '<button type="button" class="seat-name" style="--career-fill:' + fill(member.career) +
+      '" data-seat="' + seat.id + '" aria-label="' + esc(seat.label + " " + member.name) + '">' +
+      esc(member.name) + '</button>' :
+    '<form class="seat-entry" data-seat-entry="' + seat.id + '">' +
+      '<input name="player" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="输名字" aria-label="' +
+      esc(seat.label + " 姓名") + '"><button type="submit" aria-label="' +
+      esc(seat.label + " 选人") + '">选人</button></form>';
+  return '<div class="seat"><span class="seat-num">' + seat.number + '</span><div class="seat-name-wrap">' +
+    seatControl + '</div><span class="seat-role">' +
     (member ? badge(member.career) : esc(rule.career || "—")) +
     '</span><span class="seat-note ' + (mismatch || state.pendingSlots[seat.id] ? "warn" : "") + '">' + esc(detail) + '</span></div>';
 }
@@ -342,7 +367,7 @@ function renderLineup() {
   if (mismatch) notices.push(mismatch + " 个排位与建议职业不同");
   if (review) notices.push(review + " 位已排成员姓名待核");
   const pending = Object.keys(state.pendingSlots).length;
-  if (pending) notices.push(pending + " 个旧排位待核，可点空位补排");
+  if (pending) notices.push(pending + " 个旧排位待核，可在空位补排");
   $("#lineup-alerts").innerHTML = notices.map(n => '<span class="notice">' + esc(n) + "</span>").join("");
 }
 function renderRoster() {
@@ -430,6 +455,17 @@ function assign(seat, member) {
   modal.close();
   commit(other && current ? "已交换 " + member.name + " 与 " + current.name : "已安排 " + member.name);
 }
+function confirmAssignment(seat, member) {
+  const from = assignedSeat(member.id), target = memberById(state.slots[seat.id]);
+  if (!from && !target && !member.review) {
+    assign(seat,member);
+    return;
+  }
+  const effect = target ? (from ? "，并与 " + target.name + " 交换位置" : "，并替换 " + target.name) :
+    from ? "，原排位将腾出" : "";
+  confirmAction("确认排位","将 " + member.name + " 排到 " + seat.label + effect +
+    (member.review ? "。该姓名待核。" : "。"), () => assign(seat,member));
+}
 function openPicker(seat) {
   const rule = ruleFor(activeTemplate(), seat);
   const subtitle = [seat.label, rule.career ? "建议 " + rule.career : "", taskFor(activeTemplate(),seat)].filter(Boolean).join(" · ");
@@ -459,12 +495,7 @@ function openPicker(seat) {
   $("#candidates").onclick = e => {
     const id = e.target.closest("[data-pick]")?.dataset.pick;
     if (!id) return;
-    const m = memberById(id), from = assignedSeat(id), targetMember = memberById(state.slots[seat.id]);
-    if (from || targetMember || m.review) {
-      const result = from && targetMember ? "将与 " + targetMember.name + " 交换排位" :
-        from ? "将从 " + from.label + " 调到 " + seat.label : targetMember ? "将替换 " + targetMember.name : "将加入出战名单";
-      confirmAction("确认排位", m.name + result + (m.review ? "。该姓名待核。" : "。"), () => assign(seat,m));
-    } else assign(seat,m);
+    confirmAssignment(seat,memberById(id));
   };
   renderCandidates();
   $("#candidate-search").focus();
@@ -515,23 +546,19 @@ function openSeatPicker(member) {
   const form = $("#seat-form");
   form.onsubmit = e => {
     e.preventDefault();
-    const seat = seatLookup.get(form.elements.target.value), target = memberById(state.slots[seat.id]);
-    const effect = target ? (current ? "并与 " + target.name + " 交换位置" : "并替换 " + target.name) : "";
-    if (current || target || member.review) {
-      confirmAction("确认排位","将 " + member.name + " 排到 " + seat.label + effect +
-        (member.review ? "。该姓名待核。" : "。"), () => assign(seat,member));
-    } else assign(seat,member);
+    confirmAssignment(seatLookup.get(form.elements.target.value),member);
   };
 }
-function openEditor(original) {
-  const m = original || {name:"",career:"",position:"",type:"帮众",review:""};
-  showDialog(original ? "编辑成员" : "添加成员", "",
+function openEditor(original, {seat, name = ""} = {}) {
+  const m = original || {name,career:"",position:"",type:"帮众",review:""};
+  showDialog(original ? "编辑成员" : "添加成员",seat?.label || "",
     '<form class="modal-form" id="member-form"><label>姓名 <input name="name" required maxlength="60" value="' + esc(m.name) +
     '"></label><label>职业 <select name="career">' + careerOptions(m.career,"待补") + '</select></label>' +
     '<label>职位 <input name="position" maxlength="96" value="' + esc(m.position) + '"></label><label>身份 <select name="type">' +
     ["帮众","学徒"].map(type => option(type,type,m.type === type)).join("") + '</select></label>' +
     (m.review ? '<label>姓名核对说明（核准后可清空） <input name="review" maxlength="170" value="' + esc(m.review) + '"></label>' : "") +
-    '<div class="modal-actions"><button class="button primary" type="submit">保存成员</button>' +
+    '<div class="modal-actions"><button class="button primary" type="submit">' +
+    (seat ? "保存并排入" : "保存成员") + '</button>' +
     (original ? '<button class="button danger" id="remove-member" type="button">移除成员</button>' : "") + '</div></form>');
   const form = $("#member-form");
   form.onsubmit = e => {
@@ -544,11 +571,23 @@ function openEditor(original) {
       return;
     }
     if (original) Object.assign(original,fields);
-    else state.members.push({...fields, id:newId("m"),review:""});
+    else {
+      if (state.members.length >= memberLimit) {
+        toast("名册已达到 " + memberLimit + " 人");
+        return;
+      }
+      const member = {...fields,id:newId("m"),review:"",manual:true};
+      state.members.push(member);
+      if (seat) {
+        assign(seat,member);
+        return;
+      }
+    }
     modal.close();
     commit("已保存 " + fields.name);
   };
   form.elements.name.oninput = () => form.elements.name.setCustomValidity("");
+  if (seat) form.elements.career.focus();
   if (original) $("#remove-member").onclick = () => {
     const seat = assignedSeat(m.id);
     confirmAction("移除成员", "从大名单移除 " + m.name + (seat ? "，并腾出 " + seat.label : "") + "？", () => {
@@ -725,6 +764,28 @@ $("#import-lineup").onclick = () => {
   };
 };
 $("#add-member").onclick = () => openEditor();
+$("#groups").addEventListener("input", e => {
+  const form = e.target.closest("[data-seat-entry]");
+  if (!form) return;
+  const button = form.querySelector("button"), seat = seatLookup.get(form.dataset.seatEntry);
+  button.textContent = e.target.value.trim() ? "确定" : "选人";
+  button.setAttribute("aria-label",seat.label + " " + button.textContent);
+});
+$("#groups").addEventListener("submit", e => {
+  const form = e.target;
+  const seat = seatLookup.get(form.dataset.seatEntry);
+  if (!seat) return;
+  e.preventDefault();
+  const name = form.elements.player.value.trim();
+  if (!name) {
+    openPicker(seat);
+    return;
+  }
+  const member = state.members.find(person => person.name === name) ||
+    state.members.find(person => person.name === correctedName(name));
+  if (member) confirmAssignment(seat,member);
+  else openEditor(null,{seat,name});
+});
 $("#copy-lineup").onclick = copyLineup;
 $("#export-lineup").onclick = exportLineup;
 $("#roster-search").oninput = renderRoster;
