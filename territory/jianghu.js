@@ -6,6 +6,10 @@
   const menu = el('.ink-menu'), mountain = el('#mountain-dialog'), estate = el('#estate-dialog');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const valley = new Image();
+  const ready = img => img.complete && img.naturalWidth > 0;
+  const reveal = () => { if (ready(painting)) painting.classList.add('loaded'); };
+  painting.addEventListener('load', reveal, {once:true});
+  reveal();
   const motionKey = 'nianxiaoyao.wind.paused';
   let paused = false;
   try { paused = localStorage.getItem(motionKey)==='1'; } catch {}
@@ -116,7 +120,9 @@
       g.globalAlpha=opacity;
       for(const sx of [1,-1])for(const sy of [1,-1]){
         g.setTransform(sx,0,0,sy,84,92);
-        g.drawImage(painting,1192,447,84,92,0,0,84,92);
+        const source=ready(painting)?painting:el('#opening-draft');
+        const ratio=source.naturalWidth/1672;
+        g.drawImage(source,1192*ratio,447*ratio,84*ratio,92*ratio,0,0,84,92);
       }
       tiles.set(color,c.createPattern(tile,'repeat'));
     }
@@ -226,7 +232,11 @@
   // clearing mist, so scrolling, history and direct links keep working normally.
   el('#home-links').addEventListener('click',event=>{
     const button=event.target.closest('button[data-page]');
-    if(!button || still() || !painting.naturalWidth || !passage.hidden)return;
+    if(!button || still() || !passage.hidden)return;
+    // Pin a fully loaded pair for this flight, even on a slow first visit.
+    const opening=ready(painting)?painting:el('#opening-draft');
+    const backdrop=ready(valley)?valley:el('#valley-draft');
+    if(!ready(opening) || !ready(backdrop))return;
     const rect=painting.getBoundingClientRect(), w=innerWidth,h=innerHeight;
     if(!rect.width || !rect.height)return;
     const [px,py]=getComputedStyle(painting).objectPosition.split(' ').map(x=>parseFloat(x)*.01);
@@ -248,15 +258,6 @@
 
     function paint(now){
       if(passage.hidden)return;
-      // Allow the background to decode on a first visit with a slow connection.
-      if(!valley.naturalWidth && now-frameStart<335){
-        if(!home.hidden || now===frameStart){
-          c.fillStyle='#181a20';c.fillRect(0,0,w,h);
-          c.drawImage(painting,left,top,1672*k,941*k);
-        }
-        scheduled=requestAnimationFrame(paint);return;
-      }
-      if(!valley.naturalWidth){finish();return;}
       if(start===null)start=now;
       const t=Math.max(0,(now-start)/1950);
       if(t>=1){finish();return;}
@@ -284,10 +285,10 @@
       c.fillStyle='#191b21';c.fillRect(0,0,w,h);
       c.save();c.beginPath();c.rect(0,0,w,bottom);c.clip();
       const bx=ax-900*k*dz, by=ay-362*k*dz;
-      c.drawImage(valley,bx,by,1672*k*dz,941*k*dz);
+      c.drawImage(backdrop,bx,by,1672*k*dz,941*k*dz);
       if(t<.06){
         c.save();c.globalAlpha=1-ramp(t,.025,.06);
-        c.drawImage(painting,bx,by,1672*k*dz,941*k*dz);c.restore();
+        c.drawImage(opening,bx,by,1672*k*dz,941*k*dz);c.restore();
       }
       c.restore();
       c.globalAlpha*=1-open;

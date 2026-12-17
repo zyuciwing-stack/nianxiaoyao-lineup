@@ -19,8 +19,9 @@ body:has(#home:not([hidden])) :is(.top,footer){display:none}
 }
 .scrollscape:before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--grain);mask-image:linear-gradient(transparent 72%,black)}
 .painting{position:absolute;inset:0 0 calc(var(--dock) * .52);z-index:-1;overflow:hidden}
-#jianghu,#autumn,.painting:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#jianghu{object-fit:cover;object-position:55% 46%;background:#efe3d1}
+.painting img,#autumn,.painting:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.painting img{object-fit:cover;object-position:55% 46%}
+#jianghu:not(.loaded){opacity:0}
 .painting:after{content:"";background:linear-gradient(to top,#181a20,transparent 17%)}
 .scroll-top,.scroll-tools,.scroll-top button,.ink-menu summary,.mountain-bar,.atlas-controls,.atlas-arrows,.atlas-modes,.atlas-orbit,#atlas button{
   display:flex;align-items:center;
@@ -101,7 +102,8 @@ html:has(#passage:not([hidden])){overflow:hidden;scrollbar-gutter:stable}
 #relief{opacity:0;touch-action:none;cursor:grab}
 #relief:active{cursor:grabbing}
 #atlas[data-ready=true] #relief{opacity:1}
-#atlas[data-ready=true] .map-poster{display:none}
+#atlas[data-ready=true] .map-poster,#atlas:not([data-ready=poster]) .atlas-loading{display:none}
+.atlas-loading{position:absolute;bottom:6%;left:50%;translate:-50% 0;color:#fff2d8;background:#2c2924df;font:15px var(--song);letter-spacing:.12em;padding:9px 17px;white-space:nowrap}
 #atlas:not([data-ready=true]) :is(.atlas-modes,.atlas-arrows,.atlas-orbit,#atlas-angle,#atlas-motion,#relief){visibility:hidden}
 #atlas[data-ready=fallback] .atlas-fallback[hidden]{display:block!important;position:absolute;right:24px}
 .spread{position:absolute;right:3%;top:5%;display:flex;align-items:center;gap:12px;background:#fffcf1de;padding:8px 12px;color:var(--ink);font-size:14px}
@@ -169,7 +171,7 @@ th,td{border-color:#e7dac4}
 @media(max-aspect-ratio:1/1),(max-width:610px) and (min-height:510px){
   .scrollscape{--dock:clamp(213px,32svh,340px);min-height:546px}
   .painting{bottom:calc(var(--dock) - 16px)}
-  #jianghu{object-position:69% 50%}
+  .painting img{object-position:69% 50%}
   .painting:after{background:linear-gradient(to top,#181a20,transparent 17%),linear-gradient(to right,#ffefdab5,#ffefda66 27%,transparent 52%)}
   .inscription{left:24%;top:36%;font-size:min(12.6svh,17vw);filter:drop-shadow(0 1px 8px #fff0d6)}
   .verse{font-size:max(14px,.175em);right:103%;top:22%}
@@ -197,7 +199,7 @@ th,td{border-color:#e7dac4}
   #home-links small{margin-top:3px}
 }
 @media(min-aspect-ratio:2/1){
-  #jianghu{object-position:55% 29%}
+  .painting img{object-position:55% 29%}
   .painting{bottom:0}
   #home-links{width:100%;padding-inline:6%;background:linear-gradient(transparent,#14151af5 41%)}
 }
