@@ -14,6 +14,23 @@
   let paused = false;
   try { paused = localStorage.getItem(motionKey)==='1'; } catch {}
   const still = () => reduced.matches || paused;
+  const summit = el('#summit-dialog'), loading = el('#summit-message');
+  let tour;
+  el('#summit-open').onclick = async () => {
+    summit.showModal();
+    loading.hidden = false;
+    loading.textContent = '正在展开山河画卷…';
+    try {
+      tour ??= import('./summit.mjs?v=1').then(m => m.mount(summit, still));
+      const view = await tour;
+      if (summit.open) view.start();
+    } catch (error) {
+      tour = null;
+      console.error(error);
+      loading.textContent = '场景未能载入，请检查网络或使用支持 3D 的浏览器重试。';
+    }
+  };
+  el('#summit-close').onclick = () => summit.close();
   el('#mountain-open').onclick = () => mountain.showModal();
   el('#mountain-close').onclick = () => mountain.close();
   el('#atlas-estate').onclick = () => estate.showModal();
@@ -70,7 +87,7 @@
     wind.setAttribute('aria-pressed',String(still()));
     wind.title=reduced.matches?'已跟随系统减弱动态效果':paused?'开启动效':'关闭动效';
     wind.setAttribute('aria-label',wind.title);wind.disabled=reduced.matches;
-    if(home.hidden || document.hidden || still() || mountain.open){
+    if(home.hidden || document.hidden || still() || mountain.open || summit.open){
       autumn.width=1;return;
     }
     if (!valley.src) valley.src='./territory/valley.webp';
@@ -98,8 +115,9 @@
   reduced.addEventListener('change',()=>{finish();refresh();});
   new ResizeObserver(refresh).observe(autumn.parentElement);
   new MutationObserver(refresh).observe(mountain,{attributes:true,attributeFilter:['open']});
+  new MutationObserver(refresh).observe(summit,{attributes:true,attributeFilter:['open']});
   new MutationObserver(()=>{
-    if (home.hidden) {menu.open=false;estate.close();mountain.close();}
+    if (home.hidden) {menu.open=false;estate.close();mountain.close();summit.close();}
     refresh();
   }).observe(home,{attributes:true,attributeFilter:['hidden']});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)finish();refresh();});

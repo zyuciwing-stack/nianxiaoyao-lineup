@@ -133,6 +133,18 @@ function hall(builder,x,y,z,scale,floors){
   }
 }
 
+// Share the roof and framing geometry with the distant summit pavilions.
+export function pavilions(scene, sites) {
+  const material=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
+  material.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',
+      'outgoingLight=mix(outgoingLight*vec3(.72,.86,.98),vec3(.87,.78,.67),.27);\n#include <opaque_fragment>');
+  };
+  const b=plate(scene,material,new T.LineBasicMaterial({visible:false}),0);
+  for(const site of sites) hall(b,...site);
+  b.finish();
+}
+
 // Grain follows the model through rotations and the separation of the strata.
 function mineralWash(){
   const size=256, pixels=new Uint8Array(size*size*4);

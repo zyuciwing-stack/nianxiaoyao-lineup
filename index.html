@@ -6,7 +6,7 @@
 <title>念逍遥 · 帮战排表</title>
 <link rel="icon" type="image/svg+xml" href="./territory/seal.svg">
 <link rel="preload" as="script" href="./activities.js">
-<link rel="preload" as="script" href="./territory/jianghu.js?v=jianghu2">
+<link rel="preload" as="script" href="./territory/jianghu.js?v=jianghu3">
 <script>
 // Keep the last destination selected while the two entry scripts are loading.
 (() => {
@@ -49,6 +49,12 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
 .seat-entry input{flex:1;width:0;min-width:0;min-height:31px;padding:2px 4px;border:1px solid #bdcfc6;border-radius:5px;background:#fff;color:var(--ink);font-size:16px}
 .seat-entry button{min-height:31px;padding:2px 5px;border:1px solid #bbd0c4;border-radius:5px;background:#eef5f0;color:var(--ink);font-size:13px;white-space:nowrap}
 .seat-entry button:hover{background:#dcece3}
+.seat-remark{display:block;width:100%;min-width:0;min-height:31px;padding:3px 7px;border:1px solid var(--line);color:var(--ink);font-size:14px;text-overflow:ellipsis}
+#groups .seat-remark:placeholder-shown:not(:focus){background:#fffdf585;border-color:#dbcdb681}
+.seat-remark::placeholder{color:#8d806d}
+.seat-note{min-width:0}.remark-print{display:none}
+@media(max-width:720px){.seat-remark{font-size:16px}}
+@media print{.seat-remark{display:none}.remark-print{display:block}}
 @media print{.seat-entry{visibility:hidden}}
 
 .sharing-lineup .top-inner nav,.sharing-lineup .file-menu,.sharing-lineup #storage-status{display:none}.sharing-lineup .seat{grid-template-columns:27px minmax(95px,1fr) 58px minmax(58px,.9fr)}
@@ -56,6 +62,7 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
 <link rel="stylesheet" href="./territory/view.css">
 <link rel="stylesheet" href="./activities.css">
 <link rel="stylesheet" href="./territory/atlas.css?v=jianghu2">
+<link rel="stylesheet" href="./territory/summit.css?v=1">
 </head>
 <body>
 <header class="top">
@@ -86,10 +93,16 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
         <canvas id="autumn" aria-hidden="true"></canvas>
       </div>
       <div class="scroll-top">
-        <button id="mountain-open" type="button" aria-haspopup="dialog">
+        <div class="scroll-gates">
+        <button id="mountain-open" type="button" aria-label="游览山门" aria-haspopup="dialog">
           <svg viewBox="0 0 52 38" aria-hidden="true"><circle cx="31" cy="11" r="7" fill="#ab391f"/><path fill="currentColor" d="M0 31 10 18l3 1 8-15 4 7 3 9 5-4 8 9 3-1 8 6-12-3-7-7-7 8 2-6-6-11-2 9-5 6 2-6-4 3-3-2zM5 33l14-2 18 1 8 2-26-1z"/></svg>
-          游览山门
+          <span>游览山门</span>
         </button>
+        <button id="summit-open" type="button" aria-haspopup="dialog" aria-label="3D 游览">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3 27 9v13l-11 7-11-7V9zM5 9l11 7 11-7M16 16v13"/></svg>
+          <span>3D 游览</span>
+        </button>
+        </div>
         <div class="scroll-tools">
           <button type="button" id="wind" title="关闭动效" aria-label="关闭动效">
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M4 12h13a4 4 0 1 0-4-4M2 17h23a4 4 0 1 0-4-4M6 22h11a3 3 0 1 1-3 3"/><path class="quiet" d="m5 4 23 24"/></svg>
@@ -128,6 +141,25 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
         </button>
       </div>
     </div>
+    <dialog id="summit-dialog" aria-label="念逍遥 · 3D 游览">
+      <canvas tabindex="0" aria-label="拖动旋转，滚轮或双指缩放。方向键旋转，加减键缩放，Home 键复位。"></canvas>
+      <div id="summit-message" role="status">正在展开山河画卷…</div>
+      <div class="summit-head">
+        <span>念逍遥<small>云巅观山</small></span>
+        <button id="summit-close" type="button" autofocus>×　返回首页</button>
+      </div>
+      <div class="summit-dock">
+        <p>拖动旋转　·　滚轮或双指缩放</p>
+        <div role="group" aria-label="调整视角">
+          <button type="button" data-view="orbit" aria-pressed="false">环绕</button>
+          <button type="button" data-view="face">看正面</button>
+          <button type="button" data-view="out" aria-label="缩小">−</button>
+          <output aria-label="缩放比例">100%</output>
+          <button type="button" data-view="in" aria-label="放大">＋</button>
+          <button type="button" data-view="reset">复位</button>
+        </div>
+      </div>
+    </dialog>
     <dialog id="mountain-dialog" aria-label="游览山门">
     <div id="atlas" data-mode="model" data-ready="poster">
       <div class="mountain-bar"><span>山门揽胜</span><button id="atlas-estate">帮会领地</button><button id="atlas-motion">暂停</button><button id="mountain-close" aria-label="关闭山门">×</button></div>
@@ -184,7 +216,7 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
     </div>
     <div id="lineup-alerts" class="notices" aria-live="polite"></div>
     <div class="groups" id="groups"></div>
-    <p class="footnote">点已排姓名可查看或调整排位。</p>
+    <p class="footnote">点已排姓名可调整排位。备注随排位保存，换人后仍留在原位。</p>
   </section>
   <section class="page" id="roster" hidden>
     <div class="section-nav" aria-label="帮战导航"><button data-page="lineup">出战名单</button><button data-page="roster">帮会名册</button><button data-page="templates">团配模板</button><button data-page="guild-attendance">帮会考勤</button></div>
@@ -440,9 +472,8 @@ function groupCards(template, edit) {
 function lineupSeat(template, seat) {
   const member = memberById(state.slots[seat.id]), rule = ruleFor(template,seat);
   const mismatch = member && !allowed(rule,member);
-  const hasMatchTask = Object.hasOwn(state.seatNotes,seat.id);
   const task = taskFor(template,seat);
-  const detail = [hasMatchTask ? ("本场：" + (task || "无")) : task,
+  const detail = [
     mismatch ? "建议 " + rule.career : "", member?.review ? "姓名待核" : "",
     state.pendingSlots[seat.id] ? "旧排位待核：" + state.pendingSlots[seat.id] : ""].filter(Boolean).join(" · ");
   const seatControl = member ?
@@ -456,7 +487,10 @@ function lineupSeat(template, seat) {
   return '<div class="seat"><span class="seat-num">' + seat.number + '</span><div class="seat-name-wrap">' +
     seatControl + '</div><span class="seat-role">' +
     (member ? badge(member.career) : esc(rule.career || "—")) +
-    '</span><span class="seat-note ' + (mismatch || state.pendingSlots[seat.id] ? "warn" : "") + '">' + esc(detail) + '</span></div>';
+    '</span><span class="seat-note ' + (mismatch || state.pendingSlots[seat.id] ? "warn" : "") + '">' +
+    '<input class="seat-remark" data-remark="' + seat.id + '" maxlength="120" autocomplete="off" placeholder="备注" aria-label="' +
+    esc(seat.label + " 备注") + '" value="' + esc(task) + '"><span class="remark-print">' + esc(task) + '</span>' +
+    esc(detail) + '</span></div>';
 }
 function templateSeat(template, seat) {
   const rule = ruleFor(template,seat);
@@ -733,7 +767,9 @@ function lineupText() {
   const blocks = groups.map(g => g.name + "\n" + g.teams.map((team,i) =>
     team + "：" + allSeats.filter(s => s.group === g && s.teamIndex === i).map(s => {
       const m = memberById(state.slots[s.id]);
-      return s.number + "." + (m ? m.name + (m.review ? "〔待核〕" : "") + (m.career ? "（" + m.career + "）" : "") : "空位");
+      const note = taskFor(activeTemplate(),s);
+      return s.number + "." + (m ? m.name + (m.review ? "〔待核〕" : "") + (m.career ? "（" + m.career + "）" : "") : "空位") +
+        (note ? "〔" + note + "〕" : "");
     }).join("　")).join("\n"));
   return [title,...blocks].join("\n\n");
 }
@@ -886,6 +922,14 @@ $("#import-lineup").onclick = () => {
 $("#add-member").onclick = () => openEditor();
 $("#record-lineup").onclick = matchActivities.recordLineup;
 $("#groups").addEventListener("input", e => {
+  const key = e.target.dataset.remark;
+  if (seatLookup.has(key)) {
+    const note = e.target.value.replace(/[\u0000-\u001f]/g," ");
+    state.seatNotes[key] = note;
+    e.target.nextElementSibling.textContent = note;
+    save();
+    return;
+  }
   const form = e.target.closest("[data-seat-entry]");
   if (!form) return;
   const button = form.querySelector("button"), seat = seatLookup.get(form.dataset.seatEntry);
@@ -979,7 +1023,7 @@ selectedTemplate = state.activeTemplate;
 window.addEventListener("hashchange", () => showPage(location.hash.slice(1)));
 showPage(location.hash.slice(1));
 </script>
-<script src="./territory/jianghu.js?v=jianghu2"></script>
+<script src="./territory/jianghu.js?v=jianghu3"></script>
 <script>
 (() => {
   const hero = document.querySelector(".estate");
@@ -1158,7 +1202,7 @@ showPage(location.hash.slice(1));
     url.hash = prefix + mode + encodeBytes(bytes);
     const link = url.href;
     showDialog("分享当前出战名单","收到链接的人可以打开这份只读排位。排表有变化时，重新生成链接。",
-      '<p>链接包含当前已排成员的姓名、职业、任务及场次日期。</p>' +
+      '<p>链接包含场次日期和已排成员的姓名、职业及备注。空位备注不随链接分享。</p>' +
       '<textarea id="lineup-share-link" class="modal-copy" style="height:6em" readonly aria-label="出战名单分享链接"></textarea>' +
       '<div class="modal-actions"><button class="button primary" id="copy-lineup-link">复制链接</button>' +
       '<a class="button" id="preview-lineup-link" target="_blank" rel="noopener noreferrer">预览只读排表</a></div>');
