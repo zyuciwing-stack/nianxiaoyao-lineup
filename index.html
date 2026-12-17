@@ -1028,18 +1028,36 @@ showPage(location.hash.slice(1));
 (() => {
   const hero = document.querySelector(".estate");
   const atlas = document.querySelector("#atlas");
-  let waiting = false;
-  function prepareMap() {
-    if (waiting) return;
-    waiting = true;
-    for (const src of ["./vendor/three/three.core.min.js","./vendor/three/three.module.min.js","./territory/relief.mjs?v=jianghu1","./territory/atlas.mjs?v=jianghu1"]) {
+  const requested = new Set();
+  function prepareScene(modules) {
+    for (const src of ["./vendor/three/three.core.min.js","./vendor/three/three.module.min.js",...modules]) {
+      if (requested.has(src)) continue;
+      requested.add(src);
       const link = document.createElement("link");
       link.rel = "modulepreload";
       link.href = src;
       document.head.append(link);
     }
   }
+  function prepareMap() {
+    prepareScene(["./territory/relief.mjs?v=jianghu1","./territory/atlas.mjs?v=jianghu1"]);
+  }
   document.querySelector("#mountain-open").addEventListener("pointerenter",prepareMap,{once:true});
+  // Begin both texture requests and the whole import tree at the first sign of intent.
+  const summitButton = document.querySelector("#summit-open");
+  function prepareSummit() {
+    if (requested.has("./territory/summit.mjs?v=1")) return;
+    prepareScene(["./territory/summit.mjs?v=1","./territory/swordsman.mjs?v=1",
+      "./territory/ridge.mjs?v=1","./territory/atelier.mjs","./territory/relief.mjs?v=2"]);
+    for (const file of ["limestone.webp","valley.webp"]) {
+      const image = new Image();
+      image.crossOrigin = "anonymous";
+      image.src = "./territory/" + file;
+    }
+  }
+  for (const type of ["pointerenter","focus","click"]) {
+    summitButton.addEventListener(type,prepareSummit,{once:true,capture:true});
+  }
 
   const loader = new IntersectionObserver(async entries => {
     if (!entries.some(entry => entry.isIntersecting)) return;
