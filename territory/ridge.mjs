@@ -34,13 +34,19 @@ function horizon(scene,image){
   sky.frustumCulled=false;sky.renderOrder=-1;scene.add(sky);
 }
 
-export async function ridge(scene){
+export function ridge(scene,redraw){
   const random=seeded(77557), {sin,cos,pow}=Math;
-  const texture=name=>new T.TextureLoader().loadAsync(new URL(name,import.meta.url).href);
-  const [valley,rock]=await Promise.all([texture('valley.webp'),texture('limestone.webp')]);
-  valley.colorSpace=T.SRGBColorSpace;
+  // Keep the camera usable even before either image arrives, including in still mode.
+  scene.background=new T.Color(0xf3e5d3);
+  const loader=new T.TextureLoader();
+  loader.load(new URL('valley.webp',import.meta.url).href,valley=>{
+    valley.colorSpace=T.SRGBColorSpace;
+    horizon(scene,valley);
+    redraw();
+  });
+  const rock=new T.DataTexture(new Uint8Array([171,165,156,255]),1,1);
   rock.wrapS=rock.wrapT=T.RepeatWrapping;
-  horizon(scene,valley);
+  rock.needsUpdate=true;
   scene.fog=new T.FogExp2(0xf3e5d3,.035);
   const a=atelier(scene);
   const stone=new T.MeshStandardMaterial({map:rock,roughness:.96,flatShading:true});
@@ -120,6 +126,14 @@ export async function ridge(scene){
     a.part('jewel',vec(sin(t)*d,.002,.75*d*cos(t)),vec(r,.41*r,.55*r),[0x968471,0x484650,0x6e665f][i%3],[.12,t,0]);
   }
   a.finish();
+  loader.load(new URL('limestone.webp',import.meta.url).href,detail=>{
+    detail.wrapS=detail.wrapT=T.RepeatWrapping;
+    scene.traverse(object=>{
+      if(object.material?.map===rock)object.material.map=detail;
+    });
+    rock.dispose();
+    redraw();
+  });
   // A soft contact shadow at the feet, independent of the device's shadow budget.
   const shadow=new T.Mesh(new T.PlaneGeometry(1.74,.91),new T.ShaderMaterial({
     transparent:true,depthWrite:false,

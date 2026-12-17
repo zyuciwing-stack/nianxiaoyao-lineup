@@ -21,7 +21,7 @@
     loading.hidden = false;
     loading.textContent = '正在展开山河画卷…';
     try {
-      tour ??= import('./summit.mjs?v=1').then(m => m.mount(summit, still));
+      tour ??= import('./summit.mjs?v=2').then(m => m.mount(summit, still));
       const view = await tour;
       if (summit.open) view.start();
     } catch (error) {

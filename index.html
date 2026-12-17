@@ -1023,7 +1023,7 @@ selectedTemplate = state.activeTemplate;
 window.addEventListener("hashchange", () => showPage(location.hash.slice(1)));
 showPage(location.hash.slice(1));
 </script>
-<script src="./territory/jianghu.js?v=jianghu3"></script>
+<script src="./territory/jianghu.js?v=jianghu4"></script>
 <script>
 (() => {
   const hero = document.querySelector(".estate");
@@ -1046,9 +1046,9 @@ showPage(location.hash.slice(1));
   // Begin both texture requests and the whole import tree at the first sign of intent.
   const summitButton = document.querySelector("#summit-open");
   function prepareSummit() {
-    if (requested.has("./territory/summit.mjs?v=1")) return;
-    prepareScene(["./territory/summit.mjs?v=1","./territory/swordsman.mjs?v=1",
-      "./territory/ridge.mjs?v=1","./territory/atelier.mjs","./territory/relief.mjs?v=2"]);
+    if (requested.has("./territory/summit.mjs?v=2")) return;
+    prepareScene(["./territory/summit.mjs?v=2","./territory/swordsman.mjs?v=1",
+      "./territory/ridge.mjs?v=2","./territory/atelier.mjs","./territory/relief.mjs?v=2"]);
     for (const file of ["limestone.webp","valley.webp"]) {
       const image = new Image();
       image.crossOrigin = "anonymous";

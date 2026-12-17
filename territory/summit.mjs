@@ -1,8 +1,8 @@
 import * as T from '../vendor/three/three.module.min.js';
 import {swordsman} from './swordsman.mjs?v=1';
-import {ridge} from './ridge.mjs?v=1';
+import {ridge} from './ridge.mjs?v=2';
 
-export async function mount(dialog,still){
+export function mount(dialog,still){
   const canvas=dialog.querySelector('canvas'), output=dialog.querySelector('output');
   const message=dialog.querySelector('[role=status]'), orbit=dialog.querySelector('[data-view=orbit]');
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
@@ -14,7 +14,7 @@ export async function mount(dialog,still){
   light(0xffd6a1,2.38,-4,5,-6);
   light(0xffe6c3,1.18,1,2,4);
   light(0xb6d9ff,.81,5,1,-1);
-  const animateCloth=swordsman(scene),animateLeaves=await ridge(scene);
+  const animateCloth=swordsman(scene),animateLeaves=ridge(scene,request);
   const clamp=T.MathUtils.clamp, tau=Math.PI*2;
   const defaults={angle:0,pitch:.107,distance:4.54};
   let now={...defaults},target={...defaults},tour=false,raf=0,last=0,windTime=0;
