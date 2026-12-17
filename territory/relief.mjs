@@ -1,6 +1,6 @@
 import * as T from '../vendor/three/three.module.min.js';
 
-const chalk = 0xfff3d9, stone = 0xcadfcd, steel = 0x63978c, ink = 0x123837, gold = 0xf9bc6e;
+const chalk=0xfff3d9, stone=0xcdbca5, steel=0x707989, ink=0x272c35, gold=0xebaf60, lacquer=0xb93f25;
 const tau = Math.PI * 2;
 const p = (x,y,z)=>[x,y,z];
 const mix = (a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
@@ -41,6 +41,13 @@ function plate(parent, material, lineMaterial, level){
     const group=new T.Group();group.userData.level=level;parent.add(group);
     const geo=new T.BufferGeometry();
     geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+    const uv=new Float32Array(vertices.length/3*2);
+    for(let i=0,j=0;i<vertices.length;i+=3){
+      const x=vertices[i],y=vertices[i+1],z=vertices[i+2];
+      uv[j++]=.34*x+.21*y;
+      uv[j++]=.31*z+.47*y;
+    }
+    geo.setAttribute('uv',new T.BufferAttribute(uv,2));
     geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals();
     const mesh=new T.Mesh(geo,material);mesh.castShadow=mesh.receiveShadow=true;group.add(mesh);
     const drafting=new T.BufferGeometry();
@@ -73,11 +80,11 @@ function hall(builder,x,y,z,scale,floors){
     const eave=rim(1,0,.21),cap=rim(1,.063,.21),lip=rim(.976,.09,.21);
     band(eave,cap,ink);band(cap,lip,gold);
     const knee=rim(.7,.19,.063),ridge=rim(top?.105:.49,top?.76:.38,0);
-    band(lip,knee,0x22665f);band(knee,ridge,0x419083);
+    band(lip,knee,0x343c48);band(knee,ridge,0x515761);
     for(let j=0;j<48;j++){
       const wide=j%12===0;
       pole(lip[j],knee[j],scale*(wide?.055:.018),wide?gold:steel);
-      pole(knee[j],ridge[j],scale*(wide?.045:.013),wide?gold:0x91c6ad);
+      pole(knee[j],ridge[j],scale*(wide?.045:.013),wide?gold:0x818991);
       if(wide){
         const [u,v,w]=lip[j];
         pole([u,v,w],[u+(u-x)*.068,v+.153*scale,w+(w-z)*.068],scale*.036,ink);
@@ -97,16 +104,16 @@ function hall(builder,x,y,z,scale,floors){
   let h=.265;
   for(let floor=0;floor<floors;floor++){
     const r=.93-.118*floor, height=floor===0?.92:.69;
-    box(0,h,0,r*2,height,r*2,stone);
+    box(0,h,0,r*2,height,r*2,chalk);
     box(0,h+.04,0,r*2+.15,.065,r*2+.15,gold);
     for(let side=0;side<4;side++){
       for(let j=-2;j<=2;j++){
         const offset=j*r*.4;
         facade(offset,h+.14,r+.008,side,r*.30,height-.25,.025,ink);
-        for(let k=-1;k<=1;k++)facade(offset+k*r*.08,h+.17,r+.028,side,.014,height-.3,.023,j===0?gold:steel);
-        facade(offset,h+height-.15,r+.09,side,.10,.16,.25,ink);
+        for(let k=-1;k<=1;k++)facade(offset+k*r*.08,h+.17,r+.028,side,.014,height-.3,.023,j===0?gold:lacquer);
+        facade(offset,h+height-.15,r+.09,side,.10,.16,.25,lacquer);
       }
-      for(let j=-1;j<=1;j+=2)facade(j*r,h,r,side,.128,height,.128,chalk);
+      for(let j=-1;j<=1;j+=2)facade(j*r,h,r,side,.128,height,.128,lacquer);
       facade(0,h+height-.04,r,side,r*2+.18,.05,.29,ink);
       if(floor===0){
         facade(0,h+.17,r+.06,side,.43,.64,.05,ink);
@@ -122,13 +129,61 @@ function hall(builder,x,y,z,scale,floors){
   }
   for(let i=-1;i<=1;i+=2){
     beam([i*1.21,.12,.99],[i*1.21,1.5,.99],.034,ink);
-    box(i*1.21,1.01,1,.22,.46,.036,gold);
+    box(i*1.21,1.01,1,.22,.46,.036,lacquer);
+  }
+}
+
+// Grain follows the model through rotations and the separation of the strata.
+function mineralWash(){
+  const size=256, pixels=new Uint8Array(size*size*4);
+  let seed=1931;
+  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  const shade=new Float32Array(size*size);
+  for(const step of [64,16,8,2,1]){
+    const n=size/step, lattice=Float32Array.from({length:n*n},()=>rand()-.5);
+    const at=(a,b)=>lattice[a%n+b%n*n];
+    for(let i=0;i<size*size;i++){
+      const x=i%size/step, y=Math.floor(i/size)/step;
+      const u=Math.floor(x),v=Math.floor(y);
+      const a=x-u,b=y-v;
+      shade[i]+=((at(u,v)*(1-a)+at(u+1,v)*a)*(1-b)+(at(u,v+1)*(1-a)+at(u+1,v+1)*a)*b)*(step===1?46:33);
+    }
+  }
+  for(let i=0;i<shade.length;i++){
+    const g=Math.min(255,Math.max(80,214+shade[i]));
+    pixels.set([g,g,Math.round(g*.99),255],i*4);
+  }
+  const map=new T.DataTexture(pixels,size,size);
+  map.wrapS=map.wrapT=T.RepeatWrapping;
+  map.generateMipmaps=true;map.minFilter=T.LinearMipmapLinearFilter;map.magFilter=T.LinearFilter;
+  map.needsUpdate=true;
+  return map;
+}
+
+function pine(b,x,y,z,s,phase){
+  const trunk=0x473a2c;
+  const pt=(u,v,w)=>p(x+u*s,y+v*s,z+w*s);
+  b.pole(pt(0,-.05,0),pt(-.12,.5,.04),.10*s,trunk);
+  b.pole(pt(-.12,.5,.04),pt(.11,1,0),.074*s,trunk);
+  for(let j=0;j<5;j++){
+    const angle=phase+j*2.4,dist=.46-j*.09,height=.56+j*.124;
+    const cx=.165+Math.cos(angle)*dist,cz=Math.sin(angle)*dist;
+    b.pole(pt(-.09+j*.04,height-.21,0),pt(cx,height,cz),.039*s,trunk);
+    const ring=Array.from({length:12},(_,k)=>{
+      const a=tau*k/12,r=(.31+j*.019)*(.93+.22*Math.sin(37*k+j));
+      return pt(cx+r*Math.cos(a),height+.036*Math.cos(a*3),cz+r*.86*Math.sin(a));
+    });
+    for(let k=0;k<12;k++){
+      const a=ring[k],d=ring[(k+1)%12];
+      b.face(a,pt(cx,height+.17,cz),d,j%2?0x405958:0x566758);
+      b.face(d,pt(cx,height-.064,cz),a,0x2b403c);
+    }
   }
 }
 
 export function terrain(scene){
-  const surface=new T.MeshStandardMaterial({vertexColors:true,roughness:.92,side:T.DoubleSide});
-  const contours=new T.LineBasicMaterial({color:0xb9eadc,transparent:true,opacity:.58});
+  const surface=new T.MeshStandardMaterial({vertexColors:true,map:mineralWash(),roughness:.87,side:T.DoubleSide});
+  const contours=new T.LineBasicMaterial({color:0xffdeb2,transparent:true,opacity:.58});
   const world=new T.Group();scene.add(world);
   const build=l=>plate(world,surface,contours,l);
   // x, z, summit elevation, radius, extent, phase
@@ -138,8 +193,8 @@ export function terrain(scene){
   for(let n=0;n<layers;n++){
     const b=build(n), height=-1.12+(n+1)*.182;
     const tint=n/(layers-1);
-    const shelf=new T.Color(0x23605d).lerp(new T.Color(0xbfe6cf),tint*tint).getHex();
-    const side=new T.Color(0x133d40).lerp(new T.Color(0x6fac99),tint*tint).getHex();
+    const shelf=new T.Color(0x46545f).lerp(new T.Color(0xd8c5a6),tint*tint).getHex();
+    const side=new T.Color(0x303744).lerp(new T.Color(0x8f9492),tint*tint).getHex();
     for(let j=0;j<peaks.length;j++){
       const [x,z,high,core,extent,phase]=peaks[j];
       if(height>high+.02)continue;
@@ -150,11 +205,16 @@ export function terrain(scene){
         const reach=r*(1+.073*Math.cos(3*a+phase)+.06*Math.sin(6*a-t*1.85)+.033*Math.cos(10*a+2*phase+t)+.014*Math.sin(17*a-t)+.011*Math.cos(23*a+phase));
         return p(x+reach*Math.cos(a)+t*.5*Math.sin(phase),height,z+reach*Math.sin(a)*.92+t*.46);
       });
+      if((n>4 && n%4===1 && j!==0) || (n===16 && j===0)){
+        const index=(n*15+j*33)%120;
+        const [u,,v]=row[index];
+        if(Math.abs(v-3.8)>.92 || u>1)pine(b,u,height,v,.45+.37*Math.sin(n+2*j)**2,phase+n);
+      }
       const lower=row.map(([u,v,w])=>p(u,v-.18,w));
       b.band(lower,row,n===6&&j<4?gold:side);
       for(let k=0;k<row.length;k++)b.face(p(x,height,z),row[k],row[(k+1)%row.length],shelf);
       if(j<5 && (n===6 || n%4===0)){
-        const path=row.map(([u,v,w])=>p(u,v-.031,w));b.band(row,path,n===6?gold:0x93c2aa,false);
+        const path=row.map(([u,v,w])=>p(u,v-.031,w));b.band(row,path,n===6?gold:0xbca079,false);
       }
     }
     b.finish();
@@ -194,7 +254,7 @@ export function terrain(scene){
         bridge.quad(route(a,offset,h0),route(b,offset,h0),route(b,offset,h1),route(a,offset,h1),color);
       }
       for(const h of [.08,.195])bridge.pole(route(a,offset,h),route(b,offset,h),.018,h===.08?steel:ink);
-      bridge.pole(route(a,.17*side,.016),route(b,.17*side,.016),.035,steel);
+      if(i%12===0)bridge.pole(route(a,offset,.2),route(a,offset,.41),.062,lacquer);
       if(i%2===0)bridge.pole(route(a,offset),route(a,offset,.2),.024,ink);
       if(i%14===0){
         const [x,,z]=route(a,side*.236);
@@ -213,14 +273,23 @@ export function terrain(scene){
   }
   bridge.prism(0,3.31,2.91,1.49,.09,.23,gold);bridge.prism(0,3.43,2.91,1.65,.09,.33,ink);
   bridge.finish();
-  const carriage=build(20);
-  carriage.prism(0,0,0,.87,.095,.45,ink);
-  carriage.prism(0,.09,0,.80,.20,.43,gold);
-  carriage.prism(0,.28,0,.72,.19,.39,ink);
-  for(let j=-1;j<=1;j++)carriage.prism(j*.27,.28,0,.039,.19,.41,gold);
-  carriage.prism(0,.46,0,.83,.064,.48,gold);
-  const cart=carriage.finish();
-  cart.children[0].castShadow=false;
+  // Three travelling sky lanterns rise above the winding gallery.
+  const procession=build(20);
+  for(let j=-1;j<=1;j++){
+    const x=j*.47,y=.52+j*j*.24-.18*j,z=j*.13;
+    const rim=(h,r)=>Array.from({length:8},(_,k)=>p(x+r*Math.cos(k*tau/8),y+h,z+r*Math.sin(k*tau/8)));
+    const base=rim(0,.096),belly=rim(.19,.158),top=rim(.31,.124);
+    procession.band(base,belly,lacquer);
+    procession.band(belly,top,0xf2924e);
+    for(let k=0;k<8;k++){
+      procession.face(top[k],top[(k+1)%8],p(x,y+.35,z),0xffdf99);
+      procession.pole(base[k],belly[k],.012,gold);
+    }
+    procession.prism(x,y-.02,z,.172,.03,.172,gold);
+    procession.pole(p(x,y,z),p(x-.07,y-.14,z),.021,lacquer);
+  }
+  const lights=procession.finish();
+  lights.children[0].castShadow=false;
   const lanterns=build(19);
   for(const [x,z,h] of [[-3,1.73,2.16],[-4,1,1.98],[2.38,1,2.08],[3.16,1.75,1.5],[4.6,3.24,1.24],[-1.47,3.58,1.12],[-6.34,1.6,.98],[-5.32,3.1,.82]]){
     lanterns.prism(x,-.9,z,.33,h+.9,.33,stone);lanterns.prism(x,h,z,.43,.095,.43,ink);
@@ -228,22 +297,22 @@ export function terrain(scene){
     lanterns.prism(x,h+.4,z,.035,.39,.035,ink);
   }
   lanterns.finish();
-  const shapes=world.children, lineDark=new T.MeshBasicMaterial({color:0x0c282e,side:T.DoubleSide,polygonOffset:true,polygonOffsetUnits:2,polygonOffsetFactor:1});
-  const landDark=surface.clone();landDark.color.set(0x6c8d89);
+  const shapes=world.children, lineDark=new T.MeshBasicMaterial({color:0x222735,side:T.DoubleSide,polygonOffset:true,polygonOffsetUnits:2,polygonOffsetFactor:1});
+  const landDark=surface.clone();landDark.color.set(0x918780);
   function mode(type){
     const wire=type==='wire',dark=type==='terrain';
     for(const g of shapes){
       g.children[0].material=wire?lineDark:dark&&g.userData.level<24?landDark:surface;
       g.children[1].visible=wire||dark;
     }
-    contours.color.set(dark?0xf2bd7c:0xb5f0df);contours.opacity=dark?.77:.65;
+    contours.color.set(dark?0xf2bd7c:0xe5c69d);contours.opacity=dark?.77:.65;
   }
   function update(spread,t){
     for(const g of shapes)g.position.y=spread*(g.userData.level-13)*.206;
     const [x,y,z]=route(t);
-    cart.position.x=x;cart.position.y+=y+.025;cart.position.z=z;
-    cart.rotation.y=-Math.atan2(3.058*Math.cos(t*3.92)-.14,11);
-    cart.visible=t<.958;
+    lights.position.x=x;lights.position.y+=y+.08*Math.sin(21*t)+t*.95;lights.position.z=z;
+    lights.rotation.y=-Math.atan2(3.058*Math.cos(t*3.92)-.14,11);
+    lights.scale.setScalar(Math.min(1,t*15,(1-t)*16));
   }
   return {mode,update,world};
 }

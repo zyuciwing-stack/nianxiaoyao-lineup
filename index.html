@@ -4,18 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>念逍遥 · 帮战排表</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Crect width='72' height='72' rx='14' fill='%230d3636'/%3E%3Cg transform='translate(5 16)'%3E%3Cpath fill='%23f5f5e8' d='M0 36 21 2l7 11-15 23zm19 0L39 3l21 33H47l-8-13-8 13z'/%3E%3Cpath fill='%23ecc890' d='M34 36h10l-5-8zM47 3h12l-6 10z'/%3E%3C/g%3E%3C/svg%3E">
-<script>
-// Start the scene modules together on the cover, without delaying direct lineup links.
-if ((!location.hash || location.hash === "#home") && location.protocol !== "file:") {
-  for (const file of ["territory/atlas.mjs", "territory/relief.mjs", "vendor/three/three.module.min.js", "vendor/three/three.core.min.js"]) {
-    const link = document.createElement("link");
-    link.rel = "modulepreload";
-    link.href = "./" + file;
-    document.head.append(link);
-  }
-}
-</script>
+<link rel="icon" type="image/svg+xml" href="./territory/seal.svg">
+<link rel="preload" as="font" href="./territory/brush.woff2" crossorigin type="font/woff2">
 <style>:root{color-scheme:light;--ink:#152c2e;--deep:#102526;--teal:#145951;--soft:#e8efeb;--gold:#deba78;--paper:#f6f7f2;--card:#fff;--line:#dce5dd;--muted:#506861;--rust:#9a482d;--shadow:0 12px 35px #152c2e0e;font:16px/1.45 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper)}[hidden]{display:none!important}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button:focus-visible,summary:focus-visible,canvas:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2a9d8d;outline-offset:2px}
 h1,h2,h3,p{margin:0} h1{font-size:clamp(27px,4vw,39px);letter-spacing:.03em;line-height:1.2} h2{font-size:20px} h3{font-size:16px}
@@ -42,7 +32,7 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
 </style>
 <link rel="stylesheet" href="./territory/view.css">
 <link rel="stylesheet" href="./activities.css">
-<link rel="stylesheet" href="./territory/atlas.css">
+<link rel="stylesheet" href="./territory/atlas.css?v=jianghu1">
 </head>
 <body>
 <header class="top">
@@ -65,35 +55,67 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
 </header>
 <main>
   <section class="page home" id="home">
-    <div id="atlas" data-mode="model" data-ready="poster">
-      <div id="atlas-stage">
-        <div class="atlas-grid"></div>
-        <svg class="contours" aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"></svg>
-        <div class="solar"><div class="sun"></div><span>030</span><span>060</span><span>300</span></div>
-        <div class="atlas-world">
-          <img class="map-poster" alt="" fetchpriority="high" loading="lazy" style="opacity:0" onload="this.style.opacity=1" src="./territory/relief.webp">
-          <canvas id="relief" tabindex="0" aria-label="念逍遥领地沙盘。拖动或按方向键旋转，加减键缩放，Home 键复位"></canvas>
-        </div>
-        <svg id="leaders" aria-hidden="true"></svg>
-        <div class="atlas-head">
-          <div class="atlas-mark"><svg width="53" height="38" viewBox="0 0 62 42" aria-hidden="true"><path fill="currentColor" d="M0 36 21 2l7 11-15 23zm19 0L39 3l21 33H47l-8-13-8 13z"/><path fill="#ecc890" d="M34 36h10l-5-8zM47 3h12l-6 10z"/></svg><span>念逍遥<small>NIAN XIAOYAO</small></span></div>
-          <details class="atlas-nav"><summary><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m18 6-4 8-8 4 4-8z" fill="currentColor"/></svg>导航 <span>⌄</span></summary>
-            <div class="atlas-menu"><button data-page="lineup">帮战排表</button><button data-page="roster">帮会名册</button><button data-page="guild-attendance">帮会考勤</button><button data-page="club">俱乐部</button><button data-page="matches">约战／比赛</button><button data-action="save-backup">导出网站备份</button><button data-action="load-backup">导入网站备份</button></div>
+<div class="scrollscape">
+      <div class="painting">
+        <img id="jianghu" loading="lazy" fetchpriority="high" src="./territory/jianghu.webp" alt="一位红巾剑客立在崖上，望向云海中的山门">
+        <canvas id="autumn" aria-hidden="true"></canvas>
+      </div>
+      <div class="scroll-top">
+        <button id="mountain-open" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 52 38" aria-hidden="true"><circle cx="31" cy="11" r="7" fill="#ab391f"/><path fill="currentColor" d="M0 31 10 18l3 1 8-15 4 7 3 9 5-4 8 9 3-1 8 6-12-3-7-7-7 8 2-6-6-11-2 9-5 6 2-6-4 3-3-2zM5 33l14-2 18 1 8 2-26-1z"/></svg>
+          游览山门
+        </button>
+        <div class="scroll-tools">
+          <button type="button" id="wind" title="关闭动效" aria-label="关闭动效">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M4 12h13a4 4 0 1 0-4-4M2 17h23a4 4 0 1 0-4-4M6 22h11a3 3 0 1 1-3 3"/><path class="quiet" d="m5 4 23 24"/></svg>
+          </button>
+          <button id="atlas-expand" aria-label="全屏" title="全屏"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 13V5h8m6 0h8v8m0 6v8h-8m-6 0H5v-8"/></svg></button>
+          <details class="ink-menu">
+            <summary><svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 3h23M1 10h23M1 17h16"/></svg>菜单</summary>
+            <div><button data-page="roster">帮会名册</button><button data-page="templates">团配模板</button><button data-page="guild-attendance">帮会考勤</button><button data-page="club">俱乐部</button><button data-page="matches">约战／比赛</button><button data-action="save-backup">导出网站备份</button><button data-action="load-backup">导入网站备份</button></div>
           </details>
-          <div class="atlas-tools"><time></time><button type="button" id="atlas-motion" aria-label="暂停动画" title="暂停动画"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9v6m4-9v12m4-15v18m4-13v8m4-10v12"/></svg></button><button type="button" id="atlas-clean" aria-label="隐藏标注" title="隐藏标注"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button type="button" id="atlas-expand" aria-label="全屏" title="全屏"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button><button type="button" id="atlas-estate" aria-label="查看原版帮会领地" title="查看原版帮会领地"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h20v16H2zM3 18l5-6 3 3 5-6 6 8"/><circle cx="8" cy="9" r="1"/></svg></button></div>
         </div>
-        <div class="atlas-copy">
-          <div class="atlas-overline"><i></i> NIAN XIAOYAO</div>
-          <h1>念逍遥</h1>
-          <p>帮会作战中心 <span>GUILD OPERATIONS</span></p>
-          <button class="atlas-go" data-page="lineup"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="none" d="M2 2h8v8H2zm12 0h8v8h-8zM2 14h8v8H2zm15-2 6 6-6 6-6-6z"/></svg>进入帮战 <kbd>T</kbd><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m5 5 7 7-7 7M13 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="inscription">
+        <h1 aria-label="念逍遥"><span>念</span><span>逍</span><span>遥</span></h1>
+        <div class="verse"><span>一剑乘风去</span><span>千山任逍遥</span></div>
+        <div class="chop" aria-hidden="true">江湖</div>
+      </div>
+      <div id="home-links">
+        <button data-page="lineup">
+          <svg class="crest" viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M60 61 20 21l-4-10 10 4 40 40M52 66l17-17M59 60l11 11m-6 0 6-6M51 52 24 25M29 35l-12 12m23-21L52 14l11-3-4 10-13 13m-9 10L22 59m-13-15 18 19m-9-11-9 10M7 58l7 7"/>
+            <path d="M34 60q4 11 18 7M61 32q8 9 14 4M30 13q8-7 16-5M9 23q-6 7-4 17"/>
+          </svg>
+          <span><strong>帮战排表</strong><small>帮会名册 · 出战编队</small></span>
+        </button>
+        <button data-page="club">
+          <svg class="crest" viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M40 5v7Q29 24 14 23l6 4h40l6-4q-15 1-26-11M29 28Q19 40 5 38l12 7h46l12-7q-14 2-24-10M21 46v16m6-16v16m26-16v16m6-16v16m-25 0V50h12v12M14 63h52M9 69h62M5 74h19m30 0h20M29 22l9-8m13 8-9-8M23 39l8-7m18 0 8 7M36 31l-3 8m11-8 3 8M19 55h9m24 0h9"/>
+          </svg>
+          <span><strong>俱乐部</strong><small>领地战 · 万仞比赛</small></span>
+        </button>
+        <button data-page="matches">
+          <svg class="crest" viewBox="0 0 80 80" aria-hidden="true">
+            <path d="m18 70 6-59m-2 2 3-8 2 9m-6 4Q38 7 51 18t23 1L61 31l9 8q-12 8-23 1t-27 4M27 18l-2 20m9-16 13 10m0-11L34 32m-13-9-10 2m9 5-9 2M7 71h24m4-4 18 1m4-4 12 1"/>
+          </svg>
+          <span><strong>约战<span class="slash">／</span>比赛</strong><small>自由组队 · 空白排表</small></span>
+        </button>
+      </div>
+    </div>
+    <dialog id="mountain-dialog" aria-label="游览山门">
+    <div id="atlas" data-mode="model" data-ready="poster">
+      <div class="mountain-bar"><span>山门揽胜</span><button id="atlas-estate">帮会领地</button><button id="atlas-motion">暂停</button><button id="mountain-close" aria-label="关闭山门">×</button></div>
+      <div id="atlas-stage">
+        <div class="atlas-world">
+          <img class="map-poster" alt="山门全景" loading="lazy" src="./territory/relief.webp?v=jianghu1">
+          <canvas id="relief" tabindex="0" aria-label="山门全景。拖动或按方向键旋转，加减键缩放，Home 键复位"></canvas>
         </div>
-        <div id="home-links"><button class="atlas-tag" data-page="lineup"><i><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3l4 1 12 14-2 2L4 7zM20 3l-4 1-3 4m-3 5-6 5 2 2 5-5m9-12v4l-4 4M3 14l7 7m11-7-7 7"/></svg></i><span><small>GUILD <b>01</b></small><strong>帮战排表</strong></span></button><button class="atlas-tag" data-page="club"><i><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 3 5v7q1 6 9 10 8-4 9-10V5Z"/><path d="m12 6 1 4 4 1-4 2-1 4-1-4-4-2 4-1z" fill="currentColor"/></svg></i><span><small>CLUB <b>02</b></small><strong>俱乐部</strong></span></button><button class="atlas-tag" data-page="matches"><i><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M6 3h12v5q0 7-6 7T6 8ZM6 6H2q0 6 6 6m10-6h4q0 6-6 6m-4 3v5m-5 1h10"/></svg></i><span><small>MATCH <b>03</b></small><strong>约战／比赛</strong></span></button></div>
-        <div class="atlas-section" aria-hidden="true">A<svg viewBox="0 0 240 54" preserveAspectRatio="none"></svg>A′</div>
+
         <label class="spread" hidden>层间距<input type="range" id="atlas-spread" min="0" max="100" value="62"><output>62%</output></label>
       </div>
       <div class="atlas-controls">
-        <div class="atlas-place"><strong>01</strong><b>/ 03</b><span><small>SKY KEEP</small><em>云上主殿</em></span></div>
+        <div class="atlas-place"><em>云上主殿</em></div>
         <div class="atlas-arrows"><button type="button" id="atlas-prev" aria-label="上一个视角" title="上一个视角"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m14 6-6 6 6 6"/></svg></button><button type="button" id="atlas-next" aria-label="下一个视角" title="下一个视角"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m10 6 6 6-6 6"/></svg></button></div>
         <input id="atlas-angle" aria-label="旋转沙盘" type="range" min="0" max="359" value="16">
         <div class="atlas-modes" role="group" aria-label="沙盘模式"><button data-mode="model" aria-pressed="true"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>沙盘</button><button data-mode="wire" aria-pressed="false"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l18 10M3 17 21 7m-9-5v20"/></svg>线稿</button><button data-mode="terrain" aria-pressed="false"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12Q10-3 19 5T9 21Q-1 20 2 12Zm4 1Q11 3 16 8T9 18q-5 0-3-5Zm4 0q2-4 4-2t-2 4q-4 1-2-2Z"/></svg>地形</button><button data-mode="layers" aria-pressed="false"><svg class="ai" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m12 2 10 5-10 5L2 7zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg>分层</button></div>
@@ -101,7 +123,8 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
         <span class="atlas-fallback" hidden>静态预览</span>
       </div>
     </div>
-    <dialog id="estate-dialog" aria-label="原版帮会领地">
+    </dialog>
+    <dialog id="estate-dialog" aria-label="帮会领地">
       <button class="close-estate" aria-label="关闭领地">×</button>
       <div class="hero estate" data-ready="poster">
       <div class="estate-window">
@@ -121,6 +144,7 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
     </div>
     </dialog>
   </section>
+  <div id="passage" hidden><canvas aria-hidden="true"></canvas><button type="button">跳过动画</button></div>
   <section class="page" id="lineup" hidden>
     <div class="section-nav" aria-label="帮战导航"><button data-page="lineup">出战名单</button><button data-page="roster">帮会名册</button><button data-page="templates">团配模板</button><button data-page="guild-attendance">帮会考勤</button></div>
     <div class="page-head">
@@ -929,83 +953,16 @@ selectedTemplate = state.activeTemplate;
 window.addEventListener("hashchange", () => showPage(location.hash.slice(1)));
 showPage(location.hash.slice(1));
 </script>
+<script src="./territory/jianghu.js"></script>
 <script>
-function setupAtlas(root) {
-  const get = s => root.querySelector(s), nav = get(".atlas-nav"), dialog = document.querySelector("#estate-dialog");
-  function clock() {
-    get("time").textContent = new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
-  }
-  clock();
-  setInterval(clock,15000);
-  function rings(cx,cy,r) {
-    return Array.from({length:34},(_,n)=>{
-      let d = "";
-      for(let i=0;i<=126;i++){
-        const t=i*Math.PI/63, a=r+n*11+Math.sin(n*.36+t*3)*9+Math.cos(6*t)*17+Math.sin(3*t)*34+Math.sin(11*t+n*.11)*6;
-        d+=(i?"L":"M")+(cx+1.2*a*Math.cos(t)).toFixed(1)+" "+(cy+.81*a*Math.sin(t)).toFixed(1);
-      }
-      return '<path d="'+d+'Z" opacity="'+(n%5?.42:.92)+'"/>';
-    }).join("");
-  }
-  get(".contours").innerHTML=rings(-23,30,41)+rings(55,955,56)+rings(1680,510,60);
-  const outline = (a,b)=> Array.from({length:121},(_,i)=>{
-    const x = i/120, height = Math.sin(Math.PI*x)**.62 * (24+10*Math.sin(x*12+a)+5*Math.cos(x*28+b)+2*Math.sin(x*83)+Math.sin(x*170));
-    return (i?"L":"M")+i*2+" "+(49-height).toFixed(1);
-  }).join("");
-  get(".atlas-section svg").innerHTML='<path d="M0 49H240M0 0v54M240 0v54" stroke-width=".6"/>'+[0,1,2].map(i=>'<path d="'+outline(i*.8,i*2)+'" opacity="'+(1-.3*i)+'"/>').join("");
-  root.addEventListener("click",e=>{
-    const action=e.target.closest("[data-action]")?.dataset.action;
-    if(action) document.getElementById(action).click();
-    if(!e.target.closest("summary")) nav.open=false;
-  });
-  document.addEventListener("keydown",e=>{
-    if(root.closest("[hidden]") || document.querySelector("dialog[open]") || e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.target.closest("input,textarea,[contenteditable]"))return;
-    if (e.key==="Escape") { nav.open=false; root.classList.remove("clean"); setClean(); }
-    if(e.key.toLowerCase()==="t")get(".atlas-go").click();
-  });
-  const expand=get("#atlas-expand");
-  if(!document.fullscreenEnabled) expand.hidden=true;
-  expand.onclick=async()=>{
-    try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
-    catch { expand.hidden=true; }
-  };
-  document.addEventListener("fullscreenchange",()=>expand.setAttribute("aria-label",expand.title=document.fullscreenElement?"退出全屏":"全屏"));
-  const clean=get("#atlas-clean");
-  function setClean(){
-    const on=root.classList.contains("clean");
-    clean.setAttribute("aria-pressed",String(on));
-    clean.setAttribute("aria-label",clean.title=on?"显示标注":"隐藏标注");
-  }
-  clean.onclick=()=>{root.classList.toggle("clean");setClean();};
-  get("#atlas-estate").onclick=()=>dialog.showModal();
-  dialog.querySelector(".close-estate").onclick=()=>dialog.close();
-  dialog.addEventListener("click",e=>{if(e.target===dialog) dialog.close();});
-  window.addEventListener("hashchange",()=>{nav.open=false;if(dialog.open)dialog.close();});
-  const leaders = get("#leaders"), labels=[...root.querySelectorAll(".atlas-tag")];
-  leaders.innerHTML=labels.map(()=>'<g><path/><circle r="5"/><circle r="2.6"/></g>').join("");
-  root.drawPointers = function(points){
-    if(!leaders.clientWidth || root.classList.contains("clean")) return;
-    const box=leaders.getBoundingClientRect();
-    labels.forEach((label,i)=>{
-      const rect=label.getBoundingClientRect(), group=leaders.children[i];
-      let x=rect.left-box.left+rect.width*(i===0?.67:.27),y=rect.top-box.top+rect.height*(i===2?0:1);
-      let [px,py]=points?.[i] || [[.596,.58],[.713,.295],[.83,.73]][i].map((v,j)=>v*(j?box.height:box.width));
-      px=Math.min(box.width-16,Math.max(box.width*.415,px));py=Math.min(box.height-8,Math.max(16,py));
-      group.firstChild.setAttribute("d","M"+x+" "+y+"V"+(y+(py-y)*.44)+"L"+px+" "+py);
-      for (const c of group.querySelectorAll("circle")) { c.setAttribute("cx",px);c.setAttribute("cy",py); }
-    });
-  };
-  new ResizeObserver(()=>root.drawPointers()).observe(get("#atlas-stage"));
-}
-
 (() => {
   const hero = document.querySelector(".estate");
   const atlas = document.querySelector("#atlas");
-  setupAtlas(atlas);
+
   const loader = new IntersectionObserver(async entries => {
     if (!entries.some(entry => entry.isIntersecting)) return;
     loader.disconnect();
-    try { (await import("./territory/atlas.mjs")).mount(atlas); }
+    try { (await import("./territory/atlas.mjs?v=jianghu1")).mount(atlas); }
     catch (error) { atlas.dataset.ready = "fallback"; console.warn("沙盘已切换为静态预览",error); }
   });
   loader.observe(atlas);

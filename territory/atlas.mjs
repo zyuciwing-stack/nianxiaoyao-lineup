@@ -1,5 +1,5 @@
 import * as T from '../vendor/three/three.module.min.js';
-import {terrain} from './relief.mjs';
+import {terrain} from './relief.mjs?v=jianghu1';
 
 export function mount(root){
   const el=selector=>root.querySelector(selector);
@@ -10,8 +10,8 @@ export function mount(root){
   renderer.shadowMap.type=T.PCFSoftShadowMap;
   renderer.shadowMap.autoUpdate=false;
   const scene=new T.Scene(), camera=new T.OrthographicCamera(-8,8,6,-6,.2,110);
-  scene.add(new T.HemisphereLight(0xf6fffd,0xc5e1db,1.62));
-  const light=new T.DirectionalLight(0xfff1d9,2);
+  scene.add(new T.HemisphereLight(0xfff8ee,0xd1cfdb,1.55));
+  const light=new T.DirectionalLight(0xffe0b2,2.45);
   light.position.set(-9,14,6);light.castShadow=true;
   Object.assign(light.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:.05,far:48});
   light.shadow.mapSize.set(2048,2048);light.shadow.bias=-.00025;light.shadow.normalBias=.024;
@@ -44,12 +44,6 @@ export function mount(root){
     camera.lookAt(focus);camera.updateProjectionMatrix();camera.updateMatrixWorld();
     el('#atlas-angle').value=Math.floor(normalized(angle));
     el('.atlas-orbit output').textContent=String(Math.floor(normalized(angle))).padStart(3,'0')+'°';
-    const points=[[-1.25,3.67,1.1,24],[0,5.77,-.5,24],[4.60,1.64,3.24,19]];
-    const left=canvas.parentNode.offsetLeft,top=canvas.parentNode.offsetTop;
-    root.drawPointers(points.map(([x,y,z,l])=>{
-      const point=new T.Vector3(x,y+spread*(l-13)*.206,z).project(camera);
-      return [left+(point.x+1)*width/2,top+(1-point.y)*height/2];
-    }));
   }
   function render(now){
     scheduled=0;
@@ -84,8 +78,7 @@ export function mount(root){
     index=(i+presets.length)%presets.length;
     target=presets[index].slice();
     target.eye=new T.Vector3(...target.slice(5));
-    el('.atlas-place strong').textContent='0'+(index+1);
-    el('.atlas-place em').textContent=target[0];el('.atlas-place small').textContent=target[1];
+    el('.atlas-place em').textContent=target[0];
     invalidate();
   }
   function spin(a,p=pitch,z=zoom){
@@ -101,7 +94,7 @@ export function mount(root){
   }
   function setRunning(value){
     running=value;motion.setAttribute('aria-pressed',String(running));
-    motion.setAttribute('aria-label',motion.title=running?'暂停动画':'播放动画');invalidate();
+    motion.textContent=running?'暂停':'播放';invalidate();
   }
   motion.onclick=()=>setRunning(!running);
   reduced.addEventListener('change',e=>setRunning(!e.matches));
@@ -131,7 +124,6 @@ export function mount(root){
   observer.observe(stage);
   new ResizeObserver(resize).observe(canvas);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)invalidate();});
-  el('#atlas-clean').addEventListener('click',()=>{justMoved=true;invalidate();});
   el('#atlas-estate').addEventListener('click',()=>{visible=false;});
   document.querySelector('#estate-dialog').addEventListener('close',()=>{visible=true;resize();});
   setMode('model');setRunning(running);resize();
