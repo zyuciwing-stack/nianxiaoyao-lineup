@@ -5,6 +5,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>念逍遥 · 帮战排表</title>
 <link rel="icon" type="image/svg+xml" href="./territory/seal.svg">
+<link rel="preload" as="script" href="./activities.js">
+<link rel="preload" as="script" href="./territory/jianghu.js?v=jianghu2">
+<script>
+// Keep the last destination selected while the two entry scripts are loading.
+(() => {
+  let pending;
+  const remember = event => {
+    const entry = event.target.closest("#home-links button[data-page]");
+    if (!entry) return;
+    event.stopImmediatePropagation();
+    pending?.removeAttribute("aria-busy");
+    pending = entry;
+    entry.setAttribute("aria-busy","true");
+  };
+  document.addEventListener("click",remember,true);
+  document.addEventListener("DOMContentLoaded",() => {
+    document.removeEventListener("click",remember,true);
+    document.querySelectorAll("#home-links [aria-busy]").forEach(b=>b.removeAttribute("aria-busy"));
+    if (pending && !document.querySelector("#home").hidden) pending.click();
+  },{once:true});
+})();
+</script>
+<style>#home-links [aria-busy] {cursor:progress;opacity:.75}</style>
 <link rel="preload" as="font" href="./territory/brush.woff2" crossorigin type="font/woff2">
 <style>:root{color-scheme:light;--ink:#152c2e;--deep:#102526;--teal:#145951;--soft:#e8efeb;--gold:#deba78;--paper:#f6f7f2;--card:#fff;--line:#dce5dd;--muted:#506861;--rust:#9a482d;--shadow:0 12px 35px #152c2e0e;font:16px/1.45 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper)}[hidden]{display:none!important}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button:focus-visible,summary:focus-visible,canvas:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2a9d8d;outline-offset:2px}
