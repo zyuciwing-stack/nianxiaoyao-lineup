@@ -29,21 +29,22 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
 .sharing-lineup .top-inner nav,.sharing-lineup .file-menu,.sharing-lineup #storage-status{display:none}.sharing-lineup .seat{grid-template-columns:27px minmax(95px,1fr) 58px minmax(58px,.9fr)}
 </style>
 <link rel="stylesheet" href="./territory/view.css">
+<link rel="stylesheet" href="./activities.css">
 </head>
 <body>
 <header class="top">
   <div class="top-inner">
-    <button class="brand" data-page="home" aria-label="念逍遥领地"><span class="seal">念</span><span>念逍遥<small>帮战排表</small></span></button>
+    <button class="brand" data-page="home" aria-label="念逍遥首页"><span class="seal">念</span><span>念逍遥</span></button>
     <nav aria-label="页面">
-      <button data-page="lineup">出战名单</button>
-      <button data-page="roster">人员大名单</button>
-      <button data-page="templates">团配模板</button>
+      <button data-page="lineup">帮战</button>
+      <button data-page="club">俱乐部</button>
+      <button data-page="matches">约战／比赛</button>
     </nav>
     <details class="file-menu">
       <summary>备份</summary>
       <div class="menu-body">
-        <button type="button" id="save-backup">导出排表备份</button>
-        <button type="button" id="load-backup">导入排表备份</button>
+        <button type="button" id="save-backup">导出网站备份</button>
+        <button type="button" id="load-backup">导入网站备份</button>
       </div>
     </details>
     <input type="file" id="backup-file" accept=".json,application/json" hidden>
@@ -55,9 +56,10 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
       <div class="estate-window">
         <img class="estate-poster" src="./territory/overview.webp" alt="念逍遥领地，石阶通向山上主殿，银龙盘踞于浮阁与金树之间">
         <canvas id="territory-canvas" tabindex="0" aria-label="三维帮会领地。方向键旋转，加减键缩放，Home 键回到全景"></canvas>
+        <div class="home-hero-copy"><h1>念逍遥</h1><p>帮战、俱乐部与约战安排</p><button class="button" data-page="lineup">打开帮战排表</button></div>
       </div>
       <div class="estate-bar">
-        <h1>帮会领地</h1>
+        <span class="estate-title">帮会领地</span>
         <div class="estate-views" role="group" aria-label="领地视角">
           <button type="button" data-view="overview" aria-pressed="true">全景</button>
           <button type="button" data-view="palace" aria-pressed="false">主殿</button>
@@ -65,15 +67,15 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
           <button type="button" data-view="dragon" aria-pressed="false">盘龙</button>
         </div>
         <span class="estate-hint">拖动旋转 · 点选视角</span>
-        <button class="button estate-go" data-page="lineup">进入出战名单 →</button>
       </div>
     </div>
     <div class="home-links" id="home-links"></div>
   </section>
   <section class="page" id="lineup" hidden>
+    <div class="section-nav" aria-label="帮战导航"><button data-page="lineup">出战名单</button><button data-page="roster">帮会名册</button><button data-page="templates">团配模板</button><button data-page="guild-attendance">帮会考勤</button></div>
     <div class="page-head">
       <div><h1>出战名单</h1><p id="lineup-summary"></p><p>在空位输入名字后按回车或「确定」。</p></div>
-      <div class="toolbar"><button id="import-lineup" class="button">导入旧排位</button><button id="copy-lineup" class="button">复制名单</button><button id="share-lineup" class="button">生成分享链接</button><button id="export-lineup" class="button primary">导出排表图片</button></div>
+      <div class="toolbar"><button id="import-lineup" class="button">导入旧排位</button><button id="copy-lineup" class="button">复制名单</button><button id="share-lineup" class="button">生成分享链接</button><button id="export-lineup" class="button">导出排表图片</button><button id="record-lineup" class="button primary">登记帮战考勤</button></div>
     </div>
     <div class="setup panel">
       <label>场次 <input id="match-title" maxlength="55" placeholder="例：周六联赛"></label>
@@ -85,6 +87,7 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
     <p class="footnote">点已排姓名可查看或调整排位。</p>
   </section>
   <section class="page" id="roster" hidden>
+    <div class="section-nav" aria-label="帮战导航"><button data-page="lineup">出战名单</button><button data-page="roster">帮会名册</button><button data-page="templates">团配模板</button><button data-page="guild-attendance">帮会考勤</button></div>
     <div class="page-head">
       <div><h1>人员大名单</h1><p id="roster-summary"></p></div>
       <button class="button primary" id="add-member">添加成员</button>
@@ -98,6 +101,7 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
     <div class="panel table-wrap"><table><thead><tr><th scope="col">成员</th><th scope="col">职业</th><th scope="col">职位</th><th scope="col">身份</th><th scope="col">当前排位</th><th scope="col">操作</th></tr></thead><tbody id="roster-rows"></tbody></table></div>
   </section>
   <section class="page" id="templates" hidden>
+    <div class="section-nav" aria-label="帮战导航"><button data-page="lineup">出战名单</button><button data-page="roster">帮会名册</button><button data-page="templates">团配模板</button><button data-page="guild-attendance">帮会考勤</button></div>
     <div class="page-head">
       <div><h1>团配模板</h1><p>设置建议职业和任务。选人时可按建议职业筛选。</p></div>
       <div class="toolbar"><button class="button" id="copy-template">另存模板</button><button class="button primary" id="apply-template">应用到出战名单</button></div>
@@ -109,19 +113,26 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
     </div>
     <div class="groups" id="template-groups"></div>
   </section>
+  <section class="page" id="guild-attendance" hidden>
+    <div class="section-nav" aria-label="帮战导航"><button data-page="lineup">出战名单</button><button data-page="roster">帮会名册</button><button data-page="templates">团配模板</button><button data-page="guild-attendance">帮会考勤</button></div>
+    <div id="guild-attendance-content"></div>
+  </section>
+  <section class="page" id="club" hidden><div id="club-content"></div></section>
+  <section class="page" id="matches" hidden><div id="matches-content"></div></section>
 <section id="share-view" class="page" hidden></section>
 </main>
-<footer><span>念逍遥 · 帮战排表</span><span id="storage-status" role="status"></span></footer>
+<footer><span>念逍遥</span><span id="storage-status" role="status"></span></footer>
 <dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 <script id="seed" type="application/json">{"members":[{"id":"m-86","name":"一劍怜花意","career":"素问","position":"大当家 / 防一堂众","type":"帮众"},{"id":"m-01","name":"小明月","career":"铁衣","position":"防一堂主","type":"帮众"},{"id":"m-07","name":"风尘白发","career":"九灵","position":"防一堂众","type":"帮众"},{"id":"m-49","name":"贺兰鸦","career":"素问","position":"防一堂众","type":"帮众"},{"id":"m-77","name":"错决","career":"龙吟","position":"攻二堂众","type":"帮众"},{"id":"m-83","name":"遇昼","career":"潮光","position":"攻二堂众","type":"帮众"},{"id":"m-39","name":"缺爱","career":"潮光","position":"防二堂众","type":"帮众"},{"id":"m-51","name":"朱颜血","career":"玄机","position":"攻一堂众","type":"帮众"},{"id":"m-48","name":"季疏亓","career":"鸿音","position":"攻一堂众","type":"帮众"},{"id":"m-71","name":"飞羽映琳琅","career":"神相","position":"防二堂众","type":"帮众"},{"id":"m-61","name":"寒争","career":"龙吟","position":"攻一堂众","type":"帮众"},{"id":"m-08","name":"孟玉","career":"素问","position":"防二堂众","type":"帮众"},{"id":"m-18","name":"招财咪","career":"玄机","position":"攻二堂众","type":"帮众"},{"id":"m-87","name":"奶蛙开智惊天地","career":"碎梦","position":"攻一堂众","type":"帮众"},{"id":"m-35","name":"一劍斩风霜","career":"素问","position":"防二堂众","type":"帮众"},{"id":"m-47","name":"月拂衣","career":"九灵","position":"防一堂众","type":"帮众"},{"id":"m-17","name":"温沐","career":"龙吟","position":"防二堂众","type":"帮众"},{"id":"m-42","name":"花杳杳","career":"潮光","position":"攻一堂众","type":"帮众"},{"id":"m-88","name":"半点烟火","career":"神相","position":"防一堂众","type":"帮众"},{"id":"m-55","name":"當夫","career":"沧澜","position":"攻一堂众","type":"帮众"},{"id":"m-89","name":"花冬","career":"潮光","position":"攻一堂众","type":"帮众"},{"id":"m-69","name":"弦下断水三分","career":"素问","position":"攻二堂众","type":"帮众"},{"id":"m-32","name":"夜雨聲烦","career":"碎梦","position":"防一堂众","type":"帮众"},{"id":"m-19","name":"狗子","career":"铁衣","position":"防一堂众","type":"帮众"},{"id":"m-12","name":"殺狌丸","career":"玄机","position":"攻二堂众","type":"帮众"},{"id":"m-90","name":"沈棠舟","career":"素问","position":"学徒","type":"学徒"},{"id":"m-75","name":"冷丷","career":"龙吟","position":"学徒","type":"学徒"},{"id":"m-66","name":"箐杺","career":"九灵","position":"学徒","type":"学徒"},{"id":"m-58","name":"惊雷移坟","career":"龙吟","position":"学徒","type":"学徒"},{"id":"m-23","name":"酱板鸭","career":"九灵","position":"学徒","type":"学徒"},{"id":"m-91","name":"绒绒雪","career":"素问","position":"学徒","type":"学徒"},{"id":"m-20","name":"張郃","career":"血河","position":"二当家 / 防一堂众","type":"帮众"},{"id":"m-21","name":"过分","career":"碎梦","position":"三当家 / 防一堂众","type":"帮众"},{"id":"m-79","name":"禁錮","career":"铁衣","position":"五当家 / 攻二堂主","type":"帮众"},{"id":"m-63","name":"模特","career":"铁衣","position":"防二堂主","type":"帮众"},{"id":"m-24","name":"萧汶","career":"玄机","position":"攻一堂主","type":"帮众"},{"id":"m-25","name":"大姐夫","career":"血河","position":"攻二堂众 / 宴者","type":"帮众"},{"id":"m-30","name":"沐雨丶","career":"素问","position":"攻一堂众","type":"帮众"},{"id":"m-27","name":"泽丶","career":"鸿音","position":"攻二堂众","type":"帮众"},{"id":"m-14","name":"小别哭","career":"沧澜","position":"攻一堂众","type":"帮众"},{"id":"m-38","name":"米椒啾啾","career":"龙吟","position":"防二堂众","type":"帮众"},{"id":"m-04","name":"老爸","career":"沧澜","position":"攻二堂众","type":"帮众"},{"id":"m-80","name":"零肆","career":"潮光","position":"攻二堂众","type":"帮众"},{"id":"m-31","name":"伽奇","career":"铁衣","position":"攻二堂众","type":"帮众"},{"id":"m-54","name":"伯颜","career":"铁衣","position":"攻一堂众","type":"帮众"},{"id":"m-13","name":"蘼荼","career":"玄机","position":"攻一堂众","type":"帮众"},{"id":"m-15","name":"盛夏","career":"九灵","position":"防二堂众","type":"帮众"},{"id":"m-81","name":"昼安","career":"龙吟","position":"攻二堂众","type":"帮众"},{"id":"m-56","name":"薄荷糖","career":"素问","position":"攻二堂众","type":"帮众"},{"id":"m-33","name":"甜甜","career":"潮光","position":"攻二堂众","type":"帮众"},{"id":"m-10","name":"杜克","career":"龙吟","position":"攻一堂众","type":"帮众"},{"id":"m-74","name":"寒槊","career":"血河","position":"防二堂众","type":"帮众"},{"id":"m-28","name":"桃花妖","career":"神相","position":"防二堂众","type":"帮众"},{"id":"m-57","name":"难蚌","career":"鸿音","position":"攻一堂众","type":"帮众"},{"id":"m-44","name":"临别","career":"神相","position":"攻二堂众","type":"帮众"},{"id":"m-26","name":"挑衅","career":"鸿音","position":"攻一堂众","type":"帮众"},{"id":"m-46","name":"小澪绛","career":"鸿音","position":"攻二堂众","type":"帮众"},{"id":"m-50","name":"偷親","career":"鸿音","position":"防二堂众","type":"帮众"},{"id":"m-43","name":"风留情","career":"素问","position":"攻一堂众","type":"帮众"},{"id":"m-06","name":"春意几许","career":"潮光","position":"防二堂众","type":"帮众"},{"id":"m-29","name":"雪铃妖兰","career":"潮光","position":"攻一堂众","type":"帮众"},{"id":"m-02","name":"秒困","career":"神相","position":"防一堂众","type":"帮众"},{"id":"m-41","name":"龙拳剑心","career":"铁衣","position":"攻一堂众","type":"帮众"},{"id":"m-53","name":"聿洵","career":"素问","position":"攻二堂众","type":"帮众"},{"id":"m-11","name":"凍結","career":"碎梦","position":"帮众","type":"帮众"},{"id":"m-92","name":"高渐离","career":"素问","position":"帮众","type":"帮众"},{"id":"m-93","name":"明明就","career":"沧澜","position":"学徒","type":"学徒"},{"id":"m-36","name":"华九遥","career":"沧澜","position":"学徒","type":"学徒"},{"id":"m-34","name":"心安","career":"素问","position":"学徒","type":"学徒"},{"id":"m-68","name":"天不收","career":"铁衣","position":"学徒","type":"学徒"},{"id":"m-73","name":"凌凌尘","career":"沧澜","position":"学徒","type":"学徒"},{"id":"m-45","name":"端午","career":"玄机","position":"学徒","type":"学徒"},{"id":"m-59","name":"月下凝霜三尺","career":"铁衣","position":"学徒","type":"学徒"},{"id":"m-85","name":"斩樓蘭","career":"碎梦","position":"学徒","type":"学徒"},{"id":"m-76","name":"来约","career":"碎梦","position":"学徒","type":"学徒"},{"id":"m-64","name":"猫猫困","career":"神相","position":"学徒","type":"学徒"},{"id":"m-78","name":"低吻","career":"碎梦","position":"学徒","type":"学徒"},{"id":"m-94","name":"晚川楓","career":"龙吟","position":"学徒","type":"学徒"},{"id":"m-40","name":"剑芒如虹","career":"沧澜","position":"学徒","type":"学徒"}],"slots":{},"templates":[{"id":"guild-base","name":"空白四团团配","seats":{}}],"lineupNote":"点「选人」从人员大名单安排出战，或用「导入旧排位」匹配当前名册。","rosterRevision":20261212}</script>
+<script src="./activities.js"></script>
 <script>"use strict";
 const seed = JSON.parse(document.querySelector("#seed").textContent);
 const careers = ["铁衣", "血河", "碎梦", "素问", "神相", "九灵", "龙吟", "玄机", "鸿音", "潮光", "沧澜", "妙音", "惊鸿", "荒羽"];
 const colors = ["#e9e3d4","#f2ddde","#dcebf1","#f4e0e9","#dbebf7","#e8e0f3","#dcece3","#f5eacb","#f1e8d3","#def1ef","#dee7f8","#ebdff1","#f5dfca","#e8e8d8"];
 const groups = [
-  {id:"A", name:"攻一团", teams:["进攻一队","进攻二队","進攻三隊"]},
-  {id:"B", name:"攻二团", teams:["进攻一队","进攻二队","進攻三隊"]},
+  {id:"A", name:"攻一团", teams:["进攻一队","进攻二队","进攻三队"]},
+  {id:"B", name:"攻二团", teams:["进攻一队","进攻二队","进攻三队"]},
   {id:"C", name:"防一团", teams:["防守一队","防守二队"]},
   {id:"D", name:"防二团", teams:["防守一队","防守二队"]},
 ];
@@ -218,7 +229,8 @@ function validate(data) {
     pendingSlots[key] = safeText(value,85);
   }
   const rosterRevision = Number.isSafeInteger(data.rosterRevision) ? data.rosterRevision : 0;
-  return {version:1,rosterRevision,members,slots,templates,seatNotes,pendingSlots,activeTemplate:data.activeTemplate,title:safeText(data.title,55),date};
+  const activities = matchActivities.validate(data.activities);
+  return {version:1,rosterRevision,members,slots,templates,seatNotes,pendingSlots,activities,activeTemplate:data.activeTemplate,title:safeText(data.title,55),date};
 }
 
 function refreshRoster(draft) {
@@ -255,7 +267,11 @@ function refreshRoster(draft) {
     const currentName = correctedName(name);
     if (byName.has(currentName)) pendingSlots[seat] = currentName + label.slice(name.length);
   }
-  return {...draft,rosterRevision:seed.rosterRevision,members,slots,pendingSlots};
+  const currentIds = new Map(draft.members.map(member => [
+    member.id,byName.get(correctedName(member.name))?.id || member.id
+  ]));
+  const activities = matchActivities.remapGuildIds(draft.activities,currentIds);
+  return {...draft,rosterRevision:seed.rosterRevision,members,slots,pendingSlots,activities};
 }
 
 function parseStored() {
@@ -403,19 +419,23 @@ function renderTemplates() {
 }
 function renderHome() {
   $("#home-links").innerHTML = [
-    ["lineup","出战名单","四团 · 已排 " + Object.keys(state.slots).length + " / 60"],
-    ["roster","人员大名单",state.members.length + " 名成员"],
-    ["templates","团配模板",activeTemplate().name],
-  ].map(([page,title,body]) => '<button class="home-link" data-page="' + page +
-    '"><strong>' + title + '</strong><span>' + esc(body) + '</span></button>').join("");
+    ["lineup","帮战",Object.keys(state.slots).length + " / 60 个排位已安排","出战排表、帮会名册和考勤"],
+    ["club","俱乐部",state.activities.club.length + " 名俱乐部成员","领地战、万仞比赛与俱乐部考勤"],
+    ["matches","约战／比赛",state.activities.events.filter(event => event.kind === "match").length + " 场已保存","填写空表、管理约战和比赛"],
+  ].map(([page,title,stat,description]) => '<button class="home-link" data-page="' + page +
+    '"><strong>' + title + '</strong><span>' + esc(description) + '</span><small>' + esc(stat) + '</small></button>').join("");
 }
-const views = {home:renderHome,lineup:renderLineup,roster:renderRoster,templates:renderTemplates};
+const views = {home:renderHome,lineup:renderLineup,roster:renderRoster,templates:renderTemplates,
+  "guild-attendance":matchActivities.renderGuild,club:matchActivities.renderClub,matches:matchActivities.renderMatches};
 function showPage(page) {
   if (!Object.hasOwn(views,page)) page = "home";
+  matchActivities.clearInactiveViews(page);
   activePage = page;
   for (const section of document.querySelectorAll(".page")) section.hidden = section.id !== page;
-  for (const link of document.querySelectorAll("nav [data-page]")) {
-    if (link.dataset.page === page) link.setAttribute("aria-current","page");
+  for (const link of document.querySelectorAll("nav [data-page], .section-nav [data-page]")) {
+    const guildSection = link.closest("nav") && link.dataset.page === "lineup" &&
+      ["roster","templates","guild-attendance"].includes(page);
+    if (link.dataset.page === page || guildSection) link.setAttribute("aria-current","page");
     else link.removeAttribute("aria-current");
   }
   views[page]();
@@ -764,6 +784,7 @@ $("#import-lineup").onclick = () => {
   };
 };
 $("#add-member").onclick = () => openEditor();
+$("#record-lineup").onclick = matchActivities.recordLineup;
 $("#groups").addEventListener("input", e => {
   const form = e.target.closest("[data-seat-entry]");
   if (!form) return;
@@ -820,8 +841,8 @@ $("#copy-template").onclick = () => {
 };
 $("#save-backup").onclick = () => {
   fileMenu.open = false;
-  saveBlob(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),"念逍遥-排表备份.json");
-  toast("当前名单、模板和排位已导出");
+  saveBlob(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),"念逍遥-网站备份.json");
+  toast("名单、排位、活动和考勤已导出");
 };
 $("#load-backup").onclick = () => {fileMenu.open = false; $("#backup-file").click();};
 $("#backup-file").onchange = async e => {
@@ -829,12 +850,21 @@ $("#backup-file").onchange = async e => {
   if (!file) return;
   try {
     if (file.size > 1_000_000) throw new Error("备份文件太大");
-    const draft = validate(JSON.parse(await file.text()));
+    const backup = JSON.parse(await file.text());
+    const draft = validate(backup);
     const imported = refreshRoster(draft);
+    if (backup.activities == null) {
+      const importedIds = new Map(imported.members.map(member => [member.name,member.id]));
+      const ids = new Map(state.members.map(member => [
+        member.id,importedIds.get(correctedName(member.name)) || member.id
+      ]));
+      imported.activities = matchActivities.remapGuildIds(state.activities,ids);
+    }
     const message = (imported !== draft ? "已按最新帮会名册核对旧排位。" : "") +
       "将导入 " + imported.members.length + " 名成员、" + imported.templates.length +
-      " 份模板和 " + Object.keys(imported.slots).length + " 个已排位置。确认后替换当前排表草稿。";
-    confirmAction("导入排表备份",message,() => {
+      " 份模板和 " + Object.keys(imported.slots).length + " 个已排位置。" +
+      (backup.activities != null ? "备份包含 " + draft.activities.events.length + " 场活动。确认后替换当前数据。" : "确认后替换当前排表。");
+    confirmAction("导入网站备份",message,() => {
       state = imported;
       damagedDraft = false;
       selectedTemplate = state.activeTemplate;
