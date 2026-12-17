@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>念逍遥 · 帮战排表</title>
+<script>
+// Start the scene modules together on the cover, without delaying direct lineup links.
+if ((!location.hash || location.hash === "#home") && location.protocol !== "file:") {
+  for (const file of ["territory/atlas.mjs", "territory/relief.mjs", "vendor/three/three.module.min.js", "vendor/three/three.core.min.js"]) {
+    const link = document.createElement("link");
+    link.rel = "modulepreload";
+    link.href = "./" + file;
+    document.head.append(link);
+  }
+}
+</script>
 <style>:root{color-scheme:light;--ink:#152c2e;--deep:#102526;--teal:#145951;--soft:#e8efeb;--gold:#deba78;--paper:#f6f7f2;--card:#fff;--line:#dce5dd;--muted:#506861;--rust:#9a482d;--shadow:0 12px 35px #152c2e0e;font:16px/1.45 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper)}[hidden]{display:none!important}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button:focus-visible,summary:focus-visible,canvas:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2a9d8d;outline-offset:2px}
 h1,h2,h3,p{margin:0} h1{font-size:clamp(27px,4vw,39px);letter-spacing:.03em;line-height:1.2} h2{font-size:20px} h3{font-size:16px}
@@ -59,7 +70,7 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
         <svg class="contours" aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"></svg>
         <div class="solar"><div class="sun"></div><span>030</span><span>060</span><span>300</span></div>
         <div class="atlas-world">
-          <img class="map-poster" alt="" src="./territory/relief.webp">
+          <img class="map-poster" alt="" fetchpriority="high" loading="lazy" style="opacity:0" onload="this.style.opacity=1" src="./territory/relief.webp">
           <canvas id="relief" tabindex="0" aria-label="念逍遥领地沙盘。拖动或按方向键旋转，加减键缩放，Home 键复位"></canvas>
         </div>
         <svg id="leaders" aria-hidden="true"></svg>
@@ -93,7 +104,7 @@ dialog{width:min(610px,calc(100% - 24px));max-height:86vh;border:1px solid #adc2
       <button class="close-estate" aria-label="关闭领地">×</button>
       <div class="hero estate" data-ready="poster">
       <div class="estate-window">
-        <img class="estate-poster" src="./territory/overview.webp" alt="念逍遥领地，石阶通向山上主殿，银龙盘踞于浮阁与金树之间">
+        <img class="estate-poster" loading="lazy" src="./territory/overview.webp" alt="念逍遥领地，石阶通向山上主殿，银龙盘踞于浮阁与金树之间">
         <canvas id="territory-canvas" tabindex="0" aria-label="三维帮会领地。方向键旋转，加减键缩放，Home 键回到全景"></canvas>
       </div>
       <div class="estate-bar">
